@@ -34,7 +34,7 @@ ksp {
 dependencies {
     api(project(":core"))
 
-    implementation(libs.room.runtime)
+    api(libs.room.runtime) // :alarms references AlarmDatabase types
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
     implementation(libs.datastore.preferences)

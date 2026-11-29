@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+
+    <string name="sound_placeholder_a">Placeholder tone A</string>
+    <string name="sound_placeholder_b">Placeholder tone B</string>
+
+    <string name="channel_group_adhan">Adhan</string>
+    <string name="channel_adhan">Adhan: %1$s</string>
+    <string name="channel_adhan_description">Plays the adhan at prayer time.</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_reminders_description">Before-prayer and iqamah reminders.</string>
+    <string name="channel_silent">Silent</string>
+    <string name="channel_silent_description">Quiet prayer-time notifications with no sound.</string>
+
+    <string name="adhan_title">It\'s time for %1$s</string>
+    <string name="adhan_text">Prayer time %1$s</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_stop_description">Stop the %1$s adhan</string>
+    <string name="reminder_title">%1$s in %2$d min</string>
+    <string name="iqamah_title">%1$s iqamah</string>
+    <string name="iqamah_text">Iqamah is starting soon.</string>
+    <string name="late_title">%1$s time has started</string>
+    <string name="late_text">It began at %1$s while your phone was asleep or off.</string>
+</resources>

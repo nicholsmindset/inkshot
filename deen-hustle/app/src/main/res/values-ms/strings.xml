@@ -1,4 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Malay strings. app_name is a brand name and is not translated. -->
+
+    <!-- TEMPORARY alarm test panel (Prompt 3 gate). -->
+    <string name="alarm_test_title">Uji azan</string>
+    <string name="alarm_test_notifications">Pemberitahuan</string>
+    <!-- TODO(ms-review) -->
+    <string name="alarm_test_exact">Penggera tepat</string>
+    <string name="alarm_test_fullscreen">Subuh skrin penuh</string>
+    <string name="alarm_test_ok">Dibenarkan</string>
+    <string name="alarm_test_needed">Diperlukan</string>
+    <string name="alarm_test_fix">Betulkan</string>
+    <string name="alarm_test_fire">Uji azan dalam 1 minit</string>
+    <string name="alarm_test_reschedule">Jadual semula sekarang</string>
+    <string name="alarm_test_upcoming">Azan seterusnya</string>
+    <string name="alarm_test_none">Belum ada jadual</string>
+    <string name="alarm_test_row">%1$s · %2$s %3$s</string>
+    <string name="alarm_test_inexact">(tidak tepat)</string>
+    <string name="alarm_test_last_fired">Azan terakhir: %1$s</string>
+    <string name="alarm_test_never">belum ada</string>
 </resources>

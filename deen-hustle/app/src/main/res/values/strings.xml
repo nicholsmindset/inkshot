@@ -1,4 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Deen Hustle</string>
+
+    <!-- TEMPORARY alarm test panel (Prompt 3 gate); replaced by Alarm Health in Prompt 4. -->
+    <string name="alarm_test_title">Adhan test</string>
+    <string name="alarm_test_notifications">Notifications</string>
+    <string name="alarm_test_exact">Exact alarms</string>
+    <string name="alarm_test_fullscreen">Full-screen Fajr</string>
+    <string name="alarm_test_ok">Allowed</string>
+    <string name="alarm_test_needed">Needed</string>
+    <string name="alarm_test_fix">Fix</string>
+    <string name="alarm_test_fire">Test adhan in 1 minute</string>
+    <string name="alarm_test_reschedule">Reschedule now</string>
+    <string name="alarm_test_upcoming">Next adhans</string>
+    <string name="alarm_test_none">Nothing scheduled yet</string>
+    <string name="alarm_test_row">%1$s · %2$s %3$s</string>
+    <string name="alarm_test_inexact">(not exact)</string>
+    <string name="alarm_test_last_fired">Last adhan: %1$s</string>
+    <string name="alarm_test_never">none yet</string>
 </resources>

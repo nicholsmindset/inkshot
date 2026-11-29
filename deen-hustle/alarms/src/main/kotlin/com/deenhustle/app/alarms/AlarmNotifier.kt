@@ -1,0 +1,157 @@
+package com.deenhustle.app.alarms
+
+import android.Manifest
+import android.app.Notification
+import android.app.NotificationManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import com.deenhustle.app.core.Prayer
+import com.deenhustle.app.core.alarm.AlertMode
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
+
+/** What to play for one adhan. */
+data class AdhanRequest(
+    val prayer: Prayer,
+    val prayerTime: Instant,
+    val mode: AlertMode,
+    val soundId: String,
+    val isTest: Boolean,
+    val timeZone: TimeZone,
+)
+
+/** Builds and posts every alarm notification. Copy is calm and factual — never guilt (CLAUDE.md). */
+internal object AlarmNotifier {
+    const val PLAYING_NOTIFICATION_ID = 42
+
+    fun prayerName(context: Context, prayer: Prayer): String = context.getString(
+        when (prayer) {
+            Prayer.FAJR -> R.string.prayer_fajr
+            Prayer.SUNRISE -> R.string.prayer_sunrise
+            Prayer.DHUHR -> R.string.prayer_dhuhr
+            Prayer.ASR -> R.string.prayer_asr
+            Prayer.MAGHRIB -> R.string.prayer_maghrib
+            Prayer.ISHA -> R.string.prayer_isha
+        },
+    )
+
+    fun clock(time: Instant, zone: TimeZone): String = time.toLocalDateTime(zone).time.let { "%02d:%02d".format(it.hour, it.minute) }
+
+    /** Fajr (and the test) take over the lock screen, if Android allows full-screen intents. */
+    fun wantsFullScreen(request: AdhanRequest) = request.prayer == Prayer.FAJR && request.mode != AlertMode.SILENT
+
+    fun canUseFullScreenIntent(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+            context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+
+    /** The ongoing notification while AdhanPlaybackService plays: the service makes the sound. */
+    fun buildPlaying(context: Context, request: AdhanRequest): Notification {
+        val name = prayerName(context, request.prayer)
+        val builder = NotificationCompat.Builder(context, AlarmChannels.adhanChannelId(AdhanSounds.byId(request.soundId).id))
+            .setSmallIcon(R.drawable.ic_stat_adhan)
+            .setContentTitle(context.getString(R.string.adhan_title, name))
+            .setContentText(context.getString(R.string.adhan_text, clock(request.prayerTime, request.timeZone)))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setOngoing(true)
+            .setSilent(true) // the service plays the adhan; the channel sound is the fallback path
+            .setContentIntent(AlarmIntents.showToday(context))
+            .setDeleteIntent(AdhanPlaybackService.stopPendingIntent(context))
+            .addAction(0, context.getString(R.string.action_stop), AdhanPlaybackService.stopPendingIntent(context))
+        if (wantsFullScreen(request) && canUseFullScreenIntent(context)) {
+            builder.setFullScreenIntent(AdhanAlarmActivity.pendingIntent(context, request), true)
+        }
+        return builder.build()
+    }
+
+    /** Used when the playback service cannot start: the channel itself plays the adhan. */
+    fun postFallbackAdhan(context: Context, request: AdhanRequest, notificationId: Int) {
+        val name = prayerName(context, request.prayer)
+        val channel = if (request.mode == AlertMode.SOUND) AlarmChannels.adhanChannelId(AdhanSounds.byId(request.soundId).id) else AlarmChannels.SILENT
+        post(
+            context, notificationId,
+            NotificationCompat.Builder(context, channel)
+                .setSmallIcon(R.drawable.ic_stat_adhan)
+                .setContentTitle(context.getString(R.string.adhan_title, name))
+                .setContentText(context.getString(R.string.adhan_text, clock(request.prayerTime, request.timeZone)))
+                .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+                .setContentIntent(AlarmIntents.showToday(context))
+                .setAutoCancel(true)
+                .build(),
+        )
+    }
+
+    /** SILENT mode: a quiet notification only. */
+    fun postSilentAdhan(context: Context, request: AdhanRequest, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.SILENT, context.getString(R.string.adhan_title, prayerName(context, request.prayer)), context.getString(R.string.adhan_text, clock(request.prayerTime, request.timeZone))))
+    }
+
+    fun postReminder(context: Context, prayer: Prayer, prayerTime: Instant, zone: TimeZone, minutes: Long, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.reminder_title, prayerName(context, prayer), minutes), context.getString(R.string.adhan_text, clock(prayerTime, zone))))
+    }
+
+    fun postIqamah(context: Context, prayer: Prayer, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.iqamah_title, prayerName(context, prayer)), context.getString(R.string.iqamah_text)))
+    }
+
+    /** The phone was off or asleep through the adhan: tell the user quietly, don't play late. */
+    fun postLate(context: Context, prayer: Prayer, prayerTime: Instant, zone: TimeZone, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.SILENT, context.getString(R.string.late_title, prayerName(context, prayer)), context.getString(R.string.late_text, clock(prayerTime, zone))))
+    }
+
+    private fun simple(context: Context, channel: String, title: String, text: String): Notification =
+        NotificationCompat.Builder(context, channel)
+            .setSmallIcon(R.drawable.ic_stat_adhan)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setContentIntent(AlarmIntents.showToday(context))
+            .setAutoCancel(true)
+            .build()
+
+    private fun post(context: Context, id: Int, notification: Notification) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return // Alarm Health (FR-07) shows this as red.
+        }
+        NotificationManagerCompat.from(context).notify(id, notification)
+    }
+
+    internal fun Intent.withRequest(request: AdhanRequest): Intent = apply {
+        putExtra(EXTRA_PRAYER, request.prayer.name)
+        putExtra(EXTRA_PRAYER_TIME, request.prayerTime.toEpochMilliseconds())
+        putExtra(EXTRA_MODE, request.mode.name)
+        putExtra(EXTRA_SOUND, request.soundId)
+        putExtra(EXTRA_TEST, request.isTest)
+        putExtra(EXTRA_ZONE, request.timeZone.id)
+    }
+
+    internal fun Intent.toRequest(): AdhanRequest? = try {
+        AdhanRequest(
+            prayer = Prayer.valueOf(getStringExtra(EXTRA_PRAYER) ?: return null),
+            prayerTime = Instant.fromEpochMilliseconds(getLongExtra(EXTRA_PRAYER_TIME, 0)),
+            mode = AlertMode.valueOf(getStringExtra(EXTRA_MODE) ?: return null),
+            soundId = getStringExtra(EXTRA_SOUND) ?: AdhanSounds.ALL.first().id,
+            isTest = getBooleanExtra(EXTRA_TEST, false),
+            timeZone = TimeZone.of(getStringExtra(EXTRA_ZONE) ?: "Asia/Singapore"),
+        )
+    } catch (_: IllegalArgumentException) {
+        null
+    }
+
+    private const val EXTRA_PRAYER = "prayer"
+    private const val EXTRA_PRAYER_TIME = "prayerTime"
+    private const val EXTRA_MODE = "mode"
+    private const val EXTRA_SOUND = "sound"
+    private const val EXTRA_TEST = "test"
+    private const val EXTRA_ZONE = "zone"
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="prayer_fajr">Subuh</string>
+    <string name="prayer_sunrise">Syuruk</string>
+    <string name="prayer_dhuhr">Zohor</string>
+    <string name="prayer_asr">Asar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isyak</string>
+
+    <string name="sound_placeholder_a">Nada sementara A</string>
+    <string name="sound_placeholder_b">Nada sementara B</string>
+
+    <string name="channel_group_adhan">Azan</string>
+    <string name="channel_adhan">Azan: %1$s</string>
+    <string name="channel_adhan_description">Memainkan azan apabila masuk waktu solat.</string>
+    <string name="channel_reminders">Peringatan</string>
+    <string name="channel_reminders_description">Peringatan sebelum solat dan iqamah.</string>
+    <string name="channel_silent">Senyap</string>
+    <string name="channel_silent_description">Pemberitahuan waktu solat tanpa bunyi.</string>
+
+    <string name="adhan_title">Telah masuk waktu %1$s</string>
+    <string name="adhan_text">Waktu solat %1$s</string>
+    <string name="action_stop">Henti</string>
+    <string name="action_stop_description">Hentikan azan %1$s</string>
+    <!-- TODO(ms-review): natural phrasing for "<prayer> in N min" -->
+    <string name="reminder_title">%1$s dalam %2$d minit</string>
+    <string name="iqamah_title">Iqamah %1$s</string>
+    <string name="iqamah_text">Iqamah akan bermula sebentar lagi.</string>
+    <string name="late_title">Telah masuk waktu %1$s</string>
+    <!-- TODO(ms-review) -->
+    <string name="late_text">Waktu bermula pada %1$s semasa telefon anda tidur atau dimatikan.</string>
+</resources>

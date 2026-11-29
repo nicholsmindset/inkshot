@@ -4,6 +4,17 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 3 — Adhan alarm engine (FR-04, FR-05, FR-06)
+- `:core` `AlarmPlanner` (pure): every enabled adhan, pre-prayer reminder (5–30 min) and iqamah reminder (1–60 min, per prayer) in (now, now + 7 days], sorted; stable request codes per (kind, prayer, date). `AlarmSettings` / `PrayerAlarm` / `AlertMode` (SOUND / VIBRATE / SILENT). Syuruk never alarms.
+- `:data` device-protected storage (works after LOCKED_BOOT_COMPLETED): `AlarmSettingsStore` (DataStore, JSON; corrupt → defaults), Room `alarms.db` with `alarm_log` (SCHEDULED / FIRED / SKIPPED_STALE / CANCELLED / VERIFIED / ERROR, 30-day retention) and `scheduled_alarm` (current plan). Schema exported to `data/schemas/`.
+- `:alarms` `AdhanScheduler`: idempotent reschedule — computes the plan, cancels alarms no longer in it, sets the rest. Adhans via `setAlarmClock()` (showIntent opens the app); reminders/iqamah via exact-while-idle. Without the exact-alarm permission: inexact fallback, `exact = false`, ERROR logged.
+- Receivers: BOOT_COMPLETED, LOCKED_BOOT_COMPLETED, TIME_SET, TIMEZONE_CHANGED, MY_PACKAGE_REPLACED, exact-alarm permission granted → reschedule. Fired alarms reschedule to keep the window rolling. WorkManager job every 6 h verifies + reschedules. Adhans more than 10 min late (phone was off) are not played; a quiet "time has started" notification is shown instead.
+- `AdhanPlaybackService` (foreground, mediaPlayback): SOUND plays on the alarm stream; VIBRATE vibrates; SILENT posts a quiet notification only. Stops on the Stop action, swipe, full-screen Stop button, any volume key (remote-volume MediaSession), end of audio, or a 7-minute safety timeout. Fajr shows a full-screen lock-screen activity when `canUseFullScreenIntent()` allows (Android 14 check), otherwise a heads-up.
+- Channels: one per adhan sound (`adhan_<id>_v1`, never edited), `reminders_v1`, `silent_v1`. If the service cannot start, the adhan channel itself plays the sound.
+- Two placeholder sounds: original generated bell tones (CC0, `tools/gen_placeholder_audio.py`) — replace with licensed adhan recordings (see `alarms/AUDIO.md`).
+- TEMPORARY test panel on the placeholder screen (permissions, "Test adhan in 1 minute", next adhans, last fired) for the device gate; replaced by Alarm Health in Prompt 4.
+- Tests: scheduling math (35 adhans / 7 days, rollover after Isyak, brute-force equality across 2026, no DST — +08:00 every day, reminders/iqamah offsets, request-code stability) and Robolectric scheduler tests (setAlarmClock, idempotency, cancellation, rolling window, no-permission fallback, test adhan).
+
 ### Prompt 2 — Fallback calculation + parity (FR-02)
 - Added batoulapps adhan-kotlin (`com.batoulapps.adhan:adhan2:0.0.7`, pure Kotlin, no network) to `:core`.
 - `PrayerTimesCalculator`: `CalculationMethod.SINGAPORE` (Fajr 20°, Isha 18°), Shafi'i Asr, rounding UP. adhan2 0.0.7 already adds Dhuhr +1 min for this method, so no extra methodAdjustments. Days are `source = CALCULATED` in the location's own time zone (`PrayerDay.timeZone`).
