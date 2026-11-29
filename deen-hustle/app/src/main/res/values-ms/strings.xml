@@ -86,7 +86,6 @@
     <string name="tab_alarms">Penggera</string>
     <string name="tab_more">Lagi</string>
     <string name="track_soon">Penjejak solat akan tiba dalam kemas kini seterusnya.</string>
-    <string name="qibla_soon">Kompas kiblat akan tiba dalam kemas kini seterusnya.</string>
 
     <string name="today_next">Solat seterusnya</string>
     <string name="today_next_spoken">Solat seterusnya: %1$s dalam %2$s, pada %3$s</string>
@@ -126,4 +125,46 @@
     <string name="more_ongoing_body">Pemberitahuan senyap berterusan yang menunjukkan waktu solat semasa.</string>
     <string name="more_about">Tiada iklan. Tiada akaun. Data anda kekal dalam telefon anda.</string>
     <string name="more_version">Versi %1$s</string>
+    <string name="qibla_bearing">Kiblat: %1$d° dari utara benar (%2$s)</string>
+    <string name="qibla_waiting">Membaca kompas…</string>
+    <string name="qibla_aligned">Tepat ✓ Menghadap kiblat</string>
+    <string name="qibla_turn_right">Pusing ke kanan %1$d°</string>
+    <string name="qibla_turn_left">Pusing ke kiri %1$d°</string>
+    <string name="qibla_hold_flat">Pegang telefon anda rata, jauh dari logam, magnet dan pengecas komputer riba.</string>
+    <string name="qibla_no_sensor">Telefon ini tiada penderia kompas, jadi gunakan arah di bawah.</string>
+    <string name="qibla_distance">%1$s km ke Kaabah</string>
+    <string name="accuracy_line">Ketepatan kompas: %1$s (%2$s)</string>
+    <string name="accuracy_high">Tinggi</string>
+    <string name="accuracy_medium">Sederhana</string>
+    <string name="accuracy_low">Rendah</string>
+    <string name="accuracy_unreliable">Tidak boleh dipercayai</string>
+    <string name="accuracy_band_high">lebih kurang ±3°</string>
+    <string name="accuracy_band_medium">lebih kurang ±10°</string>
+    <string name="accuracy_band_low">mungkin ±30° atau lebih</string>
+    <string name="calibrate_title">Tentukur kompas</string>
+    <string name="calibrate_body">Gerakkan telefon anda dalam bentuk angka 8 beberapa kali sambil memusingkan pergelangan tangan.</string>
+    <string name="fallback_title">Tanpa kompas</string>
+    <string name="fallback_degrees">Hadap %1$d° dari utara benar, lebih kurang %2$s.</string>
+    <string name="fallback_sun_at">Matahari kini pada %1$d° (%2$s).</string>
+    <string name="fallback_sun_right">Hadap matahari, kemudian pusing %1$d° ke kanan.</string>
+    <string name="fallback_sun_left">Hadap matahari, kemudian pusing %1$d° ke kiri.</string>
+    <string name="fallback_sun_ahead">Kiblat lebih kurang ke arah matahari.</string>
+    <string name="fallback_sun_down">Matahari terlalu rendah untuk digunakan sekarang. Gunakan darjah di atas dengan peta atau mercu tanda.</string>
+    <!-- TODO(ms-review): 16-point compass names in Malay -->
+    <string name="dir_n">utara</string>
+    <string name="dir_nne">utara-timur laut</string>
+    <string name="dir_ne">timur laut</string>
+    <string name="dir_ene">timur-timur laut</string>
+    <string name="dir_e">timur</string>
+    <string name="dir_ese">timur-tenggara</string>
+    <string name="dir_se">tenggara</string>
+    <string name="dir_sse">selatan-tenggara</string>
+    <string name="dir_s">selatan</string>
+    <string name="dir_ssw">selatan-barat daya</string>
+    <string name="dir_sw">barat daya</string>
+    <string name="dir_wsw">barat-barat daya</string>
+    <string name="dir_w">barat</string>
+    <string name="dir_wnw">barat-barat laut</string>
+    <string name="dir_nw">barat laut</string>
+    <string name="dir_nnw">utara-barat laut</string>
 </resources>

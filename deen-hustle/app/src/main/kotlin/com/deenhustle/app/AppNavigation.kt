@@ -33,6 +33,7 @@ import com.deenhustle.app.onboarding.OnboardingViewModel
 import com.deenhustle.app.settings.AlarmsTab
 import com.deenhustle.app.settings.ComingSoonTab
 import com.deenhustle.app.settings.MoreTab
+import com.deenhustle.app.qibla.QiblaScreen
 import com.deenhustle.app.today.TodayScreen
 import com.deenhustle.app.ui.AppIcons
 
@@ -107,7 +108,7 @@ fun AppNavigation(
                 TodayScreen(hiltViewModel(), needsAttention = healthState?.needsAttention == true, onOpenHealth = { nav.navigate(Routes.HEALTH) })
             }
             composable(Routes.TRACK) { ComingSoonTab(stringResource(R.string.tab_track), stringResource(R.string.track_soon)) }
-            composable(Routes.QIBLA) { ComingSoonTab(stringResource(R.string.tab_qibla), stringResource(R.string.qibla_soon)) }
+            composable(Routes.QIBLA) { QiblaScreen(hiltViewModel()) }
             composable(Routes.ALARMS) {
                 AlarmsTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) })
             }

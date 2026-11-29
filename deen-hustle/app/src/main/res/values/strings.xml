@@ -90,7 +90,6 @@
     <string name="tab_alarms">Alarms</string>
     <string name="tab_more">More</string>
     <string name="track_soon">The prayer tracker arrives in the next update.</string>
-    <string name="qibla_soon">The qibla compass arrives in the next update.</string>
 
     <!-- Today (FR-03) -->
     <string name="today_next">Next prayer</string>
@@ -129,4 +128,46 @@
     <string name="more_ongoing_body">A quiet, ongoing notification showing the current prayer window.</string>
     <string name="more_about">No ads. No account. Your data stays on your phone.</string>
     <string name="more_version">Version %1$s</string>
+    <!-- Qibla (FR-11) -->
+    <string name="qibla_bearing">Qibla: %1$d° from true north (%2$s)</string>
+    <string name="qibla_waiting">Reading the compass…</string>
+    <string name="qibla_aligned">Aligned ✓ Facing the qibla</string>
+    <string name="qibla_turn_right">Turn right %1$d°</string>
+    <string name="qibla_turn_left">Turn left %1$d°</string>
+    <string name="qibla_hold_flat">Hold your phone flat, away from metal, magnets and laptop chargers.</string>
+    <string name="qibla_no_sensor">This phone has no compass sensor, so use the direction below.</string>
+    <string name="qibla_distance">%1$s km to the Kaaba</string>
+    <string name="accuracy_line">Compass accuracy: %1$s (%2$s)</string>
+    <string name="accuracy_high">High</string>
+    <string name="accuracy_medium">Medium</string>
+    <string name="accuracy_low">Low</string>
+    <string name="accuracy_unreliable">Unreliable</string>
+    <string name="accuracy_band_high">about ±3°</string>
+    <string name="accuracy_band_medium">about ±10°</string>
+    <string name="accuracy_band_low">could be ±30° or more</string>
+    <string name="calibrate_title">Calibrate the compass</string>
+    <string name="calibrate_body">Move your phone in a figure-8 a few times, turning your wrist as you go.</string>
+    <string name="fallback_title">Without the compass</string>
+    <string name="fallback_degrees">Face %1$d° from true north, roughly %2$s.</string>
+    <string name="fallback_sun_at">The sun is now at %1$d° (%2$s).</string>
+    <string name="fallback_sun_right">Face the sun, then turn %1$d° to the right.</string>
+    <string name="fallback_sun_left">Face the sun, then turn %1$d° to the left.</string>
+    <string name="fallback_sun_ahead">The qibla is roughly towards the sun.</string>
+    <string name="fallback_sun_down">The sun is too low to use now. Use the degrees above with a map or a known landmark.</string>
+    <string name="dir_n">north</string>
+    <string name="dir_nne">north-north-east</string>
+    <string name="dir_ne">north-east</string>
+    <string name="dir_ene">east-north-east</string>
+    <string name="dir_e">east</string>
+    <string name="dir_ese">east-south-east</string>
+    <string name="dir_se">south-east</string>
+    <string name="dir_sse">south-south-east</string>
+    <string name="dir_s">south</string>
+    <string name="dir_ssw">south-south-west</string>
+    <string name="dir_sw">south-west</string>
+    <string name="dir_wsw">west-south-west</string>
+    <string name="dir_w">west</string>
+    <string name="dir_wnw">west-north-west</string>
+    <string name="dir_nw">north-west</string>
+    <string name="dir_nnw">north-north-west</string>
 </resources>

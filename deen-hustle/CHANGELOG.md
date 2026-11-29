@@ -4,6 +4,16 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 6 — Qibla 2.0 (FR-11)
+- `:core` `QiblaCalculator`: great-circle initial bearing to the Kaaba (21.4225, 39.8262) from TRUE north, and distance. Singapore = 293° (west-north-west), 7,268 km; checked against KL, Jakarta, Sydney, London and New York reference bearings (±0.6°).
+- `CircularLowPass` (sin/cos averaging, so 359° → 1° never swings through 180°), `AlignmentTracker` (aligned within ±3°, leaves at 4.5° to avoid flicker; one haptic tick on entry), 16-point cardinal names, and a NOAA `SolarPosition` (checked at MUIS Zohor — sun high in the south — and MUIS Syuruk — on the horizon at ~112°).
+- `HeadingSensor`: TYPE_ROTATION_VECTOR, falling back to accelerometer + magnetometer (low-passed); remapped for display rotation; magnetometer accuracy reports drive calibration. Sensors run only while Qibla is on screen (lifecycle-aware collection).
+- Magnetic → true north with `GeomagneticField` declination for the user's location.
+- Qibla screen: rotating dial with the qibla marker and a fixed "top of phone" pointer; "Turn right 23°" / "Turn left 10°"; "Aligned ✓ Facing the qibla" in colour AND text with a haptic confirm; accuracy band (High ±3°, Medium ±10°, Low ±30°+); animated figure-8 calibration guide when accuracy is low; "hold flat, away from metal" hint.
+- Fallback card when the compass is low/unreliable or missing: degrees from true north in words, and a sun hint ("The sun is now at 245° (west-south-west). Face the sun, then turn 48° to the right.") or "sun too low" at night.
+- Accessibility: the dial canvas is hidden from TalkBack; the instruction text is the accessible description and a polite live region; works at 200% font.
+- Tests: 13 core (bearings, distance, angle maths, smoothing, alignment hysteresis, sun position) + 8 Compose UI (turn right/left, aligned, calibration guide, no-sensor fallback, sun hint/below horizon, 200% font).
+
 ### Prompt 5 — Today screen + navigation (FR-03)
 - Bottom navigation with icon AND text label: Today, Track, Qibla, Alarms, More. In-house line icons (no icon library, no mosque-silhouette clichés). Track and Qibla are "coming next" placeholders (Prompts 7 and 6).
 - Today: next prayer name (Malay or English per setting), big H:MM:SS countdown, prayer-window progress bar ("Asar ends in 1 hr 12 min"), full day list with the current window highlighted and per-prayer alert icons (tap cycles Sound → Vibrate → Silent), Gregorian + Hijri dates, Alarm Health banner when anything is red.
