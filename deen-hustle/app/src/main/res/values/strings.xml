@@ -426,7 +426,7 @@
     <string name="places_sorted_by_name">Sorted by name.</string>
     <string name="places_empty">No places in this version yet. Each place is checked before it\'s added, so the list grows with app updates. You can suggest one below.</string>
     <string name="places_no_match">No places match.</string>
-    <string name="places_verified">Details checked %1$s</string>
+    <string name="places_verified">Source: %1$s, %2$s</string>
     <string name="places_directions">Directions</string>
     <string name="places_report">Report a change</string>
     <string name="places_report_subject">Deen Hustle: change to %1$s</string>
@@ -442,4 +442,5 @@
     <string name="places_field_directions">How to find it (level, landmark)</string>
     <string name="places_send">Send</string>
     <string name="places_privacy">Works offline. Your location is used once, on this phone, to sort the list, and is not saved. Directions open in your maps app.</string>
+    <string name="plus_test_unlock">Test build: Plus features are unlocked. Purchases only work in the Play Store version.</string>
 </resources>

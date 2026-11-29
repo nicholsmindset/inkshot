@@ -138,7 +138,7 @@ private fun PlaceCard(hit: PlaceHit, onDirections: (Place) -> Unit, onReport: (P
                     val labels = p.facilities.sorted().map { facilityLabel(it) }
                     Text(labels.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
                 }
-                Text(stringResource(R.string.places_verified, p.verifiedOn), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.places_verified, p.source, p.verifiedOn), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { onDirections(p) }) { Text(stringResource(R.string.places_directions)) }

@@ -66,6 +66,7 @@ fun PlusContent(
     ) {
         Text(stringResource(R.string.plus_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
         Text(stringResource(R.string.plus_free_promise), style = MaterialTheme.typography.bodyLarge)
+        if (state.testUnlock) Text(stringResource(R.string.plus_test_unlock), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.error)
 
         if (state.active) {
             Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {

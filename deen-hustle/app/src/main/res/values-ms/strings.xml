@@ -410,7 +410,7 @@
     <string name="places_sorted_by_name">Disusun mengikut nama.</string>
     <string name="places_empty">Belum ada tempat dalam versi ini. Setiap tempat disemak sebelum ditambah, jadi senarai bertambah dengan kemas kini aplikasi. Anda boleh mencadangkan satu di bawah.</string>
     <string name="places_no_match">Tiada tempat yang sepadan.</string>
-    <string name="places_verified">Butiran disemak %1$s</string>
+    <string name="places_verified">Sumber: %1$s, %2$s</string>
     <string name="places_directions">Arah</string>
     <string name="places_report">Laporkan perubahan</string>
     <string name="places_report_subject">Deen Hustle: perubahan pada %1$s</string>
@@ -426,4 +426,5 @@
     <string name="places_field_directions">Cara mencarinya (tingkat, mercu tanda)</string>
     <string name="places_send">Hantar</string>
     <string name="places_privacy">Berfungsi di luar talian. Lokasi anda digunakan sekali, pada telefon ini, untuk menyusun senarai, dan tidak disimpan. Arah dibuka dalam aplikasi peta anda.</string>
+    <string name="plus_test_unlock">Binaan ujian: ciri Plus dibuka. Pembelian hanya berfungsi dalam versi Play Store.</string>
 </resources>

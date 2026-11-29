@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 
 /** Fictional places: they exercise the UI and never ship. */
 internal val testPlaces = listOf(
-    Place("test-a", "Test Musollah A", PlaceKind.MUSOLLAH, 1.2840, 103.8510, "1 Example Road", "Level 3, near the lift lobby", "Building hours", setOf(Facility.WUDU, Facility.WOMEN), "test fixture", "2026-11-29"),
+    Place("test-a", "Test Musollah A", PlaceKind.MUSOLLAH, 1.2840, 103.8510, "1 Example Road", "Level 3, near the lift lobby", "Building hours", setOf(Facility.WUDU, Facility.WOMEN), source = "test fixture", verifiedOn = "2026-11-29"),
     Place("test-b", "Test Mosque B", PlaceKind.MOSQUE, 1.3000, 103.8550, "2 Example Street", source = "test fixture", verifiedOn = "2026-11-29"),
 )
 
@@ -46,6 +46,7 @@ class PlacesUiTest {
         assertTrue(repo.content.source != "unavailable")
         compose.setContent { DeenHustleTheme { PlacesContent(PlacesUi(total = repo.content.places.size, hits = PlaceFinder.search(repo.content.places, null))) } }
         if (repo.content.places.isEmpty()) compose.onNodeWithText("No places in this version yet", substring = true).assertIsDisplayed()
+        else assertTrue(repo.content.places.all { it.source.isNotBlank() && it.verifiedOn.isNotBlank() })
     }
 
     @Test
@@ -57,7 +58,7 @@ class PlacesUiTest {
         compose.onNodeWithText("Musollah · 110 m away").assertIsDisplayed()
         compose.onNodeWithText("Level 3, near the lift lobby").assertIsDisplayed()
         compose.onNodeWithText("Wudu area · Women's section").assertIsDisplayed()
-        compose.onAllNodes(androidx.compose.ui.test.hasText("Details checked 2026-11-29", substring = true))[0].assertIsDisplayed()
+        compose.onAllNodes(androidx.compose.ui.test.hasText("Source: test fixture, 2026-11-29"))[0].assertIsDisplayed()
         compose.onNodeWithText("Test Mosque B").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Mosque · 1.9 km away").performScrollTo().assertIsDisplayed()
         compose.onAllNodes(androidx.compose.ui.test.hasText("Directions"))[0].performClick()

@@ -64,7 +64,7 @@ class PlusRepositoryTest {
     private val clock = TestClock(Instant.parse("2026-11-29T03:00:00Z"))
     private val play = FakePlay()
     private val store by lazy { PlusStore(PreferenceDataStoreFactory.create(scope = scope) { tmp.root.resolve("plus.preferences_pb") }, clock) }
-    private val repo by lazy { PlusRepository(play, store, clock) }
+    private val repo by lazy { PlusRepository(play, store, clock, testUnlock = false) }
 
     @After fun tearDown() = scope.cancel()
 

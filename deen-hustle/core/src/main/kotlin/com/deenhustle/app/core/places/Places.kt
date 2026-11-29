@@ -34,8 +34,11 @@ data class Place(
     /** e.g. "Mall opening hours", "Tenants only". */
     val access: String = "",
     val facilities: Set<Facility> = emptySet(),
+    /** Short name of where the details came from, shown on the card (e.g. "Humble Halal", "Owner visit"). */
     val source: String,
-    /** ISO date the details were last checked. */
+    /** Link to the source page, if any (opened in the browser; the app itself never fetches it). */
+    val sourceUrl: String = "",
+    /** ISO date the details were last checked or imported from [source]. */
     val verifiedOn: String,
 ) {
     val point: GeoPoint get() = GeoPoint(lat, lon)

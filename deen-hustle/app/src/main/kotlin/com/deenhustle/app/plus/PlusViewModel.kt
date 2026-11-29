@@ -25,6 +25,8 @@ data class PlusUi(
     val offers: List<PlusOffer> = emptyList(),
     val loading: Boolean = true,
     val message: PlusMessage? = null,
+    /** Debug build: Plus unlocked for testing. */
+    val testUnlock: Boolean = false,
 )
 
 @HiltViewModel
@@ -32,7 +34,7 @@ class PlusViewModel @Inject constructor(
     private val repo: PlusRepository,
     private val clock: Clock,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(PlusUi())
+    private val _state = MutableStateFlow(PlusUi(testUnlock = repo.testUnlock))
     val state: StateFlow<PlusUi> = _state.asStateFlow()
 
     init {

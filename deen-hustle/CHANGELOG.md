@@ -4,6 +4,11 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Mosque data + test build
+- Imported 69 mosques from the Humble Halal mosque directory (humblehalal.com/mosques, ONN Group LLP): name, coordinates, address and facilities from each page's structured data. One entry left out (Masjid Haji Mohd Salleh, Geylang: its coordinates are identical to Masjid Haji Muhammad Salleh, Tanjong Pagar). 54 entries have only an area, not a street address, on the site.
+- Place cards now show their source ("Source: Humble Halal, 2026-11-29") instead of "Details checked", since imported data isn't checked in person.
+- Debug builds unlock Plus for testing (Play Billing can't work in a sideloaded APK), with a notice on the Plus screen; release builds are unaffected.
+
 ### v2 Prompt 14 — Mosque & musollah finder (offline)
 - Owner decision: offline instead of Supabase — no server, no INTERNET. Places ship in `content/places.json`, each with a `source` and `verifiedOn` date; validated in CI (inside Singapore, unique ids, required fields).
 - The bundled list is empty: data.gov.sg has no mosque/musollah location dataset (all 5,611 datasets checked) and places are never invented. The screen says so and invites suggestions; `docs/places.md` explains how to add verified places.
