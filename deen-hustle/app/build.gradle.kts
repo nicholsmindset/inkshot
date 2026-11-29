@@ -39,6 +39,9 @@ android {
         compose = true
     }
 
+    // content/ (OEM guides, later Islamic content with sources) ships as app assets.
+    sourceSets["main"].assets.directories += rootProject.layout.projectDirectory.dir("content").asFile.path
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }

@@ -68,12 +68,14 @@ class AdhanSchedulerTest {
     fun setUp() {
         ShadowAlarmManager.setCanScheduleExactAlarms(true)
         db = Room.inMemoryDatabaseBuilder(context, AlarmDatabase::class.java).allowMainThreadQueries().build()
-        settings = AlarmSettingsStore(PreferenceDataStoreFactory.create(scope = storeScope) { tmp.newFile("alarm_settings.preferences_pb").also { it.delete() } })
+        // One device-protected store holds both alarm settings and location, as in production.
+        val directBoot = PreferenceDataStoreFactory.create(scope = storeScope) { tmp.newFile("alarm_settings.preferences_pb").also { it.delete() } }
+        settings = AlarmSettingsStore(directBoot)
         scheduler = AdhanScheduler(
             context,
             PrayerTimesRepository(AndroidMuisAssetSource(context), PrayerTimesCalculator()),
             settings,
-            LocationSettings(),
+            LocationSettings(directBoot),
             db.scheduledAlarmDao(),
             db.alarmLogDao(),
             clock,

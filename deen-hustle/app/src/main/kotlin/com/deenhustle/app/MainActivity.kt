@@ -5,71 +5,34 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.deenhustle.app.alarmtest.AlarmTestPanel
-import com.deenhustle.app.alarmtest.AlarmTestViewModel
+import com.deenhustle.app.health.HealthViewModel
+import com.deenhustle.app.oem.OemGuideRepository
+import com.deenhustle.app.onboarding.OnboardingViewModel
 import com.deenhustle.app.ui.theme.DeenHustleTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    private val alarmTest: AlarmTestViewModel by viewModels()
+    private val health: HealthViewModel by viewModels()
+    private val onboarding: OnboardingViewModel by viewModels()
+
+    @Inject lateinit var oemGuides: OemGuideRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             DeenHustleTheme {
-                PlaceholderScreen {
-                    AlarmTestPanel(alarmTest) // TEMPORARY until Alarm Health (Prompt 4)
-                }
+                AppNavigation(health, onboarding, oemGuides)
             }
         }
     }
-}
 
-@Composable
-fun PlaceholderScreen(modifier: Modifier = Modifier, content: @Composable () -> Unit = {}) {
-    Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 32.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(24.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.semantics { heading() },
-            )
-            content()
-        }
+    /** FR-07: re-check alarm health every time the app comes back (e.g. from Settings). */
+    override fun onResume() {
+        super.onResume()
+        health.refresh()
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun PlaceholderScreenPreview() {
-    DeenHustleTheme { PlaceholderScreen() }
 }

@@ -2,20 +2,86 @@
 <resources>
     <string name="app_name" translatable="false">Deen Hustle</string>
 
-    <!-- TEMPORARY alarm test panel (Prompt 3 gate); replaced by Alarm Health in Prompt 4. -->
-    <string name="alarm_test_title">Adhan test</string>
-    <string name="alarm_test_notifications">Notifications</string>
-    <string name="alarm_test_exact">Exact alarms</string>
-    <string name="alarm_test_fullscreen">Full-screen Fajr</string>
-    <string name="alarm_test_ok">Allowed</string>
-    <string name="alarm_test_needed">Needed</string>
-    <string name="alarm_test_fix">Fix</string>
-    <string name="alarm_test_fire">Test adhan in 1 minute</string>
-    <string name="alarm_test_reschedule">Reschedule now</string>
-    <string name="alarm_test_upcoming">Next adhans</string>
-    <string name="alarm_test_none">Nothing scheduled yet</string>
-    <string name="alarm_test_row">%1$s · %2$s %3$s</string>
-    <string name="alarm_test_inexact">(not exact)</string>
-    <string name="alarm_test_last_fired">Last adhan: %1$s</string>
-    <string name="alarm_test_never">none yet</string>
+    <!-- Home (placeholder until Today, Prompt 5) -->
+    <string name="home_placeholder">Prayer times and the Today view arrive in the next update. Your adhans are already scheduled.</string>
+    <string name="home_oem">Phone battery guide</string>
+    <string name="banner_attention">Adhan may not play reliably. Tap to check Alarm health.</string>
+    <string name="banner_action">Open Alarm health</string>
+
+    <!-- Alarm health (FR-07) -->
+    <string name="health_title">Alarm health</string>
+    <string name="health_checking">Checking…</string>
+    <string name="health_item_notifications">Notifications</string>
+    <string name="health_item_exact">Exact alarms</string>
+    <string name="health_item_fullscreen">Full-screen Fajr</string>
+    <string name="health_item_battery">Battery optimisation off</string>
+    <string name="health_item_dnd">Do Not Disturb access</string>
+    <string name="health_item_schedule">Adhans scheduled</string>
+    <string name="health_item_last">Last adhan</string>
+    <string name="status_ok">OK</string>
+    <string name="status_needs_fix">Needs fixing</string>
+    <string name="status_optional">Optional</string>
+    <string name="status_info">Info</string>
+    <string name="action_fix">Fix</string>
+    <string name="action_allow">Allow</string>
+    <string name="why_notifications">Needed to show and sound the adhan.</string>
+    <string name="why_exact">Lets the adhan fire on the minute.</string>
+    <string name="why_fullscreen">Shows the Fajr adhan over the lock screen.</string>
+    <string name="why_battery">Stops Android pausing the app and its alarms.</string>
+    <string name="why_dnd">Optional. Only needed if you want the adhan to override Do Not Disturb.</string>
+    <string name="detail_channel_blocked">The adhan notification category is turned off.</string>
+    <string name="detail_nothing_scheduled">No adhans are scheduled. Your phone may have cleared them; see the phone battery guide.</string>
+    <string name="detail_inexact">Alarms may be a few minutes late until exact alarms are allowed.</string>
+    <string name="detail_system_none">Android has no Deen Hustle alarm queued.</string>
+    <string name="detail_none_yet">No adhan has played yet.</string>
+    <plurals name="health_schedule_count">
+        <item quantity="one">%1$d adhan in the next 7 days.</item>
+        <item quantity="other">%1$d adhans in the next 7 days.</item>
+    </plurals>
+    <string name="health_next_alarm">Android will ring next: %1$s.</string>
+    <string name="health_next_alarm_other">Android\'s next alarm (%1$s) is from another app.</string>
+    <string name="health_last_fired">%1$s, %2$s</string>
+    <string name="health_oem">Phone battery settings (%1$s)</string>
+    <string name="health_test">Test adhan in 1 minute</string>
+    <string name="health_test_scheduled">Test adhan set for %1$s. Lock your phone to see the Fajr screen.</string>
+    <string name="health_upcoming">Next 7 days</string>
+    <string name="health_upcoming_none">Nothing scheduled.</string>
+
+    <!-- OEM wizard (FR-14); card text is in content/oem_guides.json -->
+    <string name="oem_samsung">Samsung</string>
+    <string name="oem_xiaomi">Xiaomi / Redmi / POCO</string>
+    <string name="oem_oppo">Oppo / Realme / OnePlus</string>
+    <string name="oem_vivo">Vivo</string>
+    <string name="oem_huawei">Huawei / Honor</string>
+    <string name="oem_other">your phone</string>
+    <string name="oem_applies">For %1$s</string>
+    <string name="oem_step">Step %1$d of %2$d</string>
+    <string name="oem_setting">Choose: %1$s</string>
+    <string name="oem_open">Open settings</string>
+    <string name="oem_note">Menu names can differ slightly between software versions.</string>
+    <string name="oem_reviewed">Guide reviewed %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onb_step">Step %1$d of %2$d</string>
+    <string name="onb_back">Back</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_start">Start</string>
+    <string name="onb_loc_title">Where do you pray?</string>
+    <string name="onb_loc_body">In Singapore we use the official MUIS timetable. Elsewhere, times are calculated and labelled “Calculated”.</string>
+    <string name="onb_loc_sg">Singapore (MUIS timetable)</string>
+    <string name="onb_loc_gps">Use my location once</string>
+    <string name="onb_loc_gps_note">Used once to pick your timetable. It never leaves your phone.</string>
+    <string name="onb_loc_locating">Finding your location…</string>
+    <string name="onb_loc_failed">Couldn\'t get a location, so Singapore stays selected. You can change this later.</string>
+    <string name="onb_loc_result_sg">Selected: Singapore, MUIS timetable</string>
+    <string name="onb_loc_result_elsewhere">Selected: outside Singapore, calculated times</string>
+    <string name="onb_notif_title">Allow notifications</string>
+    <string name="onb_notif_body">The adhan plays through a notification. Without this permission Android blocks it.</string>
+    <string name="onb_alarm_title">Alarms and battery</string>
+    <string name="onb_alarm_body">So the adhan fires on time, even when your phone is asleep.</string>
+    <string name="onb_oem_link">Steps for my phone</string>
+    <string name="onb_done_title">You\'re set</string>
+    <string name="onb_done_ok">Adhans are scheduled for the next 7 days.</string>
+    <string name="onb_done_warn">Some settings still need attention. You can fix them anytime in Alarm health.</string>
 </resources>

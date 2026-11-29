@@ -1,0 +1,133 @@
+{
+  "source": "Maker settings paths as documented by dontkillmyapp.com and each maker's support pages; setting names vary by OS version. TODO(device-verify): confirm each step on the Samsung, Xiaomi and Oppo/Realme test phones and update reviewedOn.",
+  "reviewedOn": "2026-11-29",
+  "guides": [
+    {
+      "oem": "SAMSUNG",
+      "title": "Samsung: keep Deen Hustle awake",
+      "appliesTo": "One UI 4 and later",
+      "steps": [
+        {
+          "title": "Set battery to Unrestricted",
+          "body": "Open app info, tap Battery, then choose Unrestricted.",
+          "settingName": "Unrestricted",
+          "target": "APP_DETAILS"
+        },
+        {
+          "title": "Add to Never sleeping apps",
+          "body": "Settings > Battery (or Battery and device care) > Background usage limits > Never sleeping apps > + > Deen Hustle.",
+          "settingName": "Never sleeping apps",
+          "target": "NONE"
+        },
+        {
+          "title": "Check it is not in Sleeping apps",
+          "body": "In the same Background usage limits screen, make sure Deen Hustle is not listed under Sleeping apps or Deep sleeping apps.",
+          "settingName": "Deep sleeping apps",
+          "target": "NONE"
+        }
+      ]
+    },
+    {
+      "oem": "XIAOMI",
+      "title": "Xiaomi / Redmi / POCO: allow background alarms",
+      "appliesTo": "MIUI 12–14, HyperOS",
+      "steps": [
+        {
+          "title": "Turn on Autostart",
+          "body": "Open app info and turn on Autostart. On some versions it is in Security app > Permissions > Autostart.",
+          "settingName": "Autostart",
+          "target": "COMPONENT",
+          "component": "com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity"
+        },
+        {
+          "title": "Set Battery saver to No restrictions",
+          "body": "App info > Battery saver (or Battery) > No restrictions.",
+          "settingName": "No restrictions",
+          "target": "APP_DETAILS"
+        },
+        {
+          "title": "Lock the app in Recents (optional)",
+          "body": "Open Recents, long-press Deen Hustle and tap the lock icon so cleaning does not close it.",
+          "settingName": "Lock",
+          "target": "NONE"
+        }
+      ]
+    },
+    {
+      "oem": "OPPO",
+      "title": "Oppo / Realme / OnePlus: allow background activity",
+      "appliesTo": "ColorOS 12 and later, Realme UI 3 and later, OxygenOS 13 and later",
+      "steps": [
+        {
+          "title": "Allow background activity",
+          "body": "App info > Battery usage (or Battery) > turn on Allow background activity.",
+          "settingName": "Allow background activity",
+          "target": "APP_DETAILS"
+        },
+        {
+          "title": "Allow auto launch",
+          "body": "In the same screen turn on Allow auto launch. On some versions: Settings > Apps > Auto launch > Deen Hustle.",
+          "settingName": "Allow auto launch",
+          "target": "APP_DETAILS"
+        },
+        {
+          "title": "Allow foreground activity",
+          "body": "Also turn on Allow foreground activity if your phone shows it.",
+          "settingName": "Allow foreground activity",
+          "target": "APP_DETAILS"
+        }
+      ]
+    },
+    {
+      "oem": "VIVO",
+      "title": "Vivo / iQOO: allow high background power use",
+      "appliesTo": "Funtouch OS 11 and later, OriginOS",
+      "steps": [
+        {
+          "title": "Allow high background power consumption",
+          "body": "Settings > Battery > Background power consumption management > Deen Hustle > Allow high background power consumption.",
+          "settingName": "Allow high background power consumption",
+          "target": "NONE"
+        },
+        {
+          "title": "Turn on Autostart",
+          "body": "Settings > Apps > Autostart (or i Manager > App manager > Autostart manager) > turn on Deen Hustle.",
+          "settingName": "Autostart",
+          "target": "APP_DETAILS"
+        }
+      ]
+    },
+    {
+      "oem": "HUAWEI",
+      "title": "Huawei / Honor: manage app launch manually",
+      "appliesTo": "EMUI 10 and later, MagicOS",
+      "steps": [
+        {
+          "title": "Manage launch manually",
+          "body": "Settings > Battery > App launch > Deen Hustle > turn off Manage automatically.",
+          "settingName": "Manage automatically",
+          "target": "NONE"
+        },
+        {
+          "title": "Allow all three",
+          "body": "In the pop-up, turn on Auto-launch, Secondary launch and Run in background, then tap OK.",
+          "settingName": "Run in background",
+          "target": "NONE"
+        }
+      ]
+    },
+    {
+      "oem": "OTHER",
+      "title": "Keep adhan alarms reliable",
+      "appliesTo": "Android 8 and later",
+      "steps": [
+        {
+          "title": "Don't optimise battery for Deen Hustle",
+          "body": "Open the battery optimisation list, choose All apps, find Deen Hustle and choose Don't optimise (or Unrestricted).",
+          "settingName": "Don't optimise",
+          "target": "BATTERY_OPTIMIZATION_LIST"
+        }
+      ]
+    }
+  ]
+}

@@ -2,21 +2,84 @@
 <resources>
     <!-- Malay strings. app_name is a brand name and is not translated. -->
 
-    <!-- TEMPORARY alarm test panel (Prompt 3 gate). -->
-    <string name="alarm_test_title">Uji azan</string>
-    <string name="alarm_test_notifications">Pemberitahuan</string>
     <!-- TODO(ms-review) -->
-    <string name="alarm_test_exact">Penggera tepat</string>
-    <string name="alarm_test_fullscreen">Subuh skrin penuh</string>
-    <string name="alarm_test_ok">Dibenarkan</string>
-    <string name="alarm_test_needed">Diperlukan</string>
-    <string name="alarm_test_fix">Betulkan</string>
-    <string name="alarm_test_fire">Uji azan dalam 1 minit</string>
-    <string name="alarm_test_reschedule">Jadual semula sekarang</string>
-    <string name="alarm_test_upcoming">Azan seterusnya</string>
-    <string name="alarm_test_none">Belum ada jadual</string>
-    <string name="alarm_test_row">%1$s · %2$s %3$s</string>
-    <string name="alarm_test_inexact">(tidak tepat)</string>
-    <string name="alarm_test_last_fired">Azan terakhir: %1$s</string>
-    <string name="alarm_test_never">belum ada</string>
+    <string name="home_placeholder">Waktu solat dan paparan Hari Ini akan tiba dalam kemas kini seterusnya. Azan anda sudah dijadualkan.</string>
+    <string name="home_oem">Panduan bateri telefon</string>
+    <string name="banner_attention">Azan mungkin tidak berbunyi dengan baik. Ketik untuk semak Kesihatan penggera.</string>
+    <string name="banner_action">Buka Kesihatan penggera</string>
+
+    <!-- TODO(ms-review): "Kesihatan penggera" for "Alarm health" -->
+    <string name="health_title">Kesihatan penggera</string>
+    <string name="health_checking">Menyemak…</string>
+    <string name="health_item_notifications">Pemberitahuan</string>
+    <string name="health_item_exact">Penggera tepat</string>
+    <string name="health_item_fullscreen">Subuh skrin penuh</string>
+    <string name="health_item_battery">Pengoptimuman bateri dimatikan</string>
+    <string name="health_item_dnd">Akses Jangan Ganggu</string>
+    <string name="health_item_schedule">Azan dijadualkan</string>
+    <string name="health_item_last">Azan terakhir</string>
+    <string name="status_ok">OK</string>
+    <string name="status_needs_fix">Perlu dibetulkan</string>
+    <string name="status_optional">Pilihan</string>
+    <string name="status_info">Maklumat</string>
+    <string name="action_fix">Betulkan</string>
+    <string name="action_allow">Benarkan</string>
+    <string name="why_notifications">Diperlukan untuk memaparkan dan membunyikan azan.</string>
+    <string name="why_exact">Membolehkan azan berbunyi tepat pada minitnya.</string>
+    <string name="why_fullscreen">Memaparkan azan Subuh di atas skrin kunci.</string>
+    <string name="why_battery">Menghalang Android daripada menghentikan aplikasi dan penggeranya.</string>
+    <string name="why_dnd">Pilihan. Hanya perlu jika anda mahu azan mengatasi Jangan Ganggu.</string>
+    <string name="detail_channel_blocked">Kategori pemberitahuan azan dimatikan.</string>
+    <string name="detail_nothing_scheduled">Tiada azan dijadualkan. Telefon anda mungkin telah memadamkannya; lihat panduan bateri telefon.</string>
+    <string name="detail_inexact">Penggera mungkin lewat beberapa minit sehingga penggera tepat dibenarkan.</string>
+    <string name="detail_system_none">Android tiada penggera Deen Hustle dalam giliran.</string>
+    <string name="detail_none_yet">Belum ada azan yang dimainkan.</string>
+    <plurals name="health_schedule_count">
+        <item quantity="other">%1$d azan dalam 7 hari akan datang.</item>
+    </plurals>
+    <string name="health_next_alarm">Android akan berbunyi seterusnya: %1$s.</string>
+    <string name="health_next_alarm_other">Penggera Android seterusnya (%1$s) daripada aplikasi lain.</string>
+    <string name="health_last_fired">%1$s, %2$s</string>
+    <string name="health_oem">Tetapan bateri telefon (%1$s)</string>
+    <string name="health_test">Uji azan dalam 1 minit</string>
+    <string name="health_test_scheduled">Azan ujian ditetapkan pada %1$s. Kunci telefon anda untuk melihat skrin Subuh.</string>
+    <string name="health_upcoming">7 hari akan datang</string>
+    <string name="health_upcoming_none">Tiada jadual.</string>
+
+    <string name="oem_samsung">Samsung</string>
+    <string name="oem_xiaomi">Xiaomi / Redmi / POCO</string>
+    <string name="oem_oppo">Oppo / Realme / OnePlus</string>
+    <string name="oem_vivo">Vivo</string>
+    <string name="oem_huawei">Huawei / Honor</string>
+    <string name="oem_other">telefon anda</string>
+    <string name="oem_applies">Untuk %1$s</string>
+    <string name="oem_step">Langkah %1$d daripada %2$d</string>
+    <string name="oem_setting">Pilih: %1$s</string>
+    <string name="oem_open">Buka tetapan</string>
+    <!-- TODO(ms-review): OEM card text itself is English-only until Prompt 9 adds Malay to content/oem_guides.json -->
+    <string name="oem_note">Nama menu mungkin berbeza sedikit antara versi perisian.</string>
+    <string name="oem_reviewed">Panduan disemak %1$s</string>
+
+    <string name="onb_step">Langkah %1$d daripada %2$d</string>
+    <string name="onb_back">Kembali</string>
+    <string name="onb_skip">Langkau</string>
+    <string name="onb_next">Seterusnya</string>
+    <string name="onb_start">Mula</string>
+    <string name="onb_loc_title">Di mana anda bersolat?</string>
+    <string name="onb_loc_body">Di Singapura kami menggunakan jadual rasmi MUIS. Di tempat lain, waktu dikira dan dilabel “Dikira”.</string>
+    <string name="onb_loc_sg">Singapura (jadual MUIS)</string>
+    <string name="onb_loc_gps">Guna lokasi saya sekali</string>
+    <string name="onb_loc_gps_note">Digunakan sekali untuk memilih jadual anda. Tidak pernah keluar dari telefon anda.</string>
+    <string name="onb_loc_locating">Mencari lokasi anda…</string>
+    <string name="onb_loc_failed">Lokasi tidak dapat diperoleh, jadi Singapura kekal dipilih. Anda boleh mengubahnya kemudian.</string>
+    <string name="onb_loc_result_sg">Dipilih: Singapura, jadual MUIS</string>
+    <string name="onb_loc_result_elsewhere">Dipilih: luar Singapura, waktu dikira</string>
+    <string name="onb_notif_title">Benarkan pemberitahuan</string>
+    <string name="onb_notif_body">Azan dimainkan melalui pemberitahuan. Tanpa kebenaran ini Android menyekatnya.</string>
+    <string name="onb_alarm_title">Penggera dan bateri</string>
+    <string name="onb_alarm_body">Supaya azan berbunyi tepat pada waktunya, walaupun telefon anda sedang tidur.</string>
+    <string name="onb_oem_link">Langkah untuk telefon saya</string>
+    <string name="onb_done_title">Anda sudah sedia</string>
+    <string name="onb_done_ok">Azan dijadualkan untuk 7 hari akan datang.</string>
+    <string name="onb_done_warn">Beberapa tetapan masih perlu perhatian. Anda boleh membetulkannya bila-bila masa dalam Kesihatan penggera.</string>
 </resources>

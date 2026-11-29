@@ -52,6 +52,10 @@ interface AlarmLogDao {
     @Query("SELECT * FROM alarm_log WHERE event = 'FIRED' ORDER BY loggedAtMillis DESC LIMIT 1")
     fun lastFired(): Flow<AlarmLogEntry?>
 
+    /** The last adhan that actually sounded (real or test), for Alarm Health. */
+    @Query("SELECT * FROM alarm_log WHERE event = 'FIRED' AND kind IN ('ADHAN', 'TEST') ORDER BY loggedAtMillis DESC, id DESC LIMIT 1")
+    suspend fun lastFiredAdhan(): AlarmLogEntry?
+
     @Query("SELECT * FROM alarm_log ORDER BY loggedAtMillis DESC, id DESC LIMIT :limit")
     suspend fun recent(limit: Int): List<AlarmLogEntry>
 

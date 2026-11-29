@@ -4,6 +4,15 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 4 — Alarm health + OEM wizard + onboarding (FR-07, FR-14)
+- `AlarmHealthChecker` (`:alarms`): live green/red rows — notifications (incl. a blocked adhan channel), exact alarms (`canScheduleExactAlarms`), full-screen intent (Android 14 `canUseFullScreenIntent`), battery optimisation ignored, DND access (optional, never red), next 7 days of scheduled adhans checked against `AlarmManager.nextAlarmClock` (and whether it is ours), last fired adhan from `alarm_log`.
+- Alarm Health screen: every red row has a labelled "Fix" button that deep-links to the right setting (notification permission → app/channel settings, exact-alarm, full-screen, battery-optimisation list, DND access; dropped alarms → OEM guide). "Test adhan in 1 minute". Re-checked on every app resume; if a permission was just granted, inexact/missing alarms are rescheduled immediately. Battery uses the settings list, not `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (Play-restricted).
+- OEM wizard: maker detection in `:core` (Samsung; Xiaomi/Redmi/POCO; Oppo/Realme/OnePlus; Vivo/iQOO; Huawei/Honor; other) and step cards with exact setting names from `content/oem_guides.json` (bundled as an asset, with `source`; TODO(device-verify) on the test phones). "Open settings" falls back to app info when a maker screen is missing.
+- Onboarding (4 screens, no account): location (Singapore/MUIS default, or one coarse location fix — `SingaporeArea` outline decides MUIS vs calculated; Johor Bahru is outside), notifications, alarms & battery, done. Location is stored on-device in device-protected storage.
+- Home placeholder shows a banner when anything required is red (Today arrives in Prompt 5). The temporary Prompt 3 test panel is removed.
+- Added `ACCESS_COARSE_LOCATION` (one-time, optional) and `ACCESS_NOTIFICATION_POLICY` (optional DND row). Still no INTERNET permission.
+- Tests: maker detection (11 cases), Singapore outline (9 inside / 6 outside incl. JB CIQ), guide JSON validation, location settings, health checker (6 states), Compose UI (labelled Fix buttons, text-not-colour status, 7-day list, 200% font scale, banner, OEM wizard from the bundled asset).
+
 ### Prompt 3 — Adhan alarm engine (FR-04, FR-05, FR-06)
 - `:core` `AlarmPlanner` (pure): every enabled adhan, pre-prayer reminder (5–30 min) and iqamah reminder (1–60 min, per prayer) in (now, now + 7 days], sorted; stable request codes per (kind, prayer, date). `AlarmSettings` / `PrayerAlarm` / `AlertMode` (SOUND / VIBRATE / SILENT). Syuruk never alarms.
 - `:data` device-protected storage (works after LOCKED_BOOT_COMPLETED): `AlarmSettingsStore` (DataStore, JSON; corrupt → defaults), Room `alarms.db` with `alarm_log` (SCHEDULED / FIRED / SKIPPED_STALE / CANCELLED / VERIFIED / ERROR, 30-day retention) and `scheduled_alarm` (current plan). Schema exported to `data/schemas/`.
