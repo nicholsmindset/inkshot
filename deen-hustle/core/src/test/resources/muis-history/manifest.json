@@ -1,0 +1,20 @@
+{
+  "source": "MUIS Muslim Prayer Timetable, data.gov.sg (Singapore Open Data Licence)",
+  "collectionId": "2312",
+  "years": {
+    "2024": {
+      "datasetId": "d_dddc19f6c90edd7cff6b57494630ad29",
+      "name": "Muslim Prayer Timetable 2024",
+      "lastUpdatedAt": "2025-02-12T17:33:47+08:00",
+      "fetchedOn": "2026-11-29",
+      "rows": 366
+    },
+    "2025": {
+      "datasetId": "d_e81ea2337599b674c4f645c1af93e0dc",
+      "name": "Muslim Prayer Timetable 2025",
+      "lastUpdatedAt": "2025-02-12T17:30:20+08:00",
+      "fetchedOn": "2026-11-29",
+      "rows": 365
+    }
+  }
+}

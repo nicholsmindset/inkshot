@@ -1,0 +1,63 @@
+name: Deen Hustle release bundle
+
+# Manual only. Builds a signed, R8-minified AAB for Play closed testing.
+# Secrets (Settings > Secrets and variables > Actions), never committed:
+#   DH_KEYSTORE_BASE64, DH_KEYSTORE_PASSWORD, DH_KEY_ALIAS, DH_KEY_PASSWORD
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode (must increase every upload)"
+        required: true
+      version_name:
+        description: "versionName, e.g. 0.9.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: deen-hustle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-37.2 build-tools;37.0.0 platform-tools"
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Tests and lint (release gate)
+        run: ./gradlew test lint
+
+      - name: Decode keystore
+        env:
+          DH_KEYSTORE_BASE64: ${{ secrets.DH_KEYSTORE_BASE64 }}
+        run: echo "$DH_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Build signed bundle
+        env:
+          DH_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          DH_KEYSTORE_PASSWORD: ${{ secrets.DH_KEYSTORE_PASSWORD }}
+          DH_KEY_ALIAS: ${{ secrets.DH_KEY_ALIAS }}
+          DH_KEY_PASSWORD: ${{ secrets.DH_KEY_PASSWORD }}
+          DH_VERSION_CODE: ${{ inputs.version_code }}
+          DH_VERSION_NAME: ${{ inputs.version_name }}
+        run: ./gradlew :app:bundleRelease
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deen-hustle-${{ inputs.version_name }}-${{ inputs.version_code }}
+          path: deen-hustle/app/build/outputs/bundle/release/*.aab
+          retention-days: 14

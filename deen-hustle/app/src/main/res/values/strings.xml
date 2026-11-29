@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Deen Hustle</string>
+
+    <!-- Home (placeholder until Today, Prompt 5) -->
+    <string name="home_oem">Phone battery guide</string>
+    <string name="banner_attention">Adhan may not play reliably. Tap to check Alarm health.</string>
+    <string name="banner_action">Open Alarm health</string>
+
+    <!-- Alarm health (FR-07) -->
+    <string name="health_title">Alarm health</string>
+    <string name="health_checking">Checking…</string>
+    <string name="health_item_notifications">Notifications</string>
+    <string name="health_item_exact">Exact alarms</string>
+    <string name="health_item_fullscreen">Full-screen Fajr</string>
+    <string name="health_item_battery">Battery optimisation off</string>
+    <string name="health_item_dnd">Do Not Disturb access</string>
+    <string name="health_item_schedule">Adhans scheduled</string>
+    <string name="health_item_last">Last adhan</string>
+    <string name="status_ok">OK</string>
+    <string name="status_needs_fix">Needs fixing</string>
+    <string name="status_optional">Optional</string>
+    <string name="status_info">Info</string>
+    <string name="action_fix">Fix</string>
+    <string name="action_allow">Allow</string>
+    <string name="why_notifications">Needed to show and sound the adhan.</string>
+    <string name="why_exact">Lets the adhan fire on the minute.</string>
+    <string name="why_fullscreen">Shows the Fajr adhan over the lock screen.</string>
+    <string name="why_battery">Stops Android pausing the app and its alarms.</string>
+    <string name="why_dnd">Optional. Only needed if you want the adhan to override Do Not Disturb.</string>
+    <string name="detail_channel_blocked">The adhan notification category is turned off.</string>
+    <string name="detail_nothing_scheduled">No adhans are scheduled. Your phone may have cleared them; see the phone battery guide.</string>
+    <string name="detail_inexact">Alarms may be a few minutes late until exact alarms are allowed.</string>
+    <string name="detail_system_none">Android has no Deen Hustle alarm queued.</string>
+    <string name="detail_none_yet">No adhan has played yet.</string>
+    <plurals name="health_schedule_count">
+        <item quantity="one">%1$d adhan in the next 7 days.</item>
+        <item quantity="other">%1$d adhans in the next 7 days.</item>
+    </plurals>
+    <string name="health_next_alarm">Android will ring next: %1$s.</string>
+    <string name="health_next_alarm_other">Android\'s next alarm (%1$s) is from another app.</string>
+    <string name="health_last_fired">%1$s, %2$s</string>
+    <string name="health_oem">Phone battery settings (%1$s)</string>
+    <string name="health_test">Test adhan in 1 minute</string>
+    <string name="health_test_scheduled">Test adhan set for %1$s. Lock your phone to see the Fajr screen.</string>
+    <string name="health_upcoming">Next 7 days</string>
+    <string name="health_upcoming_none">Nothing scheduled.</string>
+
+    <!-- OEM wizard (FR-14); card text is in content/oem_guides.json -->
+    <string name="oem_samsung">Samsung</string>
+    <string name="oem_xiaomi">Xiaomi / Redmi / POCO</string>
+    <string name="oem_oppo">Oppo / Realme / OnePlus</string>
+    <string name="oem_vivo">Vivo</string>
+    <string name="oem_huawei">Huawei / Honor</string>
+    <string name="oem_other">your phone</string>
+    <string name="oem_applies">For %1$s</string>
+    <string name="oem_step">Step %1$d of %2$d</string>
+    <string name="oem_setting">Choose: %1$s</string>
+    <string name="oem_open">Open settings</string>
+    <string name="oem_note">Menu names can differ slightly between software versions.</string>
+    <string name="oem_reviewed">Guide reviewed %1$s</string>
+
+    <!-- Onboarding -->
+    <string name="onb_step">Step %1$d of %2$d</string>
+    <string name="onb_back">Back</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_start">Start</string>
+    <string name="onb_loc_title">Where do you pray?</string>
+    <string name="onb_loc_body">In Singapore we use the official MUIS timetable. Elsewhere, times are calculated and labelled “Calculated”.</string>
+    <string name="onb_loc_sg">Singapore (MUIS timetable)</string>
+    <string name="onb_loc_gps">Use my location once</string>
+    <string name="onb_loc_gps_note">Used once to pick your timetable. It never leaves your phone.</string>
+    <string name="onb_loc_locating">Finding your location…</string>
+    <string name="onb_loc_failed">Couldn\'t get a location, so Singapore stays selected. You can change this later.</string>
+    <string name="onb_loc_result_sg">Selected: Singapore, MUIS timetable</string>
+    <string name="onb_loc_result_elsewhere">Selected: outside Singapore, calculated times</string>
+    <string name="onb_notif_title">Allow notifications</string>
+    <string name="onb_notif_body">The adhan plays through a notification. Without this permission Android blocks it.</string>
+    <string name="onb_alarm_title">Alarms and battery</string>
+    <string name="onb_alarm_body">So the adhan fires on time, even when your phone is asleep.</string>
+    <string name="onb_oem_link">Steps for my phone</string>
+    <string name="onb_done_title">You\'re set</string>
+    <string name="onb_done_ok">Adhans are scheduled for the next 7 days.</string>
+    <string name="onb_done_warn">Some settings still need attention. You can fix them anytime in Alarm health.</string>
+    <!-- Navigation (FR-03) -->
+    <string name="tab_today">Today</string>
+    <string name="tab_track">Track</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="tab_alarms">Alarms</string>
+    <string name="tab_more">More</string>
+
+    <!-- Today (FR-03) -->
+    <string name="today_next">Next prayer</string>
+    <string name="today_next_spoken">Next prayer: %1$s in %2$s, at %3$s</string>
+    <string name="today_at">at %1$s</string>
+    <string name="today_ends_in">%1$s ends in %2$s</string>
+    <string name="today_between">No prayer window right now.</string>
+    <string name="today_list_title">Today\'s times</string>
+    <string name="today_now">Now</string>
+    <string name="today_mode_cd">%1$s alert: %2$s</string>
+    <string name="today_mode_change">Change alert</string>
+    <string name="mode_sound">Sound</string>
+    <string name="mode_vibrate">Vibrate</string>
+    <string name="mode_silent">Silent</string>
+    <string name="chip_muis">Matches MUIS ✓</string>
+    <string name="chip_calculated">Calculated</string>
+    <string name="duration_hm">%1$d hr %2$d min</string>
+    <string name="duration_m">%1$d min</string>
+    <string name="duration_under_minute">under a minute</string>
+    <string name="sheet_title">About these times</string>
+    <string name="sheet_muis_body">These are the official MUIS prayer times for Singapore, bundled inside the app. No internet is needed.</string>
+    <string name="sheet_source">Source: %1$s, published by MUIS on data.gov.sg</string>
+    <string name="sheet_updated">Last updated by MUIS: %1$s</string>
+    <string name="sheet_method_muis">Method: MUIS (Subuh at 20° and Isyak at 18° below the horizon).</string>
+    <string name="sheet_calc_body">MUIS has no timetable for this date or place, so these times are calculated on your phone.</string>
+    <string name="sheet_method_calc">Calculated with Subuh at 20° and Isyak at 18°, plus a 1–2 minute safety margin so they are not earlier than the official time.</string>
+    <string name="sheet_asr">Asr: Shafi\'i method (begins when a shadow equals the object\'s height plus its noon shadow).</string>
+    <string name="sheet_hijri">The Hijri date uses the Umm al-Qura calendar and may differ by a day from MUIS announcements.</string>
+
+    <!-- Alarms / More tabs -->
+    <string name="alarms_adhan_for">%1$s adhan</string>
+    <string name="more_names">Prayer names</string>
+    <string name="more_names_malay">Malay (Subuh, Zohor, Asar…)</string>
+    <string name="more_names_english">English (Fajr, Dhuhr, Asr…)</string>
+    <string name="more_ongoing">Prayer window notification</string>
+    <string name="more_ongoing_body">A quiet, ongoing notification showing the current prayer window.</string>
+    <string name="more_about">No ads. No account. Your data stays on your phone.</string>
+    <string name="more_version">Version %1$s</string>
+    <!-- Qibla (FR-11) -->
+    <string name="qibla_bearing">Qibla: %1$d° from true north (%2$s)</string>
+    <string name="qibla_waiting">Reading the compass…</string>
+    <string name="qibla_aligned">Aligned ✓ Facing the qibla</string>
+    <string name="qibla_turn_right">Turn right %1$d°</string>
+    <string name="qibla_turn_left">Turn left %1$d°</string>
+    <string name="qibla_hold_flat">Hold your phone flat, away from metal, magnets and laptop chargers.</string>
+    <string name="qibla_no_sensor">This phone has no compass sensor, so use the direction below.</string>
+    <string name="qibla_distance">%1$s km to the Kaaba</string>
+    <string name="accuracy_line">Compass accuracy: %1$s (%2$s)</string>
+    <string name="accuracy_high">High</string>
+    <string name="accuracy_medium">Medium</string>
+    <string name="accuracy_low">Low</string>
+    <string name="accuracy_unreliable">Unreliable</string>
+    <string name="accuracy_band_high">about ±3°</string>
+    <string name="accuracy_band_medium">about ±10°</string>
+    <string name="accuracy_band_low">could be ±30° or more</string>
+    <string name="calibrate_title">Calibrate the compass</string>
+    <string name="calibrate_body">Move your phone in a figure-8 a few times, turning your wrist as you go.</string>
+    <string name="fallback_title">Without the compass</string>
+    <string name="fallback_degrees">Face %1$d° from true north, roughly %2$s.</string>
+    <string name="fallback_sun_at">The sun is now at %1$d° (%2$s).</string>
+    <string name="fallback_sun_right">Face the sun, then turn %1$d° to the right.</string>
+    <string name="fallback_sun_left">Face the sun, then turn %1$d° to the left.</string>
+    <string name="fallback_sun_ahead">The qibla is roughly towards the sun.</string>
+    <string name="fallback_sun_down">The sun is too low to use now. Use the degrees above with a map or a known landmark.</string>
+    <string name="dir_n">north</string>
+    <string name="dir_nne">north-north-east</string>
+    <string name="dir_ne">north-east</string>
+    <string name="dir_ene">east-north-east</string>
+    <string name="dir_e">east</string>
+    <string name="dir_ese">east-south-east</string>
+    <string name="dir_se">south-east</string>
+    <string name="dir_sse">south-south-east</string>
+    <string name="dir_s">south</string>
+    <string name="dir_ssw">south-south-west</string>
+    <string name="dir_sw">south-west</string>
+    <string name="dir_wsw">west-south-west</string>
+    <string name="dir_w">west</string>
+    <string name="dir_wnw">west-north-west</string>
+    <string name="dir_nw">north-west</string>
+    <string name="dir_nnw">north-north-west</string>
+    <!-- Tracker (FR-10). Encouraging copy only; never guilt. -->
+    <string name="today_log_action">Log %1$s</string>
+    <string name="today_tap_to_log">Tap to log</string>
+    <string name="log_title">Log %1$s</string>
+    <string name="log_clear">Clear</string>
+    <string name="status_on_time">On time</string>
+    <string name="status_late">Late</string>
+    <string name="status_mosque">At the mosque</string>
+    <string name="status_qada">Made up (qada)</string>
+    <string name="status_missed">Missed</string>
+    <string name="status_not_logged">Not logged</string>
+    <plurals name="streak_current">
+        <item quantity="one">%1$d-day streak</item>
+        <item quantity="other">%1$d-day streak</item>
+    </plurals>
+    <plurals name="streak_best">
+        <item quantity="one">Best: %1$d day</item>
+        <item quantity="other">Best: %1$d days</item>
+    </plurals>
+    <string name="streak_keep_going">Keep going, one prayer at a time.</string>
+    <string name="streak_fresh_start">Every prayer is a fresh start.</string>
+    <string name="streak_how">Log all five prayers in a day to begin a streak.</string>
+    <string name="grace_used">A grace day on %1$s kept your streak going.</string>
+    <string name="grace_available">One grace day is ready if you need it this week.</string>
+    <string name="grace_resting">Your grace day refreshes within 7 days.</string>
+    <string name="track_week">This week</string>
+    <string name="track_legend">✓ on time · ⌂ mosque · ◷ late · ↺ qada · – missed · · not logged</string>
+    <string name="track_prev_month">Previous</string>
+    <string name="track_next_month">Next</string>
+    <plurals name="heatmap_day">
+        <item quantity="one">%1$s: %2$d prayer logged</item>
+        <item quantity="other">%1$s: %2$d prayers logged</item>
+    </plurals>
+    <string name="qada_title">Qada to make up</string>
+    <string name="qada_add">Add one qada prayer</string>
+    <string name="qada_subtract">Remove one qada prayer</string>
+    <plurals name="qada_count">
+        <item quantity="one">%1$d prayer</item>
+        <item quantity="other">%1$d prayers</item>
+    </plurals>
+    <string name="qada_body">Only you see this. Adjust it as you make up prayers.</string>
+    <string name="sunnah_title">Sunnah reminders</string>
+    <string name="sunnah_duha">Duha</string>
+    <string name="sunnah_duha_body">A quiet reminder when Duha time starts, about 20 minutes after sunrise.</string>
+    <string name="sunnah_tahajjud">Last third of the night</string>
+    <string name="sunnah_tahajjud_body">A quiet reminder when the last third of the night begins, for Tahajjud.</string>
+    <string name="track_export">Export to CSV</string>
+    <string name="track_export_note">Creates a file on your phone and opens the share sheet. Nothing is uploaded.</string>
+    <!-- Fajr Rise (FR-08) -->
+    <string name="rise_screen_title">Fajr Rise</string>
+    <string name="rise_screen_body">A real alarm clock for Fajr, separate from the adhan. It starts quietly and gets louder over a minute.</string>
+    <string name="rise_enable">Wake me for Fajr</string>
+    <string name="rise_offset_title">When</string>
+    <string name="rise_offset_before">%1$d min before Subuh</string>
+    <string name="rise_offset_after">%1$d min after Subuh</string>
+    <string name="rise_offset_at">At Subuh</string>
+    <string name="rise_snooze_title">Snoozes allowed</string>
+    <string name="rise_snooze_none">None</string>
+    <string name="rise_mission_title">To turn it off</string>
+    <string name="rise_mission_none">Just tap</string>
+    <string name="rise_mission_steps">Walk some steps</string>
+    <string name="rise_mission_qr">Scan my QR code</string>
+    <string name="rise_steps_body">Uses the phone\'s step counter. Allow physical activity when asked.</string>
+    <string name="rise_qr_body">Print this code and stick it near the sink. Scanning it is the only way to turn the alarm off.</string>
+    <string name="rise_qr_cd">Your private Fajr Rise QR code</string>
+    <string name="rise_qr_print">Made on this phone. The camera is used only while the alarm is ringing, and nothing is uploaded.</string>
+    <string name="rise_mission_fallback">If the step counter or camera isn\'t available when it rings, the other mission is used, or a simple tap, so you\'re never locked out.</string>
+    <string name="rise_test">Test Fajr Rise in 1 minute</string>
+    <string name="rise_test_scheduled">Test set for 1 minute from now. Lock your phone to see it.</string>
+
+    <!-- Sound profiles (FR-09) -->
+    <string name="profiles_title">Sound profiles</string>
+    <string name="profiles_body">Play the full adhan at home and a gentle vibration with a short chime at work.</string>
+    <string name="profiles_enable">Use sound profiles</string>
+    <string name="profiles_wifi_title">This Wi-Fi</string>
+    <string name="wifi_needs_permission">To recognise your Wi-Fi, Android needs location permission.</string>
+    <string name="wifi_not_connected">You\'re not on Wi-Fi right now.</string>
+    <string name="wifi_name_hidden">Android isn\'t sharing this Wi-Fi\'s name. Check that location is switched on.</string>
+    <string name="wifi_home">This Wi-Fi is tagged Home.</string>
+    <string name="wifi_work">This Wi-Fi is tagged Work.</string>
+    <string name="wifi_untagged">This Wi-Fi isn\'t tagged yet.</string>
+    <string name="profiles_permission_why">Android only shows Wi-Fi names to apps with precise location. Deen Hustle asks only while it\'s open, reads just the Wi-Fi name, and never tracks where you are.</string>
+    <string name="profiles_allow_location">Allow while using the app</string>
+    <string name="profiles_tag_home">Tag as Home</string>
+    <string name="profiles_tag_work">Tag as Work</string>
+    <string name="profiles_effect">Home: full adhan. Work: vibrate and a short chime. Anywhere else: your normal setting. Silent prayers stay silent.</string>
+    <string name="profiles_privacy">Wi-Fi names are stored only as scrambled codes on this phone.</string>
+    <string name="profiles_limit">Without background location, the app recognises a Wi-Fi only from the last time you opened it on that connection. If the phone reconnects while the app is closed, the work hours below decide.</string>
+    <string name="profiles_forget">Forget tagged networks (%1$d)</string>
+    <string name="schedule_title">Work hours</string>
+    <string name="schedule_body">Treat these hours as Work when the Wi-Fi can\'t be recognised.</string>
+    <string name="schedule_start">Start</string>
+    <string name="schedule_end">End</string>
+    <string name="schedule_earlier">%1$s one hour earlier</string>
+    <string name="schedule_later">%1$s one hour later</string>
+    <!-- Widgets, tile, shortcuts, language (FR-12, FR-13) -->
+    <string name="widget_next_label">Next prayer</string>
+    <string name="widget_next_description">The next prayer with a live countdown.</string>
+    <string name="widget_next_cd">%1$s at %2$s</string>
+    <string name="widget_log_label">Today\'s prayers</string>
+    <string name="widget_log_description">Today\'s five prayers. Tap to log.</string>
+    <string name="widget_logged">Logged</string>
+    <string name="tile_label">Prayed</string>
+    <string name="tile_next">Next: %1$s %2$s</string>
+    <string name="tile_logged">%1$s logged</string>
+    <string name="tile_log_cd">Tap to log %1$s</string>
+    <string name="shortcut_qibla">Qibla</string>
+    <string name="shortcut_qibla_long">Find the qibla</string>
+    <string name="shortcut_log">Log prayer</string>
+    <string name="shortcut_log_long">Log the current prayer</string>
+    <string name="shortcut_test">Test adhan</string>
+    <string name="shortcut_test_long">Test the adhan in 1 minute</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">Phone\'s language</string>
+    <string name="language_en">English</string>
+    <string name="language_ms" translatable="false">Bahasa Melayu</string>
+    <string name="language_old_android">On this version of Android, the app follows your phone\'s language.</string>
+    <string name="language_open_settings">Open language settings</string>
+    <!-- About: attribution and licences (release) -->
+    <string name="more_attribution">Prayer times contain information from MUIS\'s Muslim Prayer Timetable datasets, accessed from data.gov.sg and made available under the terms of the Singapore Open Data Licence version 1.0.</string>
+    <string name="more_not_affiliated">Deen Hustle is independent and is not affiliated with or endorsed by MUIS.</string>
+    <string name="more_licences">Open-source software: adhan-kotlin (MIT), ZXing (Apache 2.0), AndroidX, Jetpack Compose, Dagger/Hilt, Kotlin and kotlinx libraries (Apache 2.0).</string>
+    <string name="more_publisher">Published by ONN Group LLP.</string>
+
+    <!-- Ramadan mode (v2 Prompt 11) -->
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_day">Ramadan, day %1$d</string>
+    <string name="ramadan_source_user">Dates you set</string>
+    <string name="ramadan_source_muis">Dates announced by MUIS</string>
+    <string name="ramadan_source_uq">Estimated (Umm al-Qura calendar). Set the dates MUIS announces.</string>
+    <string name="ramadan_imsak_in">Imsak in %1$s (%2$s)</string>
+    <string name="ramadan_iftar_in">Iftar in %1$s (%2$s)</string>
+    <string name="ramadan_times">Imsak %1$s · Subuh %2$s · Iftar %3$s</string>
+    <string name="fast_fasted">Fasted</string>
+    <string name="fast_not_fasted">Not fasting</string>
+    <string name="ramadan_mode">Ramadan mode</string>
+    <string name="ramadan_mode_auto">Automatic (during Ramadan)</string>
+    <string name="ramadan_mode_on">Always on</string>
+    <string name="ramadan_mode_off">Off</string>
+    <string name="ramadan_dates">Ramadan dates</string>
+    <string name="ramadan_dates_value">%1$s to %2$s (%3$s)</string>
+    <string name="ramadan_dates_unknown">Dates not known yet.</string>
+    <string name="ramadan_set_dates">Set announced dates</string>
+    <string name="ramadan_clear_dates">Clear my dates</string>
+    <string name="ramadan_set_dates_body">Enter the dates MUIS announces. The app never guesses them.</string>
+    <string name="ramadan_first_day">First day: %1$s</string>
+    <string name="ramadan_day_earlier">One day earlier</string>
+    <string name="ramadan_day_later">One day later</string>
+    <plurals name="ramadan_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="ramadan_save_dates">Save dates</string>
+    <string name="ramadan_cancel">Cancel</string>
+    <string name="ramadan_tarawih">Tarawih reminder</string>
+    <string name="ramadan_tarawih_body">A quiet notification after Isyak on Ramadan nights.</string>
+    <plurals name="ramadan_tarawih_minutes">
+        <item quantity="one">%d minute after Isyak</item>
+        <item quantity="other">%d minutes after Isyak</item>
+    </plurals>
+    <string name="ramadan_tarawih_earlier">Remind 5 minutes earlier</string>
+    <string name="ramadan_tarawih_later">Remind 5 minutes later</string>
+    <string name="ramadan_fasts">This Ramadan</string>
+    <string name="ramadan_fasts_summary">Fasted: %1$d · Not fasting: %2$d</string>
+    <string name="ramadan_makeup">Fasts to make up</string>
+    <plurals name="ramadan_makeup_count">
+        <item quantity="one">%d fast</item>
+        <item quantity="other">%d fasts</item>
+    </plurals>
+    <string name="ramadan_makeup_add">Add one fast to make up</string>
+    <string name="ramadan_makeup_subtract">Remove one fast to make up</string>
+    <string name="ramadan_private">Only you see this. It never leaves your phone.</string>
+    <plurals name="ramadan_imsak_note">
+        <item quantity="one">Imsak is shown %d minute before Subuh.</item>
+        <item quantity="other">Imsak is shown %d minutes before Subuh.</item>
+    </plurals>
+
+    <!-- Deen Hustle Plus (v2 Prompt 12) -->
+    <string name="plus_title">Deen Hustle Plus</string>
+    <string name="plus_free_promise">Everything you rely on stays free: MUIS times, adhan, qibla, the prayer tracker, widgets and Ramadan mode. No ads, ever.</string>
+    <string name="plus_active">You\'re a Plus member</string>
+    <string name="plus_active_lifetime">Lifetime. Thank you for supporting Deen Hustle.</string>
+    <string name="plus_active_subscription">Subscription. Thank you for supporting Deen Hustle.</string>
+    <string name="plus_includes">Plus includes</string>
+    <string name="plus_feature_calendar">Calendar guard: prayer blocks in your work calendar</string>
+    <string name="plus_feature_hustle">Hustle blocks: focus timer between prayers</string>
+    <string name="plus_feature_wear">Wear OS tile and watch-face complication</string>
+    <string name="plus_coming_soon">Coming in a future update</string>
+    <string name="plus_early_supporters">Joining now supports development; you get each Plus feature as soon as it arrives.</string>
+    <string name="plus_loading">Checking Google Play…</string>
+    <string name="plus_unavailable">Google Play isn\'t available right now. Plus needs the Play Store on this phone.</string>
+    <string name="plus_buy_monthly">Monthly · %1$s</string>
+    <string name="plus_buy_yearly">Yearly · %1$s</string>
+    <string name="plus_buy_lifetime">Lifetime, one payment · %1$s</string>
+    <string name="plus_restore">Restore purchases</string>
+    <string name="plus_manage">Manage subscription</string>
+    <string name="plus_msg_restored">Plus restored.</string>
+    <string name="plus_msg_nothing">No Plus purchase found on this Google account.</string>
+    <string name="plus_msg_launch_failed">Couldn\'t open Google Play. Please try again.</string>
+    <string name="plus_small_print">Payment is handled by Google Play; Deen Hustle never sees your payment details. Subscriptions renew until you cancel them in Google Play.</string>
+    <string name="plus_locked_body">This is a Plus feature. Everything else in Deen Hustle stays free.</string>
+    <string name="plus_see">See Plus</string>
+    <string name="supporter_title">Find Deen Hustle useful?</string>
+    <string name="supporter_body">It has no ads and no tracking. If it helps you, you can support it with Plus.</string>
+    <string name="supporter_not_now">Not now</string>
+    <string name="supporter_dont_ask">Don\'t ask again</string>
+</resources>

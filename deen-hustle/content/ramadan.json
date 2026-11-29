@@ -1,0 +1,6 @@
+{
+  "source": "Imsak shown 10 minutes before Subuh, as commonly printed in Singapore/Malaysia Ramadan timetables. TODO(asatizah-review): confirm the offset against MUIS's Ramadan timetable. 'announced' lists MUIS-announced Ramadan dates only once MUIS announces them; never guessed. Until then the app uses the user's own dates (Ramadan settings) or the Umm al-Qura calendar.",
+  "reviewedOn": "2026-11-29",
+  "imsakMinutesBeforeSubuh": 10,
+  "announced": []
+}

@@ -1,0 +1,30 @@
+# The parent repo's .gitignore ignores every `data/` dir; re-include them here
+# (the :data module and the com/deenhustle/app/data package dirs).
+!data/
+
+# Gradle / build
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local machine config (SDK path) — never commit
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Secrets — never commit
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+
+# Tool outputs
+tools/out/

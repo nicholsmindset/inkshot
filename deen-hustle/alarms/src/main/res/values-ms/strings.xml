@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="sound_placeholder_a">Nada sementara A</string>
+    <string name="sound_placeholder_b">Nada sementara B</string>
+
+    <string name="channel_group_adhan">Azan</string>
+    <string name="channel_adhan">Azan: %1$s</string>
+    <string name="channel_adhan_description">Memainkan azan apabila masuk waktu solat.</string>
+    <string name="channel_reminders">Peringatan</string>
+    <string name="channel_reminders_description">Peringatan sebelum solat dan iqamah.</string>
+    <string name="channel_silent">Senyap</string>
+    <string name="channel_silent_description">Pemberitahuan waktu solat tanpa bunyi.</string>
+
+    <string name="adhan_title">Telah masuk waktu %1$s</string>
+    <string name="adhan_text">Waktu solat %1$s</string>
+    <string name="action_stop">Henti</string>
+    <string name="action_stop_description">Hentikan azan %1$s</string>
+    <!-- TODO(ms-review): natural phrasing for "<prayer> in N min" -->
+    <string name="reminder_title">%1$s dalam %2$d minit</string>
+    <string name="iqamah_title">Iqamah %1$s</string>
+    <string name="iqamah_text">Iqamah akan bermula sebentar lagi.</string>
+    <string name="late_title">Telah masuk waktu %1$s</string>
+    <!-- TODO(ms-review) -->
+    <string name="late_text">Waktu bermula pada %1$s semasa telefon anda tidur atau dimatikan.</string>
+
+    <string name="window_until">%1$s · hingga %2$s</string>
+    <!-- TODO(ms-review) -->
+    <string name="window_between">Tiada waktu solat sekarang</string>
+    <string name="window_next">Seterusnya: %1$s pada %2$s</string>
+
+    <string name="action_prayed">Sudah solat</string>
+    <string name="duha_title">Waktu Duha telah masuk</string>
+    <string name="duha_text">Hingga lebih kurang %1$s</string>
+    <!-- TODO(ms-review) -->
+    <string name="tahajjud_title">Sepertiga malam terakhir telah bermula</string>
+    <string name="tahajjud_text">%1$s pada %2$s</string>
+
+    <string name="rise_title">Bangun Subuh</string>
+    <string name="rise_text">%1$s pada %2$s</string>
+    <plurals name="action_snooze">
+        <item quantity="other">Tunda (%1$d lagi)</item>
+    </plurals>
+    <string name="action_dismiss">Matikan</string>
+    <string name="rise_open_to_dismiss">Buka untuk mematikan</string>
+    <plurals name="mission_steps">
+        <item quantity="other">Berjalan %1$d langkah untuk mematikan penggera.</item>
+    </plurals>
+    <plurals name="mission_steps_progress">
+        <item quantity="other">%1$d daripada %2$d langkah</item>
+    </plurals>
+    <string name="mission_qr">Imbas kod QR Bangun Subuh anda untuk mematikan penggera.</string>
+    <string name="mission_qr_camera">Paparan kamera untuk mengimbas kod Bangun Subuh anda</string>
+    <string name="mission_qr_wrong">Itu bukan kod Bangun Subuh anda. Cuba kod yang anda cetak.</string>
+
+    <string name="tarawih_title">Tarawih</string>
+    <string name="tarawih_text">Peringatan untuk solat Tarawih malam ini.</string>
+</resources>

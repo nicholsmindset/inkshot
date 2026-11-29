@@ -1,0 +1,173 @@
+{
+  "source": "Maker settings paths as documented by dontkillmyapp.com and each maker's support pages; setting names vary by OS version. TODO(device-verify): confirm each step on the Samsung, Xiaomi and Oppo/Realme test phones and update reviewedOn. Malay text (titleMs/bodyMs): TODO(ms-review); setting names are kept as shown on English-language phones.",
+  "reviewedOn": "2026-11-29",
+  "guides": [
+    {
+      "oem": "SAMSUNG",
+      "title": "Samsung: keep Deen Hustle awake",
+      "appliesTo": "One UI 4 and later",
+      "steps": [
+        {
+          "title": "Set battery to Unrestricted",
+          "body": "Open app info, tap Battery, then choose Unrestricted.",
+          "settingName": "Unrestricted",
+          "target": "APP_DETAILS",
+          "titleMs": "Tetapkan bateri kepada Unrestricted",
+          "bodyMs": "Buka maklumat aplikasi, ketik Bateri, kemudian pilih Unrestricted (Tidak terhad)."
+        },
+        {
+          "title": "Add to Never sleeping apps",
+          "body": "Settings > Battery (or Battery and device care) > Background usage limits > Never sleeping apps > + > Deen Hustle.",
+          "settingName": "Never sleeping apps",
+          "target": "NONE",
+          "titleMs": "Tambah ke Never sleeping apps",
+          "bodyMs": "Tetapan > Bateri (atau Penjagaan bateri dan peranti) > Had penggunaan latar belakang > Never sleeping apps > + > Deen Hustle."
+        },
+        {
+          "title": "Check it is not in Sleeping apps",
+          "body": "In the same Background usage limits screen, make sure Deen Hustle is not listed under Sleeping apps or Deep sleeping apps.",
+          "settingName": "Deep sleeping apps",
+          "target": "NONE",
+          "titleMs": "Pastikan ia tiada dalam Sleeping apps",
+          "bodyMs": "Dalam skrin Had penggunaan latar belakang yang sama, pastikan Deen Hustle tidak tersenarai dalam Sleeping apps atau Deep sleeping apps."
+        }
+      ],
+      "titleMs": "Samsung: pastikan Deen Hustle sentiasa aktif",
+      "appliesToMs": "One UI 4 dan kemudian"
+    },
+    {
+      "oem": "XIAOMI",
+      "title": "Xiaomi / Redmi / POCO: allow background alarms",
+      "appliesTo": "MIUI 12–14, HyperOS",
+      "steps": [
+        {
+          "title": "Turn on Autostart",
+          "body": "Open app info and turn on Autostart. On some versions it is in Security app > Permissions > Autostart.",
+          "settingName": "Autostart",
+          "target": "COMPONENT",
+          "component": "com.miui.securitycenter/com.miui.permcenter.autostart.AutoStartManagementActivity",
+          "titleMs": "Hidupkan Autostart",
+          "bodyMs": "Buka maklumat aplikasi dan hidupkan Autostart. Pada sesetengah versi ia berada dalam aplikasi Security > Permissions > Autostart."
+        },
+        {
+          "title": "Set Battery saver to No restrictions",
+          "body": "App info > Battery saver (or Battery) > No restrictions.",
+          "settingName": "No restrictions",
+          "target": "APP_DETAILS",
+          "titleMs": "Tetapkan Battery saver kepada No restrictions",
+          "bodyMs": "Maklumat aplikasi > Battery saver (atau Bateri) > No restrictions."
+        },
+        {
+          "title": "Lock the app in Recents (optional)",
+          "body": "Open Recents, long-press Deen Hustle and tap the lock icon so cleaning does not close it.",
+          "settingName": "Lock",
+          "target": "NONE",
+          "titleMs": "Kunci aplikasi dalam Recents (pilihan)",
+          "bodyMs": "Buka Recents, tekan lama Deen Hustle dan ketik ikon kunci supaya pembersihan tidak menutupnya."
+        }
+      ],
+      "titleMs": "Xiaomi / Redmi / POCO: benarkan penggera latar belakang",
+      "appliesToMs": "MIUI 12–14, HyperOS"
+    },
+    {
+      "oem": "OPPO",
+      "title": "Oppo / Realme / OnePlus: allow background activity",
+      "appliesTo": "ColorOS 12 and later, Realme UI 3 and later, OxygenOS 13 and later",
+      "steps": [
+        {
+          "title": "Allow background activity",
+          "body": "App info > Battery usage (or Battery) > turn on Allow background activity.",
+          "settingName": "Allow background activity",
+          "target": "APP_DETAILS",
+          "titleMs": "Benarkan aktiviti latar belakang",
+          "bodyMs": "Maklumat aplikasi > Penggunaan bateri (atau Bateri) > hidupkan Allow background activity."
+        },
+        {
+          "title": "Allow auto launch",
+          "body": "In the same screen turn on Allow auto launch. On some versions: Settings > Apps > Auto launch > Deen Hustle.",
+          "settingName": "Allow auto launch",
+          "target": "APP_DETAILS",
+          "titleMs": "Benarkan auto launch",
+          "bodyMs": "Dalam skrin yang sama hidupkan Allow auto launch. Pada sesetengah versi: Tetapan > Aplikasi > Auto launch > Deen Hustle."
+        },
+        {
+          "title": "Allow foreground activity",
+          "body": "Also turn on Allow foreground activity if your phone shows it.",
+          "settingName": "Allow foreground activity",
+          "target": "APP_DETAILS",
+          "titleMs": "Benarkan aktiviti latar depan",
+          "bodyMs": "Hidupkan juga Allow foreground activity jika telefon anda menunjukkannya."
+        }
+      ],
+      "titleMs": "Oppo / Realme / OnePlus: benarkan aktiviti latar belakang",
+      "appliesToMs": "ColorOS 12 dan kemudian, Realme UI 3 dan kemudian, OxygenOS 13 dan kemudian"
+    },
+    {
+      "oem": "VIVO",
+      "title": "Vivo / iQOO: allow high background power use",
+      "appliesTo": "Funtouch OS 11 and later, OriginOS",
+      "steps": [
+        {
+          "title": "Allow high background power consumption",
+          "body": "Settings > Battery > Background power consumption management > Deen Hustle > Allow high background power consumption.",
+          "settingName": "Allow high background power consumption",
+          "target": "NONE",
+          "titleMs": "Benarkan penggunaan kuasa latar belakang tinggi",
+          "bodyMs": "Tetapan > Bateri > Pengurusan penggunaan kuasa latar belakang > Deen Hustle > Allow high background power consumption."
+        },
+        {
+          "title": "Turn on Autostart",
+          "body": "Settings > Apps > Autostart (or i Manager > App manager > Autostart manager) > turn on Deen Hustle.",
+          "settingName": "Autostart",
+          "target": "APP_DETAILS",
+          "titleMs": "Hidupkan Autostart",
+          "bodyMs": "Tetapan > Aplikasi > Autostart (atau i Manager > App manager > Autostart manager) > hidupkan Deen Hustle."
+        }
+      ],
+      "titleMs": "Vivo / iQOO: benarkan penggunaan kuasa latar belakang tinggi",
+      "appliesToMs": "Funtouch OS 11 dan kemudian, OriginOS"
+    },
+    {
+      "oem": "HUAWEI",
+      "title": "Huawei / Honor: manage app launch manually",
+      "appliesTo": "EMUI 10 and later, MagicOS",
+      "steps": [
+        {
+          "title": "Manage launch manually",
+          "body": "Settings > Battery > App launch > Deen Hustle > turn off Manage automatically.",
+          "settingName": "Manage automatically",
+          "target": "NONE",
+          "titleMs": "Urus pelancaran secara manual",
+          "bodyMs": "Tetapan > Bateri > App launch > Deen Hustle > matikan Manage automatically."
+        },
+        {
+          "title": "Allow all three",
+          "body": "In the pop-up, turn on Auto-launch, Secondary launch and Run in background, then tap OK.",
+          "settingName": "Run in background",
+          "target": "NONE",
+          "titleMs": "Benarkan ketiga-tiganya",
+          "bodyMs": "Dalam tetingkap timbul, hidupkan Auto-launch, Secondary launch dan Run in background, kemudian ketik OK."
+        }
+      ],
+      "titleMs": "Huawei / Honor: urus pelancaran aplikasi secara manual",
+      "appliesToMs": "EMUI 10 dan kemudian, MagicOS"
+    },
+    {
+      "oem": "OTHER",
+      "title": "Keep adhan alarms reliable",
+      "appliesTo": "Android 8 and later",
+      "steps": [
+        {
+          "title": "Don't optimise battery for Deen Hustle",
+          "body": "Open the battery optimisation list, choose All apps, find Deen Hustle and choose Don't optimise (or Unrestricted).",
+          "settingName": "Don't optimise",
+          "target": "BATTERY_OPTIMIZATION_LIST",
+          "titleMs": "Jangan optimumkan bateri untuk Deen Hustle",
+          "bodyMs": "Buka senarai pengoptimuman bateri, pilih Semua aplikasi, cari Deen Hustle dan pilih Don't optimise (atau Unrestricted)."
+        }
+      ],
+      "titleMs": "Pastikan penggera azan boleh dipercayai",
+      "appliesToMs": "Android 8 dan kemudian"
+    }
+  ]
+}

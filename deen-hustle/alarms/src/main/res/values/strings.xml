@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="sound_placeholder_a">Placeholder tone A</string>
+    <string name="sound_placeholder_b">Placeholder tone B</string>
+
+    <string name="channel_group_adhan">Adhan</string>
+    <string name="channel_adhan">Adhan: %1$s</string>
+    <string name="channel_adhan_description">Plays the adhan at prayer time.</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_reminders_description">Before-prayer and iqamah reminders.</string>
+    <string name="channel_silent">Silent</string>
+    <string name="channel_silent_description">Quiet prayer-time notifications with no sound.</string>
+
+    <string name="adhan_title">It\'s time for %1$s</string>
+    <string name="adhan_text">Prayer time %1$s</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_stop_description">Stop the %1$s adhan</string>
+    <string name="reminder_title">%1$s in %2$d min</string>
+    <string name="iqamah_title">%1$s iqamah</string>
+    <string name="iqamah_text">Iqamah is starting soon.</string>
+    <string name="late_title">%1$s time has started</string>
+    <string name="late_text">It began at %1$s while your phone was asleep or off.</string>
+
+    <string name="window_until">%1$s · until %2$s</string>
+    <string name="window_between">No prayer window now</string>
+    <string name="window_next">Next: %1$s at %2$s</string>
+
+    <string name="action_prayed">I\'ve prayed</string>
+    <string name="duha_title">Duha time has started</string>
+    <string name="duha_text">Until about %1$s</string>
+    <string name="tahajjud_title">The last third of the night has begun</string>
+    <string name="tahajjud_text">%1$s is at %2$s</string>
+
+    <string name="rise_title">Fajr Rise</string>
+    <string name="rise_text">%1$s at %2$s</string>
+    <plurals name="action_snooze">
+        <item quantity="one">Snooze (%1$d left)</item>
+        <item quantity="other">Snooze (%1$d left)</item>
+    </plurals>
+    <string name="action_dismiss">Turn off</string>
+    <string name="rise_open_to_dismiss">Open to turn off</string>
+    <plurals name="mission_steps">
+        <item quantity="one">Walk %1$d step to turn off the alarm.</item>
+        <item quantity="other">Walk %1$d steps to turn off the alarm.</item>
+    </plurals>
+    <plurals name="mission_steps_progress">
+        <item quantity="one">%1$d of %2$d step</item>
+        <item quantity="other">%1$d of %2$d steps</item>
+    </plurals>
+    <string name="mission_qr">Scan your Fajr Rise QR code to turn off the alarm.</string>
+    <string name="mission_qr_camera">Camera view for scanning your Fajr Rise code</string>
+    <string name="mission_qr_wrong">That isn\'t your Fajr Rise code. Try the one you printed.</string>
+
+    <string name="tarawih_title">Tarawih</string>
+    <string name="tarawih_text">A reminder for Tarawih tonight.</string>
+</resources>
