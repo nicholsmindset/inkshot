@@ -34,6 +34,9 @@ data class AlarmSettings(
     val fajrAdhanSoundId: String = DEFAULT_FAJR_SOUND_ID,
     /** Pre-prayer reminder, minutes before each enabled adhan, or null for none (FR-06). */
     val reminderMinutesBefore: Int? = null,
+    /** Optional Sunnah reminders (FR-10), off by default. */
+    val duhaReminder: Boolean = false,
+    val tahajjudReminder: Boolean = false,
 ) {
     init {
         reminderMinutesBefore?.let { require(it in REMINDER_RANGE) { "reminder must be in $REMINDER_RANGE, was $it" } }

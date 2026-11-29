@@ -28,4 +28,11 @@
     <!-- TODO(ms-review) -->
     <string name="window_between">Tiada waktu solat sekarang</string>
     <string name="window_next">Seterusnya: %1$s pada %2$s</string>
+
+    <string name="action_prayed">Sudah solat</string>
+    <string name="duha_title">Waktu Duha telah masuk</string>
+    <string name="duha_text">Hingga lebih kurang %1$s</string>
+    <!-- TODO(ms-review) -->
+    <string name="tahajjud_title">Sepertiga malam terakhir telah bermula</string>
+    <string name="tahajjud_text">%1$s pada %2$s</string>
 </resources>

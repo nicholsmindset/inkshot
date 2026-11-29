@@ -1,6 +1,8 @@
 package com.deenhustle.app.today
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,7 +26,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -35,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -47,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import com.deenhustle.app.R
 import com.deenhustle.app.core.Prayer
 import com.deenhustle.app.core.alarm.AlertMode
+import com.deenhustle.app.core.track.PrayerStatus
 import com.deenhustle.app.core.displayName
 import com.deenhustle.app.ui.AppIcons
 import com.deenhustle.app.ui.Format
@@ -60,7 +66,7 @@ import kotlin.time.Duration
 @Composable
 fun TodayScreen(viewModel: TodayViewModel, needsAttention: Boolean, onOpenHealth: () -> Unit) {
     val state by viewModel.state.collectAsState()
-    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode)
+    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log)
 }
 
 /** Stateless Today (FR-03), so it can be UI-tested without Hilt. */
@@ -72,8 +78,10 @@ fun TodayContent(
     onOpenHealth: () -> Unit,
     onCycleMode: (Prayer) -> Unit,
     modifier: Modifier = Modifier,
+    onLog: (Prayer, PrayerStatus?) -> Unit = { _, _ -> },
 ) {
     var showSource by rememberSaveable { mutableStateOf(false) }
+    var logging by rememberSaveable { mutableStateOf<Prayer?>(null) }
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -85,7 +93,20 @@ fun TodayContent(
         }
         DateHeader(state, onSourceClick = { showSource = true })
         NextPrayerCard(state)
-        DayList(state, onCycleMode)
+        DayList(state, onCycleMode, onOpenLog = { logging = it })
+    }
+    val loggingPrayer = logging
+    if (loggingPrayer != null && state != null) {
+        ModalBottomSheet(onDismissRequest = { logging = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            StatusPicker(
+                name = loggingPrayer.displayName(state.nameStyle),
+                current = state.rows.first { it.prayer == loggingPrayer }.status,
+                onPick = { status ->
+                    onLog(loggingPrayer, status)
+                    logging = null
+                },
+            )
+        }
     }
     if (showSource && state != null) {
         // Fully expanded: the explanation is short, and at 200% font a half sheet would hide most of it.
@@ -154,7 +175,7 @@ private fun NextPrayerCard(state: TodayState) {
 }
 
 @Composable
-private fun DayList(state: TodayState, onCycleMode: (Prayer) -> Unit) {
+private fun DayList(state: TodayState, onCycleMode: (Prayer) -> Unit, onOpenLog: (Prayer) -> Unit) {
     Column {
         Text(stringResource(R.string.today_list_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() }.padding(bottom = 8.dp))
         state.rows.forEach { row ->
@@ -167,9 +188,18 @@ private fun DayList(state: TodayState, onCycleMode: (Prayer) -> Unit) {
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+                val logLabel = stringResource(R.string.today_log_action, name)
+                Column(
+                    Modifier.weight(1f).then(
+                        if (row.prayer.isFard) Modifier.clickable(onClickLabel = logLabel, role = Role.Button) { onOpenLog(row.prayer) } else Modifier,
+                    ).semantics(mergeDescendants = true) {},
+                ) {
                     Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = if (row.isCurrent) FontWeight.SemiBold else FontWeight.Normal)
                     if (row.isCurrent) Text(stringResource(R.string.today_now), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                    when {
+                        row.status != null -> Text(statusLabel(row.status), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        row.prayer.isFard -> Text(stringResource(R.string.today_tap_to_log), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+                    }
                 }
                 Text(time, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.End, modifier = Modifier.padding(end = 4.dp))
                 val mode = row.mode
@@ -202,6 +232,37 @@ private fun DayList(state: TodayState, onCycleMode: (Prayer) -> Unit) {
         }
     }
 }
+
+@Composable
+private fun StatusPicker(name: String, current: PrayerStatus?, onPick: (PrayerStatus?) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.log_title, name), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() }.padding(bottom = 8.dp))
+        PrayerStatus.entries.forEach { status ->
+            Row(
+                Modifier.fillMaxWidth().selectable(selected = current == status, role = Role.RadioButton) { onPick(status) }.padding(vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = current == status, onClick = null)
+                Text(statusLabel(status), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 12.dp))
+            }
+        }
+        if (current != null) {
+            TextButton(onClick = { onPick(null) }) { Text(stringResource(R.string.log_clear)) }
+        }
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+fun statusLabel(status: PrayerStatus): String = stringResource(
+    when (status) {
+        PrayerStatus.ON_TIME -> R.string.status_on_time
+        PrayerStatus.LATE -> R.string.status_late
+        PrayerStatus.MOSQUE -> R.string.status_mosque
+        PrayerStatus.QADA -> R.string.status_qada
+        PrayerStatus.MISSED -> R.string.status_missed
+    },
+)
 
 @Composable
 private fun SourceSheet(state: TodayState) {

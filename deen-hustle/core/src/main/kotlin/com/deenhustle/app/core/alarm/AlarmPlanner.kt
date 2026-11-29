@@ -2,12 +2,15 @@ package com.deenhustle.app.core.alarm
 
 import com.deenhustle.app.core.Prayer
 import com.deenhustle.app.core.PrayerDay
+import com.deenhustle.app.core.track.SunnahParameters
+import com.deenhustle.app.core.track.SunnahTimes
 import kotlinx.datetime.LocalDate
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
-enum class AlarmKind { ADHAN, REMINDER, IQAMAH }
+/** DUHA and TAHAJJUD are optional Sunnah reminders (FR-10); their `prayer` is the adjacent fard prayer. */
+enum class AlarmKind { ADHAN, REMINDER, IQAMAH, DUHA, TAHAJJUD }
 
 /** One alarm to hand to AlarmManager. [requestCode] is stable, so rescheduling replaces, never duplicates. */
 data class PlannedAlarm(
@@ -15,7 +18,7 @@ data class PlannedAlarm(
     val prayer: Prayer,
     val date: LocalDate,
     val triggerAt: Instant,
-    /** The prayer's own time (equals [triggerAt] for ADHAN). */
+    /** The prayer's own time (equals [triggerAt] for ADHAN); for DUHA/TAHAJJUD, when the window ends. */
     val prayerTime: Instant,
 ) {
     val requestCode: Int get() = AlarmRequestCodes.of(kind, prayer, date)
@@ -43,7 +46,12 @@ object AlarmPlanner {
     /** How many calendar days of prayer times [plan] needs, starting at today (local). */
     const val DAYS_NEEDED = 8
 
-    fun plan(now: Instant, days: List<PrayerDay>, settings: AlarmSettings): List<PlannedAlarm> {
+    fun plan(
+        now: Instant,
+        days: List<PrayerDay>,
+        settings: AlarmSettings,
+        sunnah: SunnahParameters = SunnahParameters(),
+    ): List<PlannedAlarm> {
         val end = now + WINDOW
         val out = ArrayList<PlannedAlarm>()
         for (day in days) {
@@ -55,6 +63,16 @@ object AlarmPlanner {
                 out += PlannedAlarm(AlarmKind.ADHAN, prayer, day.date, at, at)
                 settings.reminderMinutesBefore?.let { out += PlannedAlarm(AlarmKind.REMINDER, prayer, day.date, at - it.minutes, at) }
                 alarm.iqamahOffsetMinutes?.let { out += PlannedAlarm(AlarmKind.IQAMAH, prayer, day.date, at + it.minutes, at) }
+            }
+        }
+        days.forEachIndexed { i, day ->
+            if (settings.duhaReminder) {
+                val duha = SunnahTimes.duha(day, sunnah)
+                out += PlannedAlarm(AlarmKind.DUHA, Prayer.DHUHR, day.date, duha.start, prayerTime = duha.end)
+            }
+            if (settings.tahajjudReminder && i > 0) {
+                val night = SunnahTimes.lastThirdOfNight(days[i - 1], day)
+                out += PlannedAlarm(AlarmKind.TAHAJJUD, Prayer.FAJR, day.date, night.start, prayerTime = night.end)
             }
         }
         return out.filter { it.triggerAt > now && it.triggerAt <= end }.sortedBy { it.triggerAt }

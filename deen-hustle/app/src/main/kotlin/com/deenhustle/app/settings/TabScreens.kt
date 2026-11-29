@@ -123,9 +123,3 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
         Text(stringResource(R.string.more_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
-
-/** Track (Prompt 7) and Qibla (Prompt 6) arrive next. */
-@Composable
-fun ComingSoonTab(title: String, body: String) {
-    TabColumn(title) { Text(body, style = MaterialTheme.typography.bodyLarge) }
-}

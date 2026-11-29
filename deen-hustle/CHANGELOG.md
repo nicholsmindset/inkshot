@@ -4,6 +4,15 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 7 — Tracker, streaks, Sunnah reminders (FR-10)
+- Room `tracker.db` (credential-protected; personal data): `prayer_log(date, prayer, status: ON_TIME | LATE | MOSQUE | QADA | MISSED, loggedAt)`, one row per prayer per day (re-logging replaces), plus a qada counter that never goes below zero. Schema exported.
+- Logging from: the Today list (tap a prayer → status picker, or Clear; the logged status shows on the row) and the adhan notification's "I've prayed" action (logs On time unless the user already chose a status, stops the adhan, clears the notification). Widget/tile come in Prompt 9.
+- Streak rules in `:core` (unit-tested): a day counts when all 5 fard are logged with any status except MISSED (QADA counts); one grace day per rolling 7 days bridges a non-counting day but doesn't add to the count; an unfinished today never breaks the streak; month and year boundaries don't matter.
+- Track tab: current/best streak with encouraging copy ("Every prayer is a fresh start", grace-day notes), 7-day week grid (glyph + colour + TalkBack label per cell), month heatmap (Monday-first, intensity by prayers logged, labelled cells, previous/next month), qada counter (+/−), export.
+- Optional Sunnah reminders (off by default, Reminders channel): Duha (Syuruk + 20 min → Zohor − 10 min) and the last third of the night (Maghrib → Subuh), parameters in `content/sunnah_times.json` with a source and TODO(asatizah-review); a test keeps code defaults equal to the file. Neutral copy, no hadith or ruling text.
+- CSV export of all tracker data (`date,prayer,status,logged_at_utc` + qada outstanding) written to app-private cache and opened in the share sheet via FileProvider. No cloud.
+- Tests: 20 streak/Sunnah (grace day, second miss within 7 days, grace refresh after exactly 7 days, two misses in a row, grace can't start a streak, month and year boundaries, QADA days, Duha/last-third times, planner integration), CSV format, tracker repository (replace/clear, notification never overwrites a user choice, qada floor), 10 Compose UI (streak copy, grace, labelled grid cells, heatmap, qada ± and floor, toggles, export, 200% font, Today picker).
+
 ### Prompt 6 — Qibla 2.0 (FR-11)
 - `:core` `QiblaCalculator`: great-circle initial bearing to the Kaaba (21.4225, 39.8262) from TRUE north, and distance. Singapore = 293° (west-north-west), 7,268 km; checked against KL, Jakarta, Sydney, London and New York reference bearings (±0.6°).
 - `CircularLowPass` (sin/cos averaging, so 359° → 1° never swings through 180°), `AlignmentTracker` (aligned within ±3°, leaves at 4.5° to avoid flicker; one haptic tick on entry), 16-point cardinal names, and a NOAA `SolarPosition` (checked at MUIS Zohor — sun high in the south — and MUIS Syuruk — on the horizon at ~112°).

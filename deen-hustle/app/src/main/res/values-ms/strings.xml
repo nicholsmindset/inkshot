@@ -85,7 +85,6 @@
     <string name="tab_qibla">Kiblat</string>
     <string name="tab_alarms">Penggera</string>
     <string name="tab_more">Lagi</string>
-    <string name="track_soon">Penjejak solat akan tiba dalam kemas kini seterusnya.</string>
 
     <string name="today_next">Solat seterusnya</string>
     <string name="today_next_spoken">Solat seterusnya: %1$s dalam %2$s, pada %3$s</string>
@@ -167,4 +166,48 @@
     <string name="dir_wnw">barat-barat laut</string>
     <string name="dir_nw">barat laut</string>
     <string name="dir_nnw">utara-barat laut</string>
+    <string name="today_log_action">Catat %1$s</string>
+    <string name="today_tap_to_log">Ketik untuk catat</string>
+    <string name="log_title">Catat %1$s</string>
+    <string name="log_clear">Padam</string>
+    <string name="status_on_time">Tepat waktu</string>
+    <string name="status_late">Lewat</string>
+    <string name="status_mosque">Di masjid</string>
+    <string name="status_qada">Diqada</string>
+    <!-- TODO(ms-review): gentle word for "missed" -->
+    <string name="status_missed">Tertinggal</string>
+    <string name="status_not_logged">Belum dicatat</string>
+    <plurals name="streak_current">
+        <item quantity="other">Berturut-turut %1$d hari</item>
+    </plurals>
+    <plurals name="streak_best">
+        <item quantity="other">Terbaik: %1$d hari</item>
+    </plurals>
+    <string name="streak_keep_going">Teruskan, satu solat pada satu masa.</string>
+    <string name="streak_fresh_start">Setiap solat ialah permulaan baharu.</string>
+    <string name="streak_how">Catat kelima-lima solat dalam sehari untuk memulakan rentetan.</string>
+    <string name="grace_used">Hari kelonggaran pada %1$s mengekalkan rentetan anda.</string>
+    <string name="grace_available">Satu hari kelonggaran tersedia jika anda perlukannya minggu ini.</string>
+    <string name="grace_resting">Hari kelonggaran anda diperbaharui dalam 7 hari.</string>
+    <string name="track_week">Minggu ini</string>
+    <string name="track_legend">✓ tepat waktu · ⌂ masjid · ◷ lewat · ↺ qada · – tertinggal · · belum dicatat</string>
+    <string name="track_prev_month">Sebelumnya</string>
+    <string name="track_next_month">Seterusnya</string>
+    <plurals name="heatmap_day">
+        <item quantity="other">%1$s: %2$d solat dicatat</item>
+    </plurals>
+    <string name="qada_title">Solat qada untuk diganti</string>
+    <string name="qada_add">Tambah satu solat qada</string>
+    <string name="qada_subtract">Kurangkan satu solat qada</string>
+    <plurals name="qada_count">
+        <item quantity="other">%1$d solat</item>
+    </plurals>
+    <string name="qada_body">Hanya anda yang melihat ini. Ubah apabila anda mengganti solat.</string>
+    <string name="sunnah_title">Peringatan sunat</string>
+    <string name="sunnah_duha">Duha</string>
+    <string name="sunnah_duha_body">Peringatan senyap apabila waktu Duha bermula, lebih kurang 20 minit selepas matahari terbit.</string>
+    <string name="sunnah_tahajjud">Sepertiga malam terakhir</string>
+    <string name="sunnah_tahajjud_body">Peringatan senyap apabila sepertiga malam terakhir bermula, untuk Tahajud.</string>
+    <string name="track_export">Eksport ke CSV</string>
+    <string name="track_export_note">Mencipta fail dalam telefon anda dan membuka helaian kongsi. Tiada apa-apa dimuat naik.</string>
 </resources>

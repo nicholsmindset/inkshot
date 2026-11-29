@@ -26,6 +26,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Share sheet for the user's own CSV export (FR-10); app-private cache only. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <!-- WorkManager is initialised on demand with HiltWorkerFactory (DeenHustleApp). -->
         <provider
             android:name="androidx.startup.InitializationProvider"

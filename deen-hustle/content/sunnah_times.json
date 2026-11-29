@@ -1,0 +1,9 @@
+{
+  "source": "Commonly used timing conventions in Singapore/Malaysia prayer timetables: Duha from about 20 minutes after sunrise until about 10 minutes before Zohor; the night measured from Maghrib to Subuh for the last third. TODO(asatizah-review): confirm offsets and the night definition before launch. No hadith or ruling text is shown in the app.",
+  "reviewedOn": "2026-11-29",
+  "nightDefinition": "maghrib-to-fajr",
+  "parameters": {
+    "duhaStartAfterSunriseMinutes": 20,
+    "duhaEndBeforeDhuhrMinutes": 10
+  }
+}

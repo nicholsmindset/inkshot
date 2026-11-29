@@ -56,6 +56,7 @@ internal object AlarmNotifier {
             .setContentIntent(AlarmIntents.showToday(context))
             .setDeleteIntent(AdhanPlaybackService.stopPendingIntent(context))
             .addAction(0, context.getString(R.string.action_stop), AdhanPlaybackService.stopPendingIntent(context))
+            .addAction(0, context.getString(R.string.action_prayed), PrayedReceiver.pendingIntent(context, request, PLAYING_NOTIFICATION_ID))
         if (wantsFullScreen(request) && canUseFullScreenIntent(context)) {
             builder.setFullScreenIntent(AdhanAlarmActivity.pendingIntent(context, request), true)
         }
@@ -77,14 +78,34 @@ internal object AlarmNotifier {
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setContentIntent(AlarmIntents.showToday(context))
                 .setAutoCancel(true)
+                .addAction(0, context.getString(R.string.action_prayed), PrayedReceiver.pendingIntent(context, request, notificationId))
                 .build(),
         )
     }
 
     /** SILENT mode: a quiet notification only. */
     fun postSilentAdhan(context: Context, request: AdhanRequest, notificationId: Int) {
-        post(context, notificationId, simple(context, AlarmChannels.SILENT, context.getString(R.string.adhan_title, request.name), context.getString(R.string.adhan_text, clock(request.prayerTime, request.timeZone))))
+        val n = NotificationCompat.Builder(context, AlarmChannels.SILENT)
+            .setSmallIcon(R.drawable.ic_stat_adhan)
+            .setContentTitle(context.getString(R.string.adhan_title, request.name))
+            .setContentText(context.getString(R.string.adhan_text, clock(request.prayerTime, request.timeZone)))
+            .setContentIntent(AlarmIntents.showToday(context))
+            .setAutoCancel(true)
+            .addAction(0, context.getString(R.string.action_prayed), PrayedReceiver.pendingIntent(context, request, notificationId))
+            .build()
+        post(context, notificationId, n)
     }
+
+    /** Optional Sunnah reminders (FR-10). Neutral, factual copy; no hadith or ruling text. */
+    fun postDuha(context: Context, endsAt: Instant, zone: TimeZone, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.duha_title), context.getString(R.string.duha_text, clock(endsAt, zone))))
+    }
+
+    fun postTahajjud(context: Context, fajrName: String, fajrAt: Instant, zone: TimeZone, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.tahajjud_title), context.getString(R.string.tahajjud_text, fajrName, clock(fajrAt, zone))))
+    }
+
+    fun cancel(context: Context, notificationId: Int) = NotificationManagerCompat.from(context).cancel(notificationId)
 
     fun postReminder(context: Context, name: String, prayerTime: Instant, zone: TimeZone, minutes: Long, notificationId: Int) {
         post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.reminder_title, name, minutes), context.getString(R.string.adhan_text, clock(prayerTime, zone))))

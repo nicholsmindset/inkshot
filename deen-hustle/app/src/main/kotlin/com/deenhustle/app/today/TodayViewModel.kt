@@ -12,6 +12,9 @@ import com.deenhustle.app.core.PrayerLocation
 import com.deenhustle.app.core.PrayerMoment
 import com.deenhustle.app.core.alarm.AlarmSettings
 import com.deenhustle.app.core.alarm.AlertMode
+import com.deenhustle.app.core.track.PrayerLog
+import com.deenhustle.app.core.track.PrayerStatus
+import com.deenhustle.app.data.track.TrackerRepository
 import com.deenhustle.app.data.DisplaySettingsStore
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.PrayerTimesRepository
@@ -39,7 +42,15 @@ import kotlin.time.Clock
 import kotlin.time.Instant
 
 /** One line in Today's day list. [mode] is null for Syuruk (never alarms). */
-data class TodayRow(val prayer: Prayer, val time: Instant, val mode: AlertMode?, val enabled: Boolean, val isCurrent: Boolean)
+data class TodayRow(
+    val prayer: Prayer,
+    val time: Instant,
+    val mode: AlertMode?,
+    val enabled: Boolean,
+    val isCurrent: Boolean,
+    /** What the user logged for this prayer today (FR-10), or null. Always null for Syuruk. */
+    val status: PrayerStatus? = null,
+)
 
 data class TodayState(
     val date: LocalDate,
@@ -61,6 +72,7 @@ class TodayViewModel @Inject constructor(
     locationSettings: LocationSettings,
     displaySettings: DisplaySettingsStore,
     private val alarmSettings: AlarmSettingsStore,
+    private val tracker: TrackerRepository,
     private val clock: Clock,
 ) : ViewModel() {
 
@@ -73,12 +85,12 @@ class TodayViewModel @Inject constructor(
         }
     }
 
-    val state: StateFlow<TodayState?> = combine(ticker, locationSettings.location, displaySettings.settings, alarmSettings.settings) { now, loc, display, alarms ->
-        Inputs(now, loc, display.nameStyle, alarms)
+    val state: StateFlow<TodayState?> = combine(ticker, locationSettings.location, displaySettings.settings, alarmSettings.settings, tracker.allLogs) { now, loc, display, alarms, logs ->
+        Inputs(now, loc, display.nameStyle, alarms, logs)
     }.mapLatest { build(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    private data class Inputs(val now: Instant, val location: PrayerLocation, val style: NameStyle, val alarms: AlarmSettings)
+    private data class Inputs(val now: Instant, val location: PrayerLocation, val style: NameStyle, val alarms: AlarmSettings, val logs: List<PrayerLog>)
 
     private suspend fun build(i: Inputs): TodayState {
         val zone = i.location.timeZone
@@ -87,6 +99,7 @@ class TodayViewModel @Inject constructor(
         val t = prayerTimes.getDay(date, i.location)
         val n = prayerTimes.getDay(date.plus(DatePeriod(days = 1)), i.location)
         val moment = PrayerClock.moment(i.now, y, t, n)
+        val logged = i.logs.filter { it.date == date }.associate { it.prayer to it.status }
         val rows = Prayer.entries.map { p ->
             TodayRow(
                 prayer = p,
@@ -94,10 +107,20 @@ class TodayViewModel @Inject constructor(
                 mode = if (p.isFard) i.alarms[p].mode else null,
                 enabled = p.isFard && i.alarms[p].enabled,
                 isCurrent = moment.current?.let { it.prayer == p && it.start == t.instantOf(p) } == true,
+                status = logged[p],
             )
         }
         val dataset = if (t.source == com.deenhustle.app.core.TimesSource.MUIS) prayerTimes.datasetInfo(date) else null
         return TodayState(date, HijriCalendar.from(date), zone, i.style, moment, t, rows, i.location, dataset)
+    }
+
+    /** Log (or with null, clear) today's [prayer] from the Today list (FR-10). */
+    fun log(prayer: Prayer, status: PrayerStatus?) {
+        if (!prayer.isFard) return
+        viewModelScope.launch {
+            val date = state.value?.date ?: return@launch
+            if (status == null) tracker.clear(date, prayer) else tracker.log(date, prayer, status)
+        }
     }
 
     /** Tap on a prayer's mode icon: SOUND → VIBRATE → SILENT → SOUND (FR-05). Read at fire time, so no reschedule. */

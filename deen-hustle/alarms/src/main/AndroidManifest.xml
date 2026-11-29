@@ -36,6 +36,10 @@
         </receiver>
 
         <receiver
+            android:name=".PrayedReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".WindowRefreshReceiver"
             android:directBootAware="true"
             android:exported="false" />

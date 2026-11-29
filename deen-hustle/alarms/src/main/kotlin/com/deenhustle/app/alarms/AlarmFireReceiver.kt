@@ -75,6 +75,14 @@ class AlarmFireReceiver : BroadcastReceiver() {
                     AlarmNotifier.postIqamah(context, name, code)
                     log(fired, AlarmEvent.FIRED, null)
                 }
+                AlarmKind.DUHA -> {
+                    AlarmNotifier.postDuha(context, fired.prayerTime, zone, code)
+                    log(fired, AlarmEvent.FIRED, null)
+                }
+                AlarmKind.TAHAJJUD -> {
+                    AlarmNotifier.postTahajjud(context, name, fired.prayerTime, zone, code)
+                    log(fired, AlarmEvent.FIRED, null)
+                }
             }
         }
         if (!fired.isTest) scheduler.reschedule("after-fire") // keep the rolling window topped up
