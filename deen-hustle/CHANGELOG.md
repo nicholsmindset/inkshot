@@ -13,3 +13,6 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 - Placeholder "Deen Hustle" Compose screen with deep-emerald theme, light + dark.
 - CI: `.github/workflows/deen-hustle-ci.yml` runs unit tests + lint on pushes touching `deen-hustle/**`.
 - `.gitignore` excludes keystores, `local.properties`, `.env*`.
+- Backup and device-transfer disabled (`allowBackup=false` + data-extraction rules excluding all domains) — on-device data stays on the device.
+- Google's Maven Central mirror added for `org.robolectric` only (Maven Central rate-limits its 165 MB native runtime jar).
+- Smoke tests in `:data` (DataStore) and `:alarms` (AlarmManager) so every module's test task runs.
