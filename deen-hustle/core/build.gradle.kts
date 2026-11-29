@@ -19,6 +19,7 @@ dependencies {
     api(libs.kotlinx.datetime)
     api(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.adhan)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)

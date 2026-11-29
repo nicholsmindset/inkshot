@@ -16,6 +16,7 @@ glance = "1.2.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-coroutines = "1.11.0"
+adhan = "0.0.7"
 junit5 = "5.14.5"
 junit4 = "4.13.2"
 robolectric = "4.18.1"
@@ -63,6 +64,9 @@ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
+
+# Prayer-time calculation (offline, pure Kotlin; fallback only — FR-02)
+adhan = { module = "com.batoulapps.adhan:adhan2", version.ref = "adhan" }
 
 # Testing
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit5" }

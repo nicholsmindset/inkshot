@@ -2,6 +2,7 @@ package com.deenhustle.app.core
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlin.time.Instant
 
@@ -9,7 +10,8 @@ import kotlin.time.Instant
 enum class TimesSource { MUIS, CALCULATED }
 
 /**
- * The six times for one civil day, as wall-clock times in Asia/Singapore.
+ * The six times for one civil day, as wall-clock times in [timeZone] (Asia/Singapore for MUIS days;
+ * the location's own zone for days calculated elsewhere).
  * Invariant: every time falls on [date] and Subuh < Syuruk < Zohor < Asar < Maghrib < Isyak.
  */
 data class PrayerDay(
@@ -21,6 +23,7 @@ data class PrayerDay(
     val maghrib: LocalDateTime,
     val isyak: LocalDateTime,
     val source: TimesSource,
+    val timeZone: TimeZone = SingaporeTimeZone,
 ) {
     init {
         val times = listOf(subuh, syuruk, zohor, asar, maghrib, isyak)
@@ -38,5 +41,5 @@ data class PrayerDay(
     }
 
     /** The absolute moment of [prayer], for scheduling alarms. */
-    fun instantOf(prayer: Prayer): Instant = get(prayer).toInstant(SingaporeTimeZone)
+    fun instantOf(prayer: Prayer): Instant = get(prayer).toInstant(timeZone)
 }
