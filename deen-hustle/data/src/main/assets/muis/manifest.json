@@ -1,0 +1,13 @@
+{
+  "source": "MUIS Muslim Prayer Timetable, data.gov.sg (Singapore Open Data Licence)",
+  "collectionId": "2312",
+  "years": {
+    "2026": {
+      "datasetId": "d_d441e7242e78efc566024dd5b0d9829c",
+      "name": "Muslim Prayer Timetable 2026",
+      "lastUpdatedAt": "2026-04-02T19:08:20+08:00",
+      "fetchedOn": "2026-11-29",
+      "rows": 365
+    }
+  }
+}

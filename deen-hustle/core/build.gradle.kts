@@ -27,4 +27,8 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // Tests read the real bundled MUIS assets (owned by :data) so a bad asset fails CI.
+    val muisAssets = rootProject.layout.projectDirectory.dir("data/src/main/assets/muis")
+    inputs.dir(muisAssets).withPropertyName("muisAssets").withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("muis.assets.dir", muisAssets.asFile.absolutePath)
 }

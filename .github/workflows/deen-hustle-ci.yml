@@ -38,6 +38,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Validate bundled MUIS timetables (offline)
+        run: python3 tools/muis_fetch.py --check
+
       - name: Unit tests
         run: ./gradlew test --stacktrace
 
