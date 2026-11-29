@@ -41,18 +41,19 @@ fun oemDisplayName(oem: Oem): String = stringResource(
 @Composable
 fun OemGuideScreen(guide: OemGuide, reviewedOn: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val malay = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "ms"
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(guide.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-        Text(stringResource(R.string.oem_applies, guide.appliesTo), style = MaterialTheme.typography.bodyMedium)
+        Text(guide.title(malay), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
+        Text(stringResource(R.string.oem_applies, guide.appliesTo(malay)), style = MaterialTheme.typography.bodyMedium)
         guide.steps.forEachIndexed { i, step ->
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.oem_step, i + 1, guide.steps.size), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    Text(step.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                    Text(step.body, style = MaterialTheme.typography.bodyLarge)
+                    Text(step.title(malay), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                    Text(step.body(malay), style = MaterialTheme.typography.bodyLarge)
                     step.settingName?.let {
                         Text(stringResource(R.string.oem_setting, it), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                     }
@@ -61,7 +62,7 @@ fun OemGuideScreen(guide: OemGuide, reviewedOn: String, modifier: Modifier = Mod
                         val label = stringResource(R.string.oem_open)
                         OutlinedButton(
                             onClick = { HealthFixes.launch(context, intent) },
-                            modifier = Modifier.semantics { contentDescription = "$label: ${step.title}" },
+                            modifier = Modifier.semantics { contentDescription = "$label: ${step.title(malay)}" },
                         ) { Text(label) }
                     }
                 }

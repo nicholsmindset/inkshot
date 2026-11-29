@@ -1,6 +1,10 @@
 package com.deenhustle.app
 
+import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -26,14 +30,24 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var displaySettings: DisplaySettingsStore
     @Inject lateinit var profileRefresher: ProfileRefresher
 
+    /** Pending app-shortcut action (FR-13), consumed by AppNavigation. */
+    private val deepLink = MutableStateFlow<DeepLink?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) deepLink.value = DeepLink.from(intent)
         setContent {
             DeenHustleTheme {
-                AppNavigation(health, onboarding, oemGuides, displaySettings)
+                val link by deepLink.collectAsState()
+                AppNavigation(health, onboarding, oemGuides, displaySettings, deepLink = link, onDeepLinkHandled = { deepLink.value = null })
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        deepLink.value = DeepLink.from(intent)
     }
 
     /** FR-07: re-check alarm health every time the app comes back (e.g. from Settings). */

@@ -1,5 +1,8 @@
 package com.deenhustle.app.core
 
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration
 import kotlin.time.Instant
 
@@ -54,6 +57,14 @@ object PrayerClock {
             .first { (_, at) -> at > now }
         return PrayerMoment(now, current, next.first, next.second)
     }
+
+    /**
+     * The prayer to log "now" (Quick Settings tile, widget): the current window's prayer, dated by
+     * the day the window STARTED — so Isyak logged at 01:00 belongs to yesterday. Null between
+     * Syuruk and Zohor, when no prayer window is open.
+     */
+    fun loggableNow(moment: PrayerMoment, zone: TimeZone): Pair<Prayer, LocalDate>? =
+        moment.current?.let { it.prayer to it.start.toLocalDateTime(zone).date }
 
     /** The next time anything on screen changes window (any of the six times), for timed refreshes. */
     fun nextBoundary(now: Instant, today: PrayerDay, tomorrow: PrayerDay): Instant =

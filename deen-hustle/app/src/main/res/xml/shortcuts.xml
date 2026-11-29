@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App shortcuts (FR-13). targetPackage is the final applicationId. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="qibla" android:enabled="true" android:icon="@drawable/ic_shortcut_qibla"
+        android:shortcutShortLabel="@string/shortcut_qibla" android:shortcutLongLabel="@string/shortcut_qibla_long">
+        <intent android:action="android.intent.action.VIEW" android:data="deenhustle://qibla"
+            android:targetPackage="com.deenhustle.app" android:targetClass="com.deenhustle.app.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="log" android:enabled="true" android:icon="@drawable/ic_shortcut_log"
+        android:shortcutShortLabel="@string/shortcut_log" android:shortcutLongLabel="@string/shortcut_log_long">
+        <intent android:action="android.intent.action.VIEW" android:data="deenhustle://log"
+            android:targetPackage="com.deenhustle.app" android:targetClass="com.deenhustle.app.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="test_adhan" android:enabled="true" android:icon="@drawable/ic_shortcut_test"
+        android:shortcutShortLabel="@string/shortcut_test" android:shortcutLongLabel="@string/shortcut_test_long">
+        <intent android:action="android.intent.action.VIEW" android:data="deenhustle://test-adhan"
+            android:targetPackage="com.deenhustle.app" android:targetClass="com.deenhustle.app.MainActivity" />
+    </shortcut>
+</shortcuts>

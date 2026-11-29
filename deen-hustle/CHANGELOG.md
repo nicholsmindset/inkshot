@@ -4,6 +4,17 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 9 — Widgets, Quick Settings tile, shortcuts, Malay (FR-12, FR-13)
+- Glance widget A "Next prayer": name, time and a live countdown (a RemoteViews Chronometer counting down on its own — no polling).
+- Glance widget B "Today + log": today's five prayers with tap-to-log checkboxes (On time; tap again to clear).
+- Widgets update without opening the app: one alarm at the next prayer boundary or midnight (whichever is first), on boot / time / zone / app update, when a widget is added, and whenever the user logs a prayer or changes settings (anywhere in the app, including the notification's "I've prayed").
+- Quick Settings tile "Prayed": logs the current prayer as On time; active once logged, unavailable between Syuruk and Zohor; subtitle shows the next prayer (Android 10+).
+- `PrayerClock.loggableNow`: the open window's prayer, dated by when the window started — Isyak logged at 01:00 belongs to yesterday (tile, widget and Today list all use it).
+- App shortcuts: Qibla, Log prayer (opens Today with the picker for the current prayer), Test adhan (schedules it and opens Alarm Health); they wait until onboarding is done.
+- Malay: every app and alarm string has a `values-ms` translation (test-enforced key parity), OEM guide cards now carry Malay titles and bodies (`titleMs`/`bodyMs`; setting names stay as English phones show them). 14 phrases flagged `TODO(ms-review)`.
+- Language switch in More > Settings: Phone's language / English / Bahasa Melayu via the per-app language API on Android 13+ (`locales_config.xml`); older Android follows the phone's language, with a button to its language settings.
+- Tests: loggable-now (after-midnight Isyak), Malay rendering of Today, Track, bottom bar and the phone guide, en↔ms key parity for both modules, every guide step has Malay, shortcut deep-link parsing and targets.
+
 ### Prompt 8 — Fajr Rise alarm + smart sound profiles (FR-08, FR-09)
 - Owner decisions: QR mission uses **ZXing** (offline) instead of ML Kit (which contacts Google servers); Wi-Fi profiles use **no background location**.
 - Fajr Rise: a real alarm clock at Subuh −10…+20 min, scheduled with `setAlarmClock` on the rolling 7-day plan (off by default). `FajrRiseService` loops the Fajr sound with volume rising from 5% to full over 60 s plus vibration; volume keys don't stop it; snooze limit 0–3 (snooze = one-off alarm clock carrying its count); after 10 min it snoozes itself if allowed, otherwise goes quiet. Full-screen `FajrRiseActivity` over the lock screen.

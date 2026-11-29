@@ -28,6 +28,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.deenhustle.app.AppLanguage
 import com.deenhustle.app.BuildConfig
 import com.deenhustle.app.R
 import com.deenhustle.app.core.NameStyle
@@ -114,6 +115,8 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
             }
         }
         HorizontalDivider()
+        LanguageSection()
+        HorizontalDivider()
         Row(
             Modifier.fillMaxWidth().toggleable(value = settings.ongoingWindowNotification, role = Role.Switch, onValueChange = viewModel::setOngoing),
             verticalAlignment = Alignment.CenterVertically,
@@ -129,5 +132,36 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
         OutlinedButton(onClick = onOpenOemGuide, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_oem)) }
         Text(stringResource(R.string.more_about), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.more_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** App language (FR-13): Android 13+ per-app language; older Android uses the phone's language. */
+@Composable
+private fun LanguageSection() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    Text(stringResource(R.string.language_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+    if (!AppLanguage.isSupported()) {
+        Text(stringResource(R.string.language_old_android), style = MaterialTheme.typography.bodyMedium)
+        OutlinedButton(onClick = {
+            context.startActivity(android.content.Intent(android.provider.Settings.ACTION_LOCALE_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        }) { Text(stringResource(R.string.language_open_settings)) }
+        return
+    }
+    val current = androidx.compose.runtime.remember { AppLanguage.current(context) }
+    Column(Modifier.selectableGroup()) {
+        AppLanguage.supported.forEach { tag ->
+            val selected = current == tag || (tag == AppLanguage.SYSTEM && current !in AppLanguage.supported)
+            Row(
+                Modifier.fillMaxWidth().selectable(selected = selected, role = Role.RadioButton, onClick = { AppLanguage.set(context, tag) }).padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = selected, onClick = null)
+                Text(
+                    stringResource(when (tag) { "en" -> R.string.language_en; "ms" -> R.string.language_ms; else -> R.string.language_system }),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.padding(start = 12.dp),
+                )
+            }
+        }
     }
 }

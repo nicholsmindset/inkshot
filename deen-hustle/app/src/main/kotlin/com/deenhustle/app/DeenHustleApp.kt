@@ -9,6 +9,13 @@ import com.deenhustle.app.alarms.AdhanScheduler
 import com.deenhustle.app.alarms.AlarmChannels
 import com.deenhustle.app.alarms.AlarmWork
 import com.deenhustle.app.alarms.PrayerWindowNotifier
+import com.deenhustle.app.data.DisplaySettingsStore
+import com.deenhustle.app.data.LocationSettings
+import com.deenhustle.app.data.track.TrackerRepository
+import com.deenhustle.app.widget.WidgetUpdates
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,6 +29,9 @@ class DeenHustleApp : Application(), Configuration.Provider {
     @Inject lateinit var workerFactory: HiltWorkerFactory
     @Inject lateinit var scheduler: AdhanScheduler
     @Inject lateinit var windowNotifier: PrayerWindowNotifier
+    @Inject lateinit var tracker: TrackerRepository
+    @Inject lateinit var displaySettings: DisplaySettingsStore
+    @Inject lateinit var locationSettings: LocationSettings
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -32,7 +42,17 @@ class DeenHustleApp : Application(), Configuration.Provider {
         super.onCreate()
         AlarmChannels.ensure(this)
         // The process can start before first unlock (direct boot): WorkManager needs credential storage.
-        if (getSystemService(UserManager::class.java).isUserUnlocked) AlarmWork.ensurePeriodic(this)
+        if (getSystemService(UserManager::class.java).isUserUnlocked) {
+            AlarmWork.ensurePeriodic(this)
+            // Widgets follow the tracker and settings (FR-12). Credential storage: unlocked only.
+            appScope.launch {
+                combine(tracker.allLogs, displaySettings.settings, locationSettings.location) { _, _, _ -> }
+                    .collectLatest {
+                        delay(300)
+                        runCatching { WidgetUpdates.refreshAll(this@DeenHustleApp) }
+                    }
+            }
+        }
         appScope.launch {
             try {
                 scheduler.reschedule("app-start")

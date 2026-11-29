@@ -118,7 +118,9 @@ class TodayViewModel @Inject constructor(
     fun log(prayer: Prayer, status: PrayerStatus?) {
         if (!prayer.isFard) return
         viewModelScope.launch {
-            val date = state.value?.date ?: return@launch
+            val s = state.value ?: return@launch
+            // The open window's prayer is dated by when the window started (Isyak at 01:00 → yesterday).
+            val date = PrayerClock.loggableNow(s.moment, s.zone)?.takeIf { it.first == prayer }?.second ?: s.date
             if (status == null) tracker.clear(date, prayer) else tracker.log(date, prayer, status)
         }
     }

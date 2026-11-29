@@ -16,7 +16,13 @@ data class OemGuideStep(
     val target: SettingsTarget = SettingsTarget.NONE,
     /** For [SettingsTarget.COMPONENT]: "package/activity" of a maker's own settings screen. */
     val component: String? = null,
-)
+    /** Malay text (FR-13). [settingName] stays as the phone shows it in English. */
+    val titleMs: String? = null,
+    val bodyMs: String? = null,
+) {
+    fun title(malay: Boolean) = if (malay) titleMs ?: title else title
+    fun body(malay: Boolean) = if (malay) bodyMs ?: body else body
+}
 
 @Serializable
 data class OemGuide(
@@ -25,7 +31,12 @@ data class OemGuide(
     /** e.g. "One UI 5–7". Setting names differ between versions. */
     val appliesTo: String,
     val steps: List<OemGuideStep>,
-)
+    val titleMs: String? = null,
+    val appliesToMs: String? = null,
+) {
+    fun title(malay: Boolean) = if (malay) titleMs ?: title else title
+    fun appliesTo(malay: Boolean) = if (malay) appliesToMs ?: appliesTo else appliesTo
+}
 
 /** `content/oem_guides.json` (FR-14). */
 @Serializable

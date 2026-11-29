@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,9 +65,15 @@ import java.time.format.FormatStyle
 import kotlin.time.Duration
 
 @Composable
-fun TodayScreen(viewModel: TodayViewModel, needsAttention: Boolean, onOpenHealth: () -> Unit) {
+fun TodayScreen(
+    viewModel: TodayViewModel,
+    needsAttention: Boolean,
+    onOpenHealth: () -> Unit,
+    logNow: Boolean = false,
+    onLogNowHandled: () -> Unit = {},
+) {
     val state by viewModel.state.collectAsState()
-    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log)
+    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log, logNow = logNow, onLogNowHandled = onLogNowHandled)
 }
 
 /** Stateless Today (FR-03), so it can be UI-tested without Hilt. */
@@ -79,9 +86,18 @@ fun TodayContent(
     onCycleMode: (Prayer) -> Unit,
     modifier: Modifier = Modifier,
     onLog: (Prayer, PrayerStatus?) -> Unit = { _, _ -> },
+    logNow: Boolean = false,
+    onLogNowHandled: () -> Unit = {},
 ) {
     var showSource by rememberSaveable { mutableStateOf(false) }
     var logging by rememberSaveable { mutableStateOf<Prayer?>(null) }
+    // "Log prayer" shortcut: open the picker for the prayer whose window is open now.
+    LaunchedEffect(logNow, state != null) {
+        if (logNow && state != null) {
+            logging = state.moment.current?.prayer
+            onLogNowHandled()
+        }
+    }
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),

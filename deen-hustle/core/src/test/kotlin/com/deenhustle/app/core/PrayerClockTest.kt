@@ -75,6 +75,15 @@ class PrayerClockTest {
     }
 
     @Test
+    fun `loggable prayer after midnight is yesterday's isyak`() {
+        val (prayer, date) = PrayerClock.loggableNow(PrayerClock.moment(at(1, 0), y, t, n), SingaporeTimeZone)!!
+        assertEquals(Prayer.ISHA, prayer)
+        assertEquals(LocalDate(2026, 11, 28), date)
+        assertEquals(Prayer.ASR to LocalDate(2026, 11, 29), PrayerClock.loggableNow(PrayerClock.moment(at(17, 0), y, t, n), SingaporeTimeZone))
+        assertNull(PrayerClock.loggableNow(PrayerClock.moment(at(9, 0), y, t, n), SingaporeTimeZone))
+    }
+
+    @Test
     fun `next boundary includes Syuruk`() {
         assertEquals(at(6, 52), PrayerClock.nextBoundary(at(6, 0), t, n))
     }

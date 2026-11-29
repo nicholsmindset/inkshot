@@ -54,7 +54,7 @@
     <string name="oem_step">Langkah %1$d daripada %2$d</string>
     <string name="oem_setting">Pilih: %1$s</string>
     <string name="oem_open">Buka tetapan</string>
-    <!-- TODO(ms-review): OEM card text itself is English-only until Prompt 9 adds Malay to content/oem_guides.json -->
+    <!-- OEM card text is translated in content/oem_guides.json (titleMs/bodyMs); TODO(ms-review) there. -->
     <string name="oem_note">Nama menu mungkin berbeza sedikit antara versi perisian.</string>
     <string name="oem_reviewed">Panduan disemak %1$s</string>
 
@@ -256,4 +256,25 @@
     <string name="schedule_end">Tamat</string>
     <string name="schedule_earlier">%1$s satu jam lebih awal</string>
     <string name="schedule_later">%1$s satu jam lebih lewat</string>
+    <string name="widget_next_label">Solat seterusnya</string>
+    <string name="widget_next_description">Solat seterusnya dengan kiraan detik langsung.</string>
+    <string name="widget_next_cd">%1$s pada %2$s</string>
+    <string name="widget_log_label">Solat hari ini</string>
+    <string name="widget_log_description">Lima solat hari ini. Ketik untuk catat.</string>
+    <string name="widget_logged">Dicatat</string>
+    <string name="tile_label">Sudah solat</string>
+    <string name="tile_next">Seterusnya: %1$s %2$s</string>
+    <string name="tile_logged">%1$s dicatat</string>
+    <string name="tile_log_cd">Ketik untuk catat %1$s</string>
+    <string name="shortcut_qibla">Kiblat</string>
+    <string name="shortcut_qibla_long">Cari arah kiblat</string>
+    <string name="shortcut_log">Catat solat</string>
+    <string name="shortcut_log_long">Catat solat semasa</string>
+    <string name="shortcut_test">Uji azan</string>
+    <string name="shortcut_test_long">Uji azan dalam 1 minit</string>
+    <string name="language_title">Bahasa</string>
+    <string name="language_system">Bahasa telefon</string>
+    <string name="language_en">Inggeris</string>
+    <string name="language_old_android">Pada versi Android ini, aplikasi mengikut bahasa telefon anda.</string>
+    <string name="language_open_settings">Buka tetapan bahasa</string>
 </resources>

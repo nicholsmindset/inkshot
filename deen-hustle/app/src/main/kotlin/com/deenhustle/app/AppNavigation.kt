@@ -10,7 +10,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -82,6 +86,8 @@ fun AppNavigation(
     onboarding: OnboardingViewModel,
     oemGuides: OemGuideRepository,
     displaySettings: DisplaySettingsStore,
+    deepLink: DeepLink? = null,
+    onDeepLinkHandled: () -> Unit = {},
 ) {
     val completed by onboarding.completed.collectAsState()
     val healthState by health.health.collectAsState()
@@ -99,6 +105,22 @@ fun AppNavigation(
             Box(Modifier.fillMaxSize().padding(padding)) // loading the onboarding flag (a few ms)
             return@Scaffold
         }
+        var logNow by remember { mutableStateOf(false) }
+        LaunchedEffect(deepLink, done) {
+            if (!done || deepLink == null) return@LaunchedEffect // shortcuts wait until onboarding is finished
+            when (deepLink) {
+                DeepLink.QIBLA -> nav.selectTab(Tab.QIBLA)
+                DeepLink.LOG_PRAYER -> {
+                    nav.selectTab(Tab.TODAY)
+                    logNow = true
+                }
+                DeepLink.TEST_ADHAN -> {
+                    health.testAdhan()
+                    nav.navigate(Routes.HEALTH)
+                }
+            }
+            onDeepLinkHandled()
+        }
         NavHost(nav, startDestination = if (done) Routes.TODAY else Routes.ONBOARDING, modifier = Modifier.padding(padding)) {
             composable(Routes.ONBOARDING) {
                 OnboardingScreen(
@@ -109,7 +131,13 @@ fun AppNavigation(
                 )
             }
             composable(Routes.TODAY) {
-                TodayScreen(hiltViewModel(), needsAttention = healthState?.needsAttention == true, onOpenHealth = { nav.navigate(Routes.HEALTH) })
+                TodayScreen(
+                    hiltViewModel(),
+                    needsAttention = healthState?.needsAttention == true,
+                    onOpenHealth = { nav.navigate(Routes.HEALTH) },
+                    logNow = logNow,
+                    onLogNowHandled = { logNow = false },
+                )
             }
             composable(Routes.TRACK) { TrackScreen(hiltViewModel()) }
             composable(Routes.QIBLA) { QiblaScreen(hiltViewModel()) }

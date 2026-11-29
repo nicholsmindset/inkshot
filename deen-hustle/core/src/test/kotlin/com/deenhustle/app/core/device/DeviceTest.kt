@@ -75,6 +75,16 @@ class DeviceTest {
     }
 
     @Test
+    fun `every guide and step has Malay text`() {
+        bundled.guides.forEach { g ->
+            assertTrue(!g.titleMs.isNullOrBlank() && !g.appliesToMs.isNullOrBlank(), g.oem.name)
+            g.steps.forEach { assertTrue(!it.titleMs.isNullOrBlank() && !it.bodyMs.isNullOrBlank(), "${g.oem}: ${it.title}") }
+        }
+        assertEquals("Hidupkan Autostart", bundled.forOem(Oem.XIAOMI).steps.first().title(malay = true))
+        assertEquals("Turn on Autostart", bundled.forOem(Oem.XIAOMI).steps.first().title(malay = false))
+    }
+
+    @Test
     fun `guides without a fallback or source are rejected`() {
         assertThrows<IllegalArgumentException> {
             OemGuides.parse("""{"source":"x","reviewedOn":"2026-11-29","guides":[{"oem":"SAMSUNG","title":"t","appliesTo":"a","steps":[{"title":"s","body":"b"}]}]}""")

@@ -264,4 +264,27 @@
     <string name="schedule_end">End</string>
     <string name="schedule_earlier">%1$s one hour earlier</string>
     <string name="schedule_later">%1$s one hour later</string>
+    <!-- Widgets, tile, shortcuts, language (FR-12, FR-13) -->
+    <string name="widget_next_label">Next prayer</string>
+    <string name="widget_next_description">The next prayer with a live countdown.</string>
+    <string name="widget_next_cd">%1$s at %2$s</string>
+    <string name="widget_log_label">Today\'s prayers</string>
+    <string name="widget_log_description">Today\'s five prayers. Tap to log.</string>
+    <string name="widget_logged">Logged</string>
+    <string name="tile_label">Prayed</string>
+    <string name="tile_next">Next: %1$s %2$s</string>
+    <string name="tile_logged">%1$s logged</string>
+    <string name="tile_log_cd">Tap to log %1$s</string>
+    <string name="shortcut_qibla">Qibla</string>
+    <string name="shortcut_qibla_long">Find the qibla</string>
+    <string name="shortcut_log">Log prayer</string>
+    <string name="shortcut_log_long">Log the current prayer</string>
+    <string name="shortcut_test">Test adhan</string>
+    <string name="shortcut_test_long">Test the adhan in 1 minute</string>
+    <string name="language_title">Language</string>
+    <string name="language_system">Phone\'s language</string>
+    <string name="language_en">English</string>
+    <string name="language_ms" translatable="false">Bahasa Melayu</string>
+    <string name="language_old_android">On this version of Android, the app follows your phone\'s language.</string>
+    <string name="language_open_settings">Open language settings</string>
 </resources>
