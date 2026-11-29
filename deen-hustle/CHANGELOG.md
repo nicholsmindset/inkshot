@@ -4,6 +4,12 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 10 — Release prep
+- Release build: R8 + resource shrinking; signing config only from environment variables (`DH_KEYSTORE_PATH`, `DH_KEYSTORE_PASSWORD`, `DH_KEY_ALIAS`, `DH_KEY_PASSWORD`; optional `DH_VERSION_CODE` / `DH_VERSION_NAME`), unsigned when absent. Manual GitHub Actions workflow builds a signed AAB from repository secrets after tests + lint. Verified with a throwaway key (deleted).
+- In-app attribution (Singapore Open Data Licence v1.0), "not affiliated with or endorsed by MUIS", open-source licences and publisher in More (en + ms).
+- Docs: `RELEASING.md`, `privacy-policy.md` (no account, no ads, no data collected or shared), `play-data-safety.md` (answers checklist), `play-declarations.md` (exact alarm recommendation + optional USE_EXACT_ALARM text, mediaPlayback FGS, full-screen intent), `store-listing.md` (EN + MS, screenshot list; flags the 31-character title), `methodology.md` (website text), `release-audit.md`.
+- Audit: 209 tests green; lint (debug + release) clean; no network calls (no INTERNET permission, none in code or libraries); removed 3 unused dependencies (+1 moved to test); new `AccessibilityAuditTest` across 8 screens at 100% and 200% font — fixed six switch rows that were under 48dp tall.
+
 ### Prompt 9 — Widgets, Quick Settings tile, shortcuts, Malay (FR-12, FR-13)
 - Glance widget A "Next prayer": name, time and a live countdown (a RemoteViews Chronometer counting down on its own — no polling).
 - Glance widget B "Today + log": today's five prayers with tap-to-log checkboxes (On time; tap again to clear).

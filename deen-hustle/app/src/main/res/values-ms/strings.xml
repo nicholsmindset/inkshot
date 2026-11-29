@@ -277,4 +277,9 @@
     <string name="language_en">Inggeris</string>
     <string name="language_old_android">Pada versi Android ini, aplikasi mengikut bahasa telefon anda.</string>
     <string name="language_open_settings">Buka tetapan bahasa</string>
+    <!-- TODO(ms-review): legal attribution wording -->
+    <string name="more_attribution">Waktu solat mengandungi maklumat daripada set data Jadual Waktu Solat MUIS, diakses dari data.gov.sg dan disediakan di bawah terma Lesen Data Terbuka Singapura versi 1.0.</string>
+    <string name="more_not_affiliated">Deen Hustle adalah bebas dan tidak bergabung dengan atau disokong oleh MUIS.</string>
+    <string name="more_licences">Perisian sumber terbuka: adhan-kotlin (MIT), ZXing (Apache 2.0), AndroidX, Jetpack Compose, Dagger/Hilt, pustaka Kotlin dan kotlinx (Apache 2.0).</string>
+    <string name="more_publisher">Diterbitkan oleh ONN Group LLP.</string>
 </resources>

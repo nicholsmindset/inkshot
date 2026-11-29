@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -64,7 +65,7 @@ fun AlarmsTab(
             val name = prayer.displayName(display.nameStyle)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
-                    Modifier.fillMaxWidth().toggleable(value = alarm.enabled, role = Role.Switch, onValueChange = { viewModel.setEnabled(prayer, it) }),
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = alarm.enabled, role = Role.Switch, onValueChange = { viewModel.setEnabled(prayer, it) }),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(stringResource(R.string.alarms_adhan_for, name), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
@@ -118,7 +119,7 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
         LanguageSection()
         HorizontalDivider()
         Row(
-            Modifier.fillMaxWidth().toggleable(value = settings.ongoingWindowNotification, role = Role.Switch, onValueChange = viewModel::setOngoing),
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = settings.ongoingWindowNotification, role = Role.Switch, onValueChange = viewModel::setOngoing),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
@@ -131,6 +132,11 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
         OutlinedButton(onClick = onOpenHealth, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.health_title)) }
         OutlinedButton(onClick = onOpenOemGuide, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_oem)) }
         Text(stringResource(R.string.more_about), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Singapore Open Data Licence v1.0 attribution + non-affiliation (release requirement).
+        Text(stringResource(R.string.more_attribution), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.more_not_affiliated), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.more_licences), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.more_publisher), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.more_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

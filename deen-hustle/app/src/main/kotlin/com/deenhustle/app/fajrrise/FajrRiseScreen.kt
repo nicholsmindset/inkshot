@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -90,7 +91,7 @@ fun FajrRiseContent(
         Text(stringResource(R.string.rise_screen_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
         Text(stringResource(R.string.rise_screen_body), style = MaterialTheme.typography.bodyLarge)
         Row(
-            Modifier.fillMaxWidth().toggleable(settings.enabled, role = Role.Switch) { on -> onUpdate { it.copy(enabled = on) } },
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(settings.enabled, role = Role.Switch) { on -> onUpdate { it.copy(enabled = on) } },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.rise_enable), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))

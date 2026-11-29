@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -76,7 +77,7 @@ fun ProfilesContent(
     ) {
         Text(stringResource(R.string.profiles_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
         Text(stringResource(R.string.profiles_body), style = MaterialTheme.typography.bodyLarge)
-        Row(Modifier.fillMaxWidth().toggleable(settings.enabled, role = Role.Switch, onValueChange = onEnabled), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(settings.enabled, role = Role.Switch, onValueChange = onEnabled), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.profiles_enable), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Switch(checked = settings.enabled, onCheckedChange = null)
         }
@@ -117,7 +118,7 @@ fun ProfilesContent(
         HorizontalDivider()
 
         val schedule = settings.schedule
-        Row(Modifier.fillMaxWidth().toggleable(schedule.enabled, role = Role.Switch) { on -> onSchedule { it.copy(enabled = on) } }, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(schedule.enabled, role = Role.Switch) { on -> onSchedule { it.copy(enabled = on) } }, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.schedule_title), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.schedule_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

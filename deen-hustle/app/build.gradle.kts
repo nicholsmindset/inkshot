@@ -16,17 +16,32 @@ android {
         applicationId = "com.deenhustle.app" // final — never change
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        // CI can bump these per upload: DH_VERSION_CODE / DH_VERSION_NAME.
+        versionCode = System.getenv("DH_VERSION_CODE")?.toInt() ?: 1
+        versionName = System.getenv("DH_VERSION_NAME") ?: "0.9.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Release signing reads ONLY from environment variables (never commit keys) — see docs/RELEASING.md.
+    // Without them the release build is produced unsigned (CI, local checks).
+    val keystorePath: String? = System.getenv("DH_KEYSTORE_PATH")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("DH_KEYSTORE_PASSWORD") ?: error("DH_KEYSTORE_PASSWORD not set")
+                keyAlias = System.getenv("DH_KEY_ALIAS") ?: error("DH_KEY_ALIAS not set")
+                keyPassword = System.getenv("DH_KEY_PASSWORD") ?: error("DH_KEY_PASSWORD not set")
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
+            isMinifyEnabled = true // R8
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Signing config is added in Prompt 10 (reads from environment variables).
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 
@@ -62,7 +77,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
 
@@ -82,7 +96,6 @@ dependencies {
 
     implementation(libs.work.runtime.ktx)
     implementation(libs.glance.appwidget)
-    implementation(libs.glance.material3)
     implementation(libs.zxing.core) // generates the printable Fajr Rise QR, offline
 
     testImplementation(libs.junit4)
