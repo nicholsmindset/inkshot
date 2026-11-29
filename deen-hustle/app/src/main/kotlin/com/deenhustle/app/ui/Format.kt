@@ -1,13 +1,13 @@
 package com.deenhustle.app.ui
 
-import android.content.Context
+import com.deenhustle.app.core.NameStyle
 import com.deenhustle.app.core.Prayer
+import com.deenhustle.app.core.displayName
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.time.Instant
-import com.deenhustle.app.alarms.R as AlarmsR
 
 /** Display-only formatting. Time maths stays in kotlinx-datetime (CLAUDE.md). */
 object Format {
@@ -25,17 +25,6 @@ object Format {
         return "${day(local.date.toString())} ${time(instant, zone)}"
     }
 
-    fun prayerName(context: Context, name: String?): String {
-        val prayer = name?.let { runCatching { Prayer.valueOf(it) }.getOrNull() } ?: return name.orEmpty()
-        return context.getString(
-            when (prayer) {
-                Prayer.FAJR -> AlarmsR.string.prayer_fajr
-                Prayer.SUNRISE -> AlarmsR.string.prayer_sunrise
-                Prayer.DHUHR -> AlarmsR.string.prayer_dhuhr
-                Prayer.ASR -> AlarmsR.string.prayer_asr
-                Prayer.MAGHRIB -> AlarmsR.string.prayer_maghrib
-                Prayer.ISHA -> AlarmsR.string.prayer_isha
-            },
-        )
-    }
+    fun prayerName(name: String?, style: NameStyle): String =
+        name?.let { runCatching { Prayer.valueOf(it) }.getOrNull() }?.displayName(style) ?: name.orEmpty()
 }

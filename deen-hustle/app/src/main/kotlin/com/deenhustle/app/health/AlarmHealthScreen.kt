@@ -33,12 +33,13 @@ import com.deenhustle.app.alarms.HealthDetail
 import com.deenhustle.app.alarms.HealthItem
 import com.deenhustle.app.alarms.HealthRow
 import com.deenhustle.app.alarms.HealthStatus
+import com.deenhustle.app.core.NameStyle
 import com.deenhustle.app.ui.Format
 import com.deenhustle.app.ui.StatusRow
 import kotlin.time.Instant
 
 @Composable
-fun AlarmHealthScreen(viewModel: HealthViewModel, onOpenOemGuide: () -> Unit, oemName: String) {
+fun AlarmHealthScreen(viewModel: HealthViewModel, onOpenOemGuide: () -> Unit, oemName: String, nameStyle: NameStyle) {
     val context = LocalContext.current
     val health by viewModel.health.collectAsState()
     val testAt by viewModel.testScheduledAt.collectAsState()
@@ -51,6 +52,7 @@ fun AlarmHealthScreen(viewModel: HealthViewModel, onOpenOemGuide: () -> Unit, oe
         health = health,
         testScheduledAt = testAt,
         oemName = oemName,
+        nameStyle = nameStyle,
         onFix = { row ->
             when (val fix = HealthFixes.fixFor(context, row, notificationAsked)) {
                 is Fix.RequestPermission -> permissionLauncher.launch(fix.permission)
@@ -71,6 +73,7 @@ fun AlarmHealthContent(
     health: AlarmHealth?,
     testScheduledAt: Instant?,
     oemName: String,
+    nameStyle: NameStyle,
     onFix: (HealthRow) -> Unit,
     canFix: (HealthRow) -> Boolean,
     onTestAdhan: () -> Unit,
@@ -90,7 +93,7 @@ fun AlarmHealthContent(
             StatusRow(
                 title = itemTitle(row.item),
                 status = row.status,
-                detail = rowDetail(row, health),
+                detail = rowDetail(row, health, nameStyle),
                 onFix = if (row.status != HealthStatus.OK && row.item != HealthItem.LAST_ADHAN && canFix(row)) ({ onFix(row) }) else null,
             )
             HorizontalDivider()
@@ -106,14 +109,13 @@ fun AlarmHealthContent(
         }
 
         Text(stringResource(R.string.health_upcoming), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 16.dp).semantics { heading() })
-        val context = LocalContext.current
         val days = health.upcomingAdhans.groupBy { it.date }
         if (days.isEmpty()) Text(stringResource(R.string.health_upcoming_none))
         days.forEach { (date, rows) ->
             Column(Modifier.padding(vertical = 4.dp).semantics(mergeDescendants = true) {}) {
                 Text(Format.day(date), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    rows.joinToString("  ·  ") { "${Format.prayerName(context, it.prayer)} ${Format.time(it.triggerAtMillis, health.timeZone)}" },
+                    rows.joinToString("  ·  ") { "${Format.prayerName(it.prayer, nameStyle)} ${Format.time(it.triggerAtMillis, health.timeZone)}" },
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -135,8 +137,7 @@ private fun itemTitle(item: HealthItem): String = stringResource(
 )
 
 @Composable
-private fun rowDetail(row: HealthRow, health: AlarmHealth): String? {
-    val context = LocalContext.current
+private fun rowDetail(row: HealthRow, health: AlarmHealth, nameStyle: NameStyle): String? {
     return when (row.item) {
         HealthItem.SCHEDULE -> when (row.detail) {
             HealthDetail.NOTHING_SCHEDULED -> stringResource(R.string.detail_nothing_scheduled)
@@ -153,7 +154,7 @@ private fun rowDetail(row: HealthRow, health: AlarmHealth): String? {
             }
         }
         HealthItem.LAST_ADHAN -> health.lastAdhan?.let {
-            stringResource(R.string.health_last_fired, Format.prayerName(context, it.prayer), Format.dayAndTime(Instant.fromEpochMilliseconds(it.loggedAtMillis), health.timeZone))
+            stringResource(R.string.health_last_fired, Format.prayerName(it.prayer, nameStyle), Format.dayAndTime(Instant.fromEpochMilliseconds(it.loggedAtMillis), health.timeZone))
         } ?: stringResource(R.string.detail_none_yet)
         HealthItem.NOTIFICATIONS -> if (row.detail == HealthDetail.CHANNEL_BLOCKED) stringResource(R.string.detail_channel_blocked) else stringResource(R.string.why_notifications)
         HealthItem.EXACT_ALARMS -> stringResource(R.string.why_exact)

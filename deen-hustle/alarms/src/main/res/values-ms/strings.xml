@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="prayer_fajr">Subuh</string>
-    <string name="prayer_sunrise">Syuruk</string>
-    <string name="prayer_dhuhr">Zohor</string>
-    <string name="prayer_asr">Asar</string>
-    <string name="prayer_maghrib">Maghrib</string>
-    <string name="prayer_isha">Isyak</string>
 
     <string name="sound_placeholder_a">Nada sementara A</string>
     <string name="sound_placeholder_b">Nada sementara B</string>
@@ -29,4 +23,9 @@
     <string name="late_title">Telah masuk waktu %1$s</string>
     <!-- TODO(ms-review) -->
     <string name="late_text">Waktu bermula pada %1$s semasa telefon anda tidur atau dimatikan.</string>
+
+    <string name="window_until">%1$s · hingga %2$s</string>
+    <!-- TODO(ms-review) -->
+    <string name="window_between">Tiada waktu solat sekarang</string>
+    <string name="window_next">Seterusnya: %1$s pada %2$s</string>
 </resources>

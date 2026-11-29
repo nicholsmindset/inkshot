@@ -21,6 +21,7 @@ import javax.inject.Inject
 class RescheduleReceiver : BroadcastReceiver() {
 
     @Inject lateinit var scheduler: AdhanScheduler
+    @Inject lateinit var windowNotifier: PrayerWindowNotifier
 
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
@@ -29,6 +30,7 @@ class RescheduleReceiver : BroadcastReceiver() {
         scope.launch {
             try {
                 scheduler.reschedule(action.substringAfterLast('.'))
+                windowNotifier.refresh()
                 // WorkManager uses credential-protected storage: only touch it once unlocked.
                 if (context.getSystemService(UserManager::class.java).isUserUnlocked) AlarmWork.ensurePeriodic(context)
             } catch (e: Exception) {

@@ -3,7 +3,6 @@
     <string name="app_name" translatable="false">Deen Hustle</string>
 
     <!-- Home (placeholder until Today, Prompt 5) -->
-    <string name="home_placeholder">Prayer times and the Today view arrive in the next update. Your adhans are already scheduled.</string>
     <string name="home_oem">Phone battery guide</string>
     <string name="banner_attention">Adhan may not play reliably. Tap to check Alarm health.</string>
     <string name="banner_action">Open Alarm health</string>
@@ -84,4 +83,50 @@
     <string name="onb_done_title">You\'re set</string>
     <string name="onb_done_ok">Adhans are scheduled for the next 7 days.</string>
     <string name="onb_done_warn">Some settings still need attention. You can fix them anytime in Alarm health.</string>
+    <!-- Navigation (FR-03) -->
+    <string name="tab_today">Today</string>
+    <string name="tab_track">Track</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="tab_alarms">Alarms</string>
+    <string name="tab_more">More</string>
+    <string name="track_soon">The prayer tracker arrives in the next update.</string>
+    <string name="qibla_soon">The qibla compass arrives in the next update.</string>
+
+    <!-- Today (FR-03) -->
+    <string name="today_next">Next prayer</string>
+    <string name="today_next_spoken">Next prayer: %1$s in %2$s, at %3$s</string>
+    <string name="today_at">at %1$s</string>
+    <string name="today_ends_in">%1$s ends in %2$s</string>
+    <string name="today_between">No prayer window right now.</string>
+    <string name="today_list_title">Today\'s times</string>
+    <string name="today_now">Now</string>
+    <string name="today_mode_cd">%1$s alert: %2$s</string>
+    <string name="today_mode_change">Change alert</string>
+    <string name="mode_sound">Sound</string>
+    <string name="mode_vibrate">Vibrate</string>
+    <string name="mode_silent">Silent</string>
+    <string name="chip_muis">Matches MUIS ✓</string>
+    <string name="chip_calculated">Calculated</string>
+    <string name="duration_hm">%1$d hr %2$d min</string>
+    <string name="duration_m">%1$d min</string>
+    <string name="duration_under_minute">under a minute</string>
+    <string name="sheet_title">About these times</string>
+    <string name="sheet_muis_body">These are the official MUIS prayer times for Singapore, bundled inside the app. No internet is needed.</string>
+    <string name="sheet_source">Source: %1$s, published by MUIS on data.gov.sg</string>
+    <string name="sheet_updated">Last updated by MUIS: %1$s</string>
+    <string name="sheet_method_muis">Method: MUIS (Subuh at 20° and Isyak at 18° below the horizon).</string>
+    <string name="sheet_calc_body">MUIS has no timetable for this date or place, so these times are calculated on your phone.</string>
+    <string name="sheet_method_calc">Calculated with Subuh at 20° and Isyak at 18°, plus a 1–2 minute safety margin so they are not earlier than the official time.</string>
+    <string name="sheet_asr">Asr: Shafi\'i method (begins when a shadow equals the object\'s height plus its noon shadow).</string>
+    <string name="sheet_hijri">The Hijri date uses the Umm al-Qura calendar and may differ by a day from MUIS announcements.</string>
+
+    <!-- Alarms / More tabs -->
+    <string name="alarms_adhan_for">%1$s adhan</string>
+    <string name="more_names">Prayer names</string>
+    <string name="more_names_malay">Malay (Subuh, Zohor, Asar…)</string>
+    <string name="more_names_english">English (Fajr, Dhuhr, Asr…)</string>
+    <string name="more_ongoing">Prayer window notification</string>
+    <string name="more_ongoing_body">A quiet, ongoing notification showing the current prayer window.</string>
+    <string name="more_about">No ads. No account. Your data stays on your phone.</string>
+    <string name="more_version">Version %1$s</string>
 </resources>

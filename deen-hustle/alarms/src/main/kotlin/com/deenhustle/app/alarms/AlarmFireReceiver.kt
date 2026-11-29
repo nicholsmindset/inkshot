@@ -6,6 +6,8 @@ import android.content.Intent
 import android.util.Log
 import com.deenhustle.app.core.alarm.AlarmKind
 import com.deenhustle.app.core.alarm.AlertMode
+import com.deenhustle.app.core.displayName
+import com.deenhustle.app.data.DisplaySettingsStore
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.alarm.AlarmEvent
 import com.deenhustle.app.data.alarm.AlarmLogDao
@@ -27,6 +29,7 @@ class AlarmFireReceiver : BroadcastReceiver() {
     @Inject lateinit var scheduler: AdhanScheduler
     @Inject lateinit var settingsStore: AlarmSettingsStore
     @Inject lateinit var locationSettings: LocationSettings
+    @Inject lateinit var displaySettings: DisplaySettingsStore
     @Inject lateinit var logDao: AlarmLogDao
     @Inject lateinit var clock: Clock
 
@@ -48,27 +51,28 @@ class AlarmFireReceiver : BroadcastReceiver() {
     private suspend fun handle(context: Context, fired: FiredAlarm) {
         val settings = settingsStore.current()
         val zone = locationSettings.current().timeZone
+        val name = fired.prayer.displayName(displaySettings.current().nameStyle)
         val late = clock.now() - fired.triggerAt
         val code = fired.requestCode
 
         if (late > STALE_AFTER) {
             // Phone was off/asleep through it: don't sound an adhan long after the time.
-            if (fired.kind == AlarmKind.ADHAN) AlarmNotifier.postLate(context, fired.prayer, fired.prayerTime, zone, code)
+            if (fired.kind == AlarmKind.ADHAN) AlarmNotifier.postLate(context, name, fired.prayerTime, zone, code)
             log(fired, AlarmEvent.SKIPPED_STALE, "late=${late.inWholeSeconds}s")
         } else {
             when (fired.kind) {
                 null, AlarmKind.ADHAN -> {
                     val mode = if (fired.isTest) AlertMode.SOUND else settings[fired.prayer].mode
-                    val request = AdhanRequest(fired.prayer, fired.prayerTime, mode, settings.soundIdFor(fired.prayer), fired.isTest, zone)
+                    val request = AdhanRequest(fired.prayer, name, fired.prayerTime, mode, settings.soundIdFor(fired.prayer), fired.isTest, zone)
                     val path = startAdhan(context, request, code)
                     log(fired, AlarmEvent.FIRED, "mode=$mode path=$path late=${late.inWholeSeconds}s")
                 }
                 AlarmKind.REMINDER -> {
-                    AlarmNotifier.postReminder(context, fired.prayer, fired.prayerTime, zone, (fired.prayerTime - fired.triggerAt).inWholeMinutes, code)
+                    AlarmNotifier.postReminder(context, name, fired.prayerTime, zone, (fired.prayerTime - fired.triggerAt).inWholeMinutes, code)
                     log(fired, AlarmEvent.FIRED, null)
                 }
                 AlarmKind.IQAMAH -> {
-                    AlarmNotifier.postIqamah(context, fired.prayer, code)
+                    AlarmNotifier.postIqamah(context, name, code)
                     log(fired, AlarmEvent.FIRED, null)
                 }
             }

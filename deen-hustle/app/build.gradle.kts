@@ -37,6 +37,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     // content/ (OEM guides, later Islamic content with sources) ships as app assets.

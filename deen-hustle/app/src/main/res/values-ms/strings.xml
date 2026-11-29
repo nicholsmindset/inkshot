@@ -2,8 +2,6 @@
 <resources>
     <!-- Malay strings. app_name is a brand name and is not translated. -->
 
-    <!-- TODO(ms-review) -->
-    <string name="home_placeholder">Waktu solat dan paparan Hari Ini akan tiba dalam kemas kini seterusnya. Azan anda sudah dijadualkan.</string>
     <string name="home_oem">Panduan bateri telefon</string>
     <string name="banner_attention">Azan mungkin tidak berbunyi dengan baik. Ketik untuk semak Kesihatan penggera.</string>
     <string name="banner_action">Buka Kesihatan penggera</string>
@@ -82,4 +80,50 @@
     <string name="onb_done_title">Anda sudah sedia</string>
     <string name="onb_done_ok">Azan dijadualkan untuk 7 hari akan datang.</string>
     <string name="onb_done_warn">Beberapa tetapan masih perlu perhatian. Anda boleh membetulkannya bila-bila masa dalam Kesihatan penggera.</string>
+    <string name="tab_today">Hari Ini</string>
+    <string name="tab_track">Jejak</string>
+    <string name="tab_qibla">Kiblat</string>
+    <string name="tab_alarms">Penggera</string>
+    <string name="tab_more">Lagi</string>
+    <string name="track_soon">Penjejak solat akan tiba dalam kemas kini seterusnya.</string>
+    <string name="qibla_soon">Kompas kiblat akan tiba dalam kemas kini seterusnya.</string>
+
+    <string name="today_next">Solat seterusnya</string>
+    <string name="today_next_spoken">Solat seterusnya: %1$s dalam %2$s, pada %3$s</string>
+    <string name="today_at">pada %1$s</string>
+    <string name="today_ends_in">%1$s berakhir dalam %2$s</string>
+    <string name="today_between">Tiada waktu solat sekarang.</string>
+    <string name="today_list_title">Waktu hari ini</string>
+    <string name="today_now">Sekarang</string>
+    <!-- TODO(ms-review): "isyarat" for alert mode -->
+    <string name="today_mode_cd">Isyarat %1$s: %2$s</string>
+    <string name="today_mode_change">Tukar isyarat</string>
+    <string name="mode_sound">Bunyi</string>
+    <string name="mode_vibrate">Getar</string>
+    <string name="mode_silent">Senyap</string>
+    <string name="chip_muis">Sama dengan MUIS ✓</string>
+    <string name="chip_calculated">Dikira</string>
+    <string name="duration_hm">%1$d jam %2$d min</string>
+    <string name="duration_m">%1$d min</string>
+    <string name="duration_under_minute">kurang seminit</string>
+    <string name="sheet_title">Tentang waktu ini</string>
+    <string name="sheet_muis_body">Ini ialah waktu solat rasmi MUIS untuk Singapura, tersedia dalam aplikasi. Tiada internet diperlukan.</string>
+    <string name="sheet_source">Sumber: %1$s, diterbitkan oleh MUIS di data.gov.sg</string>
+    <string name="sheet_updated">Kemas kini terakhir oleh MUIS: %1$s</string>
+    <string name="sheet_method_muis">Kaedah: MUIS (Subuh pada 20° dan Isyak pada 18° di bawah ufuk).</string>
+    <string name="sheet_calc_body">MUIS tiada jadual untuk tarikh atau tempat ini, jadi waktu ini dikira pada telefon anda.</string>
+    <!-- TODO(ms-review) -->
+    <string name="sheet_method_calc">Dikira dengan Subuh pada 20° dan Isyak pada 18°, serta margin keselamatan 1–2 minit supaya tidak lebih awal daripada waktu rasmi.</string>
+    <!-- TODO(ms-review) -->
+    <string name="sheet_asr">Asar: kaedah Syafie (bermula apabila bayang sama panjang dengan objek, ditambah bayang tengah hari).</string>
+    <string name="sheet_hijri">Tarikh Hijrah menggunakan kalendar Umm al-Qura dan mungkin berbeza sehari daripada pengumuman MUIS.</string>
+
+    <string name="alarms_adhan_for">Azan %1$s</string>
+    <string name="more_names">Nama solat</string>
+    <string name="more_names_malay">Melayu (Subuh, Zohor, Asar…)</string>
+    <string name="more_names_english">Inggeris (Fajr, Dhuhr, Asr…)</string>
+    <string name="more_ongoing">Pemberitahuan waktu solat</string>
+    <string name="more_ongoing_body">Pemberitahuan senyap berterusan yang menunjukkan waktu solat semasa.</string>
+    <string name="more_about">Tiada iklan. Tiada akaun. Data anda kekal dalam telefon anda.</string>
+    <string name="more_version">Versi %1$s</string>
 </resources>

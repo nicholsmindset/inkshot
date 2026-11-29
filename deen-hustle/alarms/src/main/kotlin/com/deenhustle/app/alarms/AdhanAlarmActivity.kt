@@ -38,7 +38,7 @@ class AdhanAlarmActivity : Activity() {
             finish()
             return
         }
-        val name = AlarmNotifier.prayerName(this, request.prayer)
+        val name = request.name
         val pad = dp(24)
 
         val title = TextView(this).apply {

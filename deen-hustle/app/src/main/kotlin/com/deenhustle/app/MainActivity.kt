@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.deenhustle.app.data.DisplaySettingsStore
 import com.deenhustle.app.health.HealthViewModel
 import com.deenhustle.app.oem.OemGuideRepository
 import com.deenhustle.app.onboarding.OnboardingViewModel
@@ -19,13 +20,14 @@ class MainActivity : ComponentActivity() {
     private val onboarding: OnboardingViewModel by viewModels()
 
     @Inject lateinit var oemGuides: OemGuideRepository
+    @Inject lateinit var displaySettings: DisplaySettingsStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             DeenHustleTheme {
-                AppNavigation(health, onboarding, oemGuides)
+                AppNavigation(health, onboarding, oemGuides, displaySettings)
             }
         }
     }

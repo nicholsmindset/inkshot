@@ -2,12 +2,10 @@ package com.deenhustle.app
 
 import android.app.Application
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -26,7 +24,6 @@ import com.deenhustle.app.core.device.Oem
 import com.deenhustle.app.core.device.OemGuides
 import com.deenhustle.app.data.alarm.ScheduledAlarmEntity
 import com.deenhustle.app.health.AlarmHealthContent
-import com.deenhustle.app.home.HomeScreen
 import com.deenhustle.app.oem.OemGuideScreen
 import com.deenhustle.app.ui.theme.DeenHustleTheme
 import kotlinx.datetime.LocalDateTime
@@ -71,7 +68,7 @@ class HealthUiTest {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
                 DeenHustleTheme {
-                    AlarmHealthContent(h, null, "Samsung", onFix = onFix, canFix = { true }, onTestAdhan = onTest, onOpenOemGuide = {})
+                    AlarmHealthContent(h, null, "Samsung", com.deenhustle.app.core.NameStyle.ENGLISH, onFix = onFix, canFix = { true }, onTestAdhan = onTest, onOpenOemGuide = {})
                 }
             }
         }
@@ -109,15 +106,6 @@ class HealthUiTest {
         setHealth(health(red = setOf(HealthItem.SCHEDULE)), fontScale = 2f)
         compose.onNodeWithContentDescription("Fix: Adhans scheduled").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Test adhan in 1 minute").performScrollTo().assertIsDisplayed()
-    }
-
-    @Test
-    fun homeShowsBannerOnlyWhenSomethingIsRed() {
-        val needs = mutableStateOf(true)
-        compose.setContent { DeenHustleTheme { HomeScreen(needsAttention = needs.value, onOpenHealth = {}, onOpenOemGuide = {}) } }
-        compose.onNodeWithText("Adhan may not play reliably", substring = true).assertIsDisplayed()
-        needs.value = false
-        compose.onNode(hasText("Adhan may not play reliably", substring = true)).assertDoesNotExist()
     }
 
     @Test

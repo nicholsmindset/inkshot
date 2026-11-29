@@ -4,6 +4,18 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 5 — Today screen + navigation (FR-03)
+- Bottom navigation with icon AND text label: Today, Track, Qibla, Alarms, More. In-house line icons (no icon library, no mosque-silhouette clichés). Track and Qibla are "coming next" placeholders (Prompts 7 and 6).
+- Today: next prayer name (Malay or English per setting), big H:MM:SS countdown, prayer-window progress bar ("Asar ends in 1 hr 12 min"), full day list with the current window highlighted and per-prayer alert icons (tap cycles Sound → Vibrate → Silent), Gregorian + Hijri dates, Alarm Health banner when anything is red.
+- "Matches MUIS ✓" chip (or amber "Calculated" off-table) opens a sheet: data source, MUIS last-updated date, method (Subuh 20°, Isyak 18°), Shafi'i Asr rule, calculated-time safety margin, Hijri caveat.
+- `:core` `PrayerClock` (current window, next prayer, progress, next boundary; windows end at the next prayer, Subuh at Syuruk — TODO(asatizah-review) on displayed limits), `HijriCalendar` (Umm al-Qura via java.time; may differ by a day from MUIS), `NameStyle`.
+- Display settings (device-protected): prayer-name style (default Malay — Subuh, Zohor…; alarm notifications follow it too) and an optional ongoing low-priority "prayer window" notification (Silent channel, countdown chronometer, refreshed by one inexact alarm per boundary).
+- Alarms tab: per-prayer adhan on/off (reschedules) and Sound/Vibrate/Silent; More tab: name style, window notification toggle, Alarm Health, phone guide, about.
+- Theme: deep emerald on warm off-white / near-black, amber for "Calculated"; light + dark.
+- Accessibility: the countdown card is announced once at minute precision (not every second); mode buttons announce "Asr alert: Sound" with a "Change alert" action; status never by colour alone; the source sheet opens fully expanded so nothing hides at 200% font.
+- Tests: PrayerClock (Asar window, Syuruk gap, after-midnight Isyak, rollover, boundaries, progress), Umm al-Qura dates (1 Ramadan / 1 Syawal 1447), window notification (Robolectric), Compose UI for Today (countdown, window text, Malay names, six times, mode buttons only on fard, dates, MUIS / Calculated chip + sheet, banner, 200% font) and the bottom bar.
+- Known: two deprecation warnings (Material 3 `rememberModalBottomSheetState`, a Robolectric test accessor) — no behaviour impact.
+
 ### Prompt 4 — Alarm health + OEM wizard + onboarding (FR-07, FR-14)
 - `AlarmHealthChecker` (`:alarms`): live green/red rows — notifications (incl. a blocked adhan channel), exact alarms (`canScheduleExactAlarms`), full-screen intent (Android 14 `canUseFullScreenIntent`), battery optimisation ignored, DND access (optional, never red), next 7 days of scheduled adhans checked against `AlarmManager.nextAlarmClock` (and whether it is ours), last fired adhan from `alarm_log`.
 - Alarm Health screen: every red row has a labelled "Fix" button that deep-links to the right setting (notification permission → app/channel settings, exact-alarm, full-screen, battery-optimisation list, DND access; dropped alarms → OEM guide). "Test adhan in 1 minute". Re-checked on every app resume; if a permission was just granted, inexact/missing alarms are rescheduled immediately. Battery uses the settings list, not `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (Play-restricted).

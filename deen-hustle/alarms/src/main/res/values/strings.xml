@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="prayer_fajr">Fajr</string>
-    <string name="prayer_sunrise">Sunrise</string>
-    <string name="prayer_dhuhr">Dhuhr</string>
-    <string name="prayer_asr">Asr</string>
-    <string name="prayer_maghrib">Maghrib</string>
-    <string name="prayer_isha">Isha</string>
 
     <string name="sound_placeholder_a">Placeholder tone A</string>
     <string name="sound_placeholder_b">Placeholder tone B</string>
@@ -27,4 +21,8 @@
     <string name="iqamah_text">Iqamah is starting soon.</string>
     <string name="late_title">%1$s time has started</string>
     <string name="late_text">It began at %1$s while your phone was asleep or off.</string>
+
+    <string name="window_until">%1$s · until %2$s</string>
+    <string name="window_between">No prayer window now</string>
+    <string name="window_next">Next: %1$s at %2$s</string>
 </resources>

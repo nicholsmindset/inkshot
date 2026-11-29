@@ -8,6 +8,7 @@ import androidx.work.Configuration
 import com.deenhustle.app.alarms.AdhanScheduler
 import com.deenhustle.app.alarms.AlarmChannels
 import com.deenhustle.app.alarms.AlarmWork
+import com.deenhustle.app.alarms.PrayerWindowNotifier
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +21,7 @@ class DeenHustleApp : Application(), Configuration.Provider {
 
     @Inject lateinit var workerFactory: HiltWorkerFactory
     @Inject lateinit var scheduler: AdhanScheduler
+    @Inject lateinit var windowNotifier: PrayerWindowNotifier
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -34,6 +36,7 @@ class DeenHustleApp : Application(), Configuration.Provider {
         appScope.launch {
             try {
                 scheduler.reschedule("app-start")
+                windowNotifier.refresh()
             } catch (e: Exception) {
                 Log.e("DeenHustleApp", "Initial reschedule failed", e)
             }
