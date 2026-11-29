@@ -34,6 +34,7 @@ class DeenHustleApp : Application(), Configuration.Provider {
     @Inject lateinit var locationSettings: LocationSettings
     @Inject lateinit var plus: com.deenhustle.app.plus.PlusRepository
     @Inject lateinit var plusStore: com.deenhustle.app.data.PlusStore
+    @Inject lateinit var calendarGuard: com.deenhustle.app.calendar.CalendarGuardSync
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -46,11 +47,14 @@ class DeenHustleApp : Application(), Configuration.Provider {
         // The process can start before first unlock (direct boot): WorkManager needs credential storage.
         if (getSystemService(UserManager::class.java).isUserUnlocked) {
             AlarmWork.ensurePeriodic(this)
+            com.deenhustle.app.calendar.CalendarGuardSync.ensurePeriodic(this)
             // Deen Hustle Plus (v2 Prompt 12): ask Play once per start, and again after any purchase.
             appScope.launch {
                 runCatching { plusStore.markFirstSeen() }
                 runCatching { plus.refresh() }
-                plus.purchaseUpdates.collect { runCatching { plus.refresh() } }
+                // Calendar guard (v2 Prompt 13): top up the 7-day window now and twice a day.
+                runCatching { calendarGuard.sync() }
+                plus.purchaseUpdates.collect { runCatching { plus.refresh(); calendarGuard.sync() } }
             }
             // Widgets follow the tracker and settings (FR-12). Credential storage: unlocked only.
             appScope.launch {

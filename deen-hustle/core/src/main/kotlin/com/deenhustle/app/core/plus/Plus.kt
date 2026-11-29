@@ -9,13 +9,13 @@ import kotlin.time.Instant
  * Deen Hustle Plus (v2 Prompt 12). The promise stays free: MUIS times, adhan, qibla, tracker, widgets
  * and Ramadan mode are never behind the paywall. Plus only unlocks the extras listed in [PlusFeature].
  */
-enum class PlusFeature {
+enum class PlusFeature(val available: Boolean) {
     /** v2 Prompt 13. */
-    CALENDAR_GUARD,
+    CALENDAR_GUARD(available = true),
     /** v2 Prompt 16. */
-    HUSTLE_BLOCKS,
+    HUSTLE_BLOCKS(available = false),
     /** v2 Prompt 17. */
-    WEAR_OS,
+    WEAR_OS(available = false),
 }
 
 /** Play Console product IDs. Create exactly these (see docs/plus.md). */

@@ -83,7 +83,7 @@ fun PlusContent(
         PlusFeature.entries.forEach { f ->
             Column {
                 Text(stringResource(featureTitle(f)), style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(R.string.plus_coming_soon), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (!f.available) Text(stringResource(R.string.plus_coming_soon), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Text(stringResource(R.string.plus_early_supporters), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

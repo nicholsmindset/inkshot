@@ -343,7 +343,7 @@
     <string name="plus_feature_hustle">Blok usaha: pemasa fokus antara waktu solat</string>
     <string name="plus_feature_wear">Jubin Wear OS dan komplikasi muka jam</string>
     <string name="plus_coming_soon">Akan datang dalam kemas kini akan datang</string>
-    <string name="plus_early_supporters">Menyertai sekarang menyokong pembangunan; anda mendapat setiap ciri Plus sebaik sahaja ia tiba.</string>
+    <string name="plus_early_supporters">Menyertai sekarang juga menyokong pembangunan; anda mendapat setiap ciri Plus baharu sebaik sahaja ia tiba.</string>
     <string name="plus_loading">Menyemak Google Play…</string>
     <string name="plus_unavailable">Google Play tidak tersedia sekarang. Plus memerlukan Play Store pada telefon ini.</string>
     <string name="plus_buy_monthly">Bulanan · %1$s</string>
@@ -361,4 +361,37 @@
     <string name="supporter_body">Ia tiada iklan dan tiada penjejakan. Jika ia membantu anda, anda boleh menyokongnya dengan Plus.</string>
     <string name="supporter_not_now">Bukan sekarang</string>
     <string name="supporter_dont_ask">Jangan tanya lagi</string>
+
+    <!-- Calendar guard (v2 Prompt 13). TODO(ms-review) -->
+    <string name="guard_title">Pengawal kalendar</string>
+    <string name="guard_intro">Menambah blok solat yang singkat dalam kalendar kerja anda supaya mesyuarat tidak ditempah pada waktu itu, dan memberi amaran tentang mesyuarat yang sudah bertembung.</string>
+    <string name="guard_enable">Tambah blok solat</string>
+    <string name="guard_calendar">Tambah blok ke</string>
+    <string name="guard_no_calendars">Tiada kalendar pada telefon ini yang boleh ditulis. Tambah akaun kerja anda dalam Tetapan telefon, kemudian kembali.</string>
+    <string name="guard_prayers">Solat untuk diblok</string>
+    <plurals name="guard_minutes">
+        <item quantity="other">%d minit setiap satu</item>
+    </plurals>
+    <string name="guard_shorter">5 minit lebih pendek</string>
+    <string name="guard_longer">5 minit lebih panjang</string>
+    <string name="guard_weekdays">Hari bekerja sahaja (Isn–Jum)</string>
+    <string name="guard_event_name">Apa yang rakan sekerja lihat</string>
+    <string name="guard_event_name_hint">Pilih \"Sibuk\" jika anda tidak mahu menyatakan sebabnya.</string>
+    <string name="guard_title_prayer">Solat %1$s</string>
+    <string name="guard_title_break">Rehat</string>
+    <string name="guard_title_busy">Sibuk</string>
+    <string name="guard_event_description">Ditambah oleh Deen Hustle.</string>
+    <plurals name="guard_status_on">
+        <item quantity="other">Blok dikemas kini untuk %d hari akan datang.</item>
+    </plurals>
+    <string name="guard_status_plus">Pengawal kalendar memerlukan Plus. Tiada blok baharu akan ditambah.</string>
+    <string name="guard_status_permission">Benarkan akses kalendar untuk menambah blok.</string>
+    <string name="guard_status_calendar">Pilih kalendar di bawah.</string>
+    <string name="guard_conflicts">Pertembungan minggu ini</string>
+    <string name="guard_conflicts_none">Tiada mesyuarat bertembung dengan blok solat anda.</string>
+    <string name="guard_conflict_prayer">%1$s · %2$s pada %3$s</string>
+    <string name="guard_conflict_event">Bertembung dengan \"%1$s\" (%2$s–%3$s)</string>
+    <string name="guard_untitled">Acara tanpa tajuk</string>
+    <string name="guard_remove_all">Matikan dan buang blok akan datang</string>
+    <string name="guard_privacy">Kalendar anda dibaca pada telefon ini sahaja. Blok ditulis ke kalendar yang anda pilih; aplikasinya sendiri (Google, Outlook…) mungkin menyegerakkannya seperti mana-mana acara yang anda tambah. Deen Hustle sendiri tidak menghantar apa-apa.</string>
 </resources>

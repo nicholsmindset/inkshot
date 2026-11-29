@@ -56,6 +56,7 @@ object Routes {
     const val PROFILES = "profiles"
     const val RAMADAN = "ramadan"
     const val PLUS = "plus"
+    const val CALENDAR_GUARD = "calendar_guard"
 }
 
 /** Bottom navigation: icon AND text label on every tab (FR-03). */
@@ -152,6 +153,7 @@ fun AppNavigation(
                     onOpenOemGuide = { nav.navigate(Routes.OEM) },
                     onOpenFajrRise = { nav.navigate(Routes.FAJR_RISE) },
                     onOpenProfiles = { nav.navigate(Routes.PROFILES) },
+                    onOpenCalendarGuard = { nav.navigate(Routes.CALENDAR_GUARD) },
                 )
             }
             composable(Routes.MORE) {
@@ -164,6 +166,7 @@ fun AppNavigation(
             composable(Routes.PROFILES) { ProfilesScreen(hiltViewModel()) }
             composable(Routes.RAMADAN) { com.deenhustle.app.ramadan.RamadanScreen(hiltViewModel()) }
             composable(Routes.PLUS) { com.deenhustle.app.plus.PlusScreen(hiltViewModel()) }
+            composable(Routes.CALENDAR_GUARD) { com.deenhustle.app.calendar.CalendarGuardScreen(hiltViewModel(), onOpenPlus = { nav.navigate(Routes.PLUS) }) }
             composable(Routes.OEM) {
                 OemGuideScreen(oemGuides.guideForThisPhone(), oemGuides.reviewedOn)
             }

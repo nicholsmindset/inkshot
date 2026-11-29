@@ -56,6 +56,7 @@ fun AlarmsTab(
     onOpenOemGuide: () -> Unit,
     onOpenFajrRise: () -> Unit = {},
     onOpenProfiles: () -> Unit = {},
+    onOpenCalendarGuard: () -> Unit = {},
 ) {
     val settings by viewModel.settings.collectAsState()
     val display by viewModel.display.collectAsState()
@@ -89,6 +90,7 @@ fun AlarmsTab(
         }
         OutlinedButton(onClick = onOpenFajrRise, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.rise_screen_title)) }
         OutlinedButton(onClick = onOpenProfiles, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profiles_title)) }
+        OutlinedButton(onClick = onOpenCalendarGuard, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.guard_title)) }
         OutlinedButton(onClick = onOpenHealth, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.health_title)) }
         OutlinedButton(onClick = onOpenOemGuide, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_oem)) }
     }

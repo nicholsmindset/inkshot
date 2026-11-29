@@ -4,6 +4,13 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### v2 Prompt 13 — Calendar guard (Plus)
+- Owner decision: uses the calendars already on the phone (Android's calendar provider) instead of the Google Calendar API — no internet, no sign-in, works with Google, Outlook or Samsung calendars.
+- Adds 15-minute prayer blocks (10–30 min) for chosen prayers (default Zohor + Asar), weekdays only by default, to a calendar the user picks; event name "Zohor prayer", "Break" or "Busy". Rolling 7 days, kept up to date on start, on every change and every 12 h (WorkManager).
+- Sync is idempotent: each block carries a key on the event, so it's updated in place, never duplicated; past blocks are left alone; switching calendars moves future blocks; turning off, losing Plus or removing the calendar removes future blocks.
+- Clash warnings: meetings overlapping a block in the next 7 days (ignoring all-day, "free", declined and the app's own events; touching edges don't count).
+- Calendar guard screen under Alarms; Plus screen now marks it available. READ/WRITE_CALENDAR requested only when turned on. Privacy policy, Data Safety and declarations updated. en + ms strings (TODO(ms-review)); tests, accessibility audit and lint green.
+
 ### v2 Prompt 12 — Deen Hustle Plus
 - Google Play Billing 9.1 (owner-approved): subscription `deen_hustle_plus` (monthly/yearly base plans) and lifetime `deen_hustle_plus_lifetime`. Prices always come from Play. Setup and release checks in `docs/plus.md`.
 - Entitlement cache on the phone: refreshed from Play on every start and after each purchase; new purchases acknowledged; pending ones wait; refunds remove Plus. Offline: lifetime stays, a subscription for 30 days.

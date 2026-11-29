@@ -357,7 +357,7 @@
     <string name="plus_feature_hustle">Hustle blocks: focus timer between prayers</string>
     <string name="plus_feature_wear">Wear OS tile and watch-face complication</string>
     <string name="plus_coming_soon">Coming in a future update</string>
-    <string name="plus_early_supporters">Joining now supports development; you get each Plus feature as soon as it arrives.</string>
+    <string name="plus_early_supporters">Joining now also supports development; you get each new Plus feature as soon as it arrives.</string>
     <string name="plus_loading">Checking Google Play…</string>
     <string name="plus_unavailable">Google Play isn\'t available right now. Plus needs the Play Store on this phone.</string>
     <string name="plus_buy_monthly">Monthly · %1$s</string>
@@ -375,4 +375,39 @@
     <string name="supporter_body">It has no ads and no tracking. If it helps you, you can support it with Plus.</string>
     <string name="supporter_not_now">Not now</string>
     <string name="supporter_dont_ask">Don\'t ask again</string>
+
+    <!-- Calendar guard (v2 Prompt 13, Plus) -->
+    <string name="guard_title">Calendar guard</string>
+    <string name="guard_intro">Adds short prayer blocks to your work calendar so meetings aren\'t booked over them, and warns you about meetings that already clash.</string>
+    <string name="guard_enable">Add prayer blocks</string>
+    <string name="guard_calendar">Add blocks to</string>
+    <string name="guard_no_calendars">No calendar on this phone can be written to. Add your work account in your phone\'s Settings, then come back.</string>
+    <string name="guard_prayers">Prayers to block</string>
+    <plurals name="guard_minutes">
+        <item quantity="one">%d minute each</item>
+        <item quantity="other">%d minutes each</item>
+    </plurals>
+    <string name="guard_shorter">5 minutes shorter</string>
+    <string name="guard_longer">5 minutes longer</string>
+    <string name="guard_weekdays">Weekdays only (Mon–Fri)</string>
+    <string name="guard_event_name">What colleagues see</string>
+    <string name="guard_event_name_hint">Choose \"Busy\" if you\'d rather not say why.</string>
+    <string name="guard_title_prayer">%1$s prayer</string>
+    <string name="guard_title_break">Break</string>
+    <string name="guard_title_busy">Busy</string>
+    <string name="guard_event_description">Added by Deen Hustle.</string>
+    <plurals name="guard_status_on">
+        <item quantity="one">Blocks are kept up to date for the next %d day.</item>
+        <item quantity="other">Blocks are kept up to date for the next %d days.</item>
+    </plurals>
+    <string name="guard_status_plus">Calendar guard needs Plus. No new blocks will be added.</string>
+    <string name="guard_status_permission">Allow calendar access to add blocks.</string>
+    <string name="guard_status_calendar">Choose a calendar below.</string>
+    <string name="guard_conflicts">Clashes this week</string>
+    <string name="guard_conflicts_none">No meetings clash with your prayer blocks.</string>
+    <string name="guard_conflict_prayer">%1$s · %2$s at %3$s</string>
+    <string name="guard_conflict_event">Clashes with \"%1$s\" (%2$s–%3$s)</string>
+    <string name="guard_untitled">Untitled event</string>
+    <string name="guard_remove_all">Turn off and remove future blocks</string>
+    <string name="guard_privacy">Your calendar is read on this phone only. Blocks are written to the calendar you choose; its own app (Google, Outlook…) may sync them like any event you add. Deen Hustle itself sends nothing.</string>
 </resources>

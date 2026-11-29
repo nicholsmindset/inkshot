@@ -138,6 +138,23 @@ class AccessibilityAuditTest {
                     com.deenhustle.app.plus.SupporterCard({}, {}, {})
                 })
             },
+            "Calendar guard" to {
+                val start = LocalDateTime(2026, 12, 1, 12, 58).toInstant(SingaporeTimeZone)
+                com.deenhustle.app.calendar.CalendarGuardContent(
+                    com.deenhustle.app.calendar.GuardUi(
+                        settings = com.deenhustle.app.core.calendar.CalendarGuardSettings(enabled = true, calendarId = 1),
+                        plusActive = true, hasPermission = true,
+                        calendars = listOf(com.deenhustle.app.calendar.PhoneCalendar(1, "Work", "me@work.example")),
+                        outcome = com.deenhustle.app.calendar.GuardOutcome(
+                            com.deenhustle.app.calendar.GuardStatus.ON,
+                            listOf(com.deenhustle.app.core.calendar.Conflict(
+                                com.deenhustle.app.core.calendar.PlannedBlock(LocalDate(2026, 12, 1), Prayer.DHUHR, start, start + kotlin.time.Duration.parse("15m")),
+                                com.deenhustle.app.core.calendar.CalendarEvent(9, "Quarterly review", start, start + kotlin.time.Duration.parse("30m")),
+                            )),
+                        ),
+                    ),
+                )
+            },
             "Sound profiles" to { ProfilesContent(ProfileSettings(enabled = true, schedule = WorkSchedule(enabled = true)), WifiStatus.UNTAGGED, {}, {}, {}, {}, {}) },
             "Phone guide" to { OemGuideScreen(guides.forOem(Oem.SAMSUNG), guides.reviewedOn) },
             "Bottom bar" to { BottomBar(Routes.TODAY) {} },

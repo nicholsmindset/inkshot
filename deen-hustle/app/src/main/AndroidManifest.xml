@@ -12,6 +12,10 @@
          Deen Hustle makes no network connections. Owner decision 2026-11-29. Verify a real purchase on the
          internal track before each billing-library upgrade. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Calendar guard (v2 Prompt 13, Plus): read meetings for clash warnings and write prayer blocks to the
+         calendar the user picks. Requested only when the user turns the guard on. Read on-device only. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
 
     <application
         android:name=".DeenHustleApp"

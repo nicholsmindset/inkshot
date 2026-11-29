@@ -2,7 +2,7 @@
 
 ## Principle
 Everything core stays free: MUIS times, adhan, qibla, tracker, widgets, Ramadan mode. Plus only unlocks
-the features in `PlusFeature` (Calendar guard, Hustle blocks, Wear OS — all still to be built in Prompts 13, 16, 17).
+the features in `PlusFeature`: Calendar guard (Prompt 13, built), Hustle blocks and Wear OS (Prompts 16, 17, still to build).
 The paywall appears only in place of those features (`PlusLockedCard`) and on the Plus screen (More → Deen Hustle Plus).
 
 ## Products to create in Play Console (IDs must match `PlusProducts`)

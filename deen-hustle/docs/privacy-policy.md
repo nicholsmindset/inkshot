@@ -18,6 +18,14 @@ payment details, your name or your email. The app asks the Play Store app on you
 remembers the answer on your phone, so Plus also works offline. Everything core — MUIS times, adhan, qibla, the prayer
 tracker, widgets and Ramadan mode — stays free.
 
+## Calendar guard (Plus, optional)
+
+If you turn it on, the app reads the calendars on your phone to warn you about meetings that clash with prayer times,
+and adds short prayer blocks to the one calendar you choose (you choose what they're called, e.g. "Busy"). Your
+calendar is read on your phone only. The blocks are ordinary events in that calendar, so its own app (for example
+Google Calendar or Outlook) syncs them like any event you add, and people who can see your calendar may see them.
+Turning it off removes all future blocks.
+
 ## What the app stores on your phone, and why
 
 All of this is stored only on your device, and is deleted when you uninstall the app or clear its data.
