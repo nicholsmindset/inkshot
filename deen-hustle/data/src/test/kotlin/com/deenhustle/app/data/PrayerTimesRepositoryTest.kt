@@ -1,6 +1,10 @@
 package com.deenhustle.app.data
 
 import androidx.test.core.app.ApplicationProvider
+import com.deenhustle.app.core.GeoPoint
+import com.deenhustle.app.core.PrayerLocation
+import com.deenhustle.app.core.PrayerTimesCalculator
+import com.deenhustle.app.core.SingaporeTimeZone
 import com.deenhustle.app.core.TimesSource
 import com.deenhustle.app.data.muis.AndroidMuisAssetSource
 import com.deenhustle.app.data.muis.MuisAssetSource
@@ -14,6 +18,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
 import kotlinx.datetime.plus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -28,14 +33,16 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class PrayerTimesRepositoryTest {
 
+    private val calculator = PrayerTimesCalculator()
+    private val kualaLumpur = PrayerLocation.Elsewhere(GeoPoint(3.139, 101.6869), TimeZone.of("Asia/Kuala_Lumpur"))
+
     /** The real bundled assets, read through Android's AssetManager. */
     private fun bundled(dispatcher: TestDispatcher) =
-        PrayerTimesRepository(AndroidMuisAssetSource(ApplicationProvider.getApplicationContext()), dispatcher)
+        PrayerTimesRepository(AndroidMuisAssetSource(ApplicationProvider.getApplicationContext()), calculator, dispatcher)
 
     @Test
-    fun bundledAssetGives29Nov2026FromMuis() = runTest {
-        val repo = bundled(StandardTestDispatcher(testScheduler))
-        val day = repo.getDay(LocalDate(2026, 11, 29))!!
+    fun singaporeDateInTableUsesMuis29Nov2026() = runTest {
+        val day = bundled(StandardTestDispatcher(testScheduler)).getDay(LocalDate(2026, 11, 29))
         assertEquals(TimesSource.MUIS, day.source)
         assertEquals(LocalDateTime(2026, 11, 29, 5, 30), day.subuh)
         assertEquals(LocalDateTime(2026, 11, 29, 6, 52), day.syuruk)
@@ -43,6 +50,31 @@ class PrayerTimesRepositoryTest {
         assertEquals(LocalDateTime(2026, 11, 29, 16, 18), day.asar)
         assertEquals(LocalDateTime(2026, 11, 29, 18, 55), day.maghrib)
         assertEquals(LocalDateTime(2026, 11, 29, 20, 9), day.isyak)
+    }
+
+    @Test
+    fun everyBundledSingaporeDayIsMuis() = runTest {
+        val repo = bundled(StandardTestDispatcher(testScheduler))
+        val days = repo.getRange(LocalDate(2026, 1, 1), LocalDate(2026, 12, 31))
+        assertEquals(365, days.size)
+        assertTrue(days.all { it.source == TimesSource.MUIS })
+    }
+
+    @Test
+    fun singaporeDateOutsideTableIsCalculatedInSingaporeTime() = runTest {
+        val repo = bundled(StandardTestDispatcher(testScheduler))
+        val day = repo.getDay(LocalDate(2027, 2, 15))
+        assertEquals(TimesSource.CALCULATED, day.source)
+        assertEquals(SingaporeTimeZone, day.timeZone)
+        assertEquals(calculator.calculate(LocalDate(2027, 2, 15), GeoPoint.SINGAPORE), day)
+        assertNull(repo.datasetInfo(LocalDate(2027, 2, 15)))
+    }
+
+    @Test
+    fun outsideSingaporeIsAlwaysCalculatedEvenOnMuisDates() = runTest {
+        val day = bundled(StandardTestDispatcher(testScheduler)).getDay(LocalDate(2026, 11, 29), kualaLumpur)
+        assertEquals(TimesSource.CALCULATED, day.source)
+        assertEquals(kualaLumpur.timeZone, day.timeZone)
     }
 
     @Test
@@ -55,24 +87,22 @@ class PrayerTimesRepositoryTest {
     }
 
     @Test
-    fun dateOutsideBundledYearsIsMissing() = runTest {
-        val repo = bundled(StandardTestDispatcher(testScheduler))
-        assertNull(repo.getDay(LocalDate(2030, 1, 1)))
-        assertNull(repo.datasetInfo(LocalDate(2030, 1, 1)))
-    }
-
-    @Test
-    fun rangeAcrossYearEndIsOrderedAndSkipsUnbundledYear() = runTest {
-        val repo = PrayerTimesRepository(FakeAssets(year = 2026), StandardTestDispatcher(testScheduler))
+    fun rangeAcrossYearEndSwitchesFromMuisToCalculated() = runTest {
+        val repo = PrayerTimesRepository(FakeAssets(year = 2026), calculator, StandardTestDispatcher(testScheduler))
         val from = LocalDate(2026, 12, 30)
         val to = LocalDate(2027, 1, 2)
-        assertEquals(listOf(LocalDate(2026, 12, 30), LocalDate(2026, 12, 31)), repo.getRange(from, to).map { it.date })
-        assertEquals(listOf(LocalDate(2027, 1, 1), LocalDate(2027, 1, 2)), repo.missingDates(from, to))
+        val days = repo.getRange(from, to)
+        assertEquals(listOf(from, LocalDate(2026, 12, 31), LocalDate(2027, 1, 1), to), days.map { it.date })
+        assertEquals(
+            listOf(TimesSource.MUIS, TimesSource.MUIS, TimesSource.CALCULATED, TimesSource.CALCULATED),
+            days.map { it.source },
+        )
+        assertEquals(listOf(LocalDate(2027, 1, 1), to), repo.missingDates(from, to))
     }
 
     @Test
     fun incompleteBundledYearFailsLoudly() {
-        val repo = PrayerTimesRepository(FakeAssets(year = 2026, onlyDates = listOf("2026-12-31")), Dispatchers.Unconfined)
+        val repo = PrayerTimesRepository(FakeAssets(year = 2026, onlyDates = listOf("2026-12-31")), calculator, Dispatchers.Unconfined)
         assertThrows(IllegalArgumentException::class.java) {
             runBlocking { repo.getDay(LocalDate(2026, 12, 31)) }
         }

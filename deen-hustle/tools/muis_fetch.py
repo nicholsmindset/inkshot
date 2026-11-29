@@ -167,7 +167,7 @@ def check_bundled() -> int:
         return 1
     for f in files:
         validate(json.loads(f.read_text(encoding="utf-8")), int(f.stem))
-        print(f"OK  {f.relative_to(ROOT)}")
+        print(f"OK  {f}")
     return 0
 
 
@@ -175,7 +175,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--year", type=int, action="append", help="year to fetch (repeatable); default: all")
     ap.add_argument("--check", action="store_true", help="validate bundled files only (no network)")
+    ap.add_argument("--out-dir", type=Path, help="write here instead of the app assets (e.g. test fixtures)")
     args = ap.parse_args()
+
+    global ASSET_DIR
+    if args.out_dir:
+        ASSET_DIR = args.out_dir.resolve()
 
     if args.check:
         return check_bundled()
@@ -186,6 +191,7 @@ def main() -> int:
         print(f"warning: catalogue lookup failed ({e}); using known dataset ids", file=sys.stderr)
         catalogue = {y: {"datasetId": d, "name": f"Muslim Prayer Timetable {y}"} for y, d in KNOWN_DATASETS.items()}
 
+    # App assets bundle current/future years; older years are only useful as test fixtures (--out-dir).
     years = args.year or sorted(y for y in catalogue if y >= 2026)
     print("Available on data.gov.sg:", ", ".join(str(y) for y in sorted(catalogue)) or "none")
     entries = {}
@@ -204,7 +210,7 @@ def main() -> int:
             "fetchedOn": dt.date.today().isoformat(),
             "rows": len(rows),
         }
-        print(f"OK  {year}: {len(rows)} rows -> {path.relative_to(ROOT)}")
+        print(f"OK  {year}: {len(rows)} rows -> {path}")
     if entries:
         update_manifest(entries)
     return 0 if entries else 1

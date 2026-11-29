@@ -47,6 +47,20 @@ jobs:
       - name: Lint
         run: ./gradlew lint --stacktrace
 
+      # Exact raw-model parity with MUIS: a tracked report, not a gate (see CLAUDE.md #1).
+      - name: MUIS parity report (non-blocking)
+        if: always()
+        continue-on-error: true
+        run: ./gradlew :core:muisParityReport
+
+      - name: Upload MUIS parity and safety reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: muis-reports
+          path: deen-hustle/core/build/reports/muis-*.md
+          retention-days: 30
+
       - name: Upload reports on failure
         if: failure()
         uses: actions/upload-artifact@v4

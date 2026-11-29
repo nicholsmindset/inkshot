@@ -3,20 +3,26 @@ package com.deenhustle.app.core
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toInstant
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * FR-02 parity: the fallback calculator must reproduce every MUIS row exactly, to the minute,
- * for the Singapore reference point. NON-NEGOTIABLE: never loosen this test (no tolerance, no
- * skipped dates). A mismatch means the calculator configuration is wrong — report the pattern
- * and fix the configuration with approval.
+ * FR-02 parity: does the RAW fallback model (no precaution) reproduce every MUIS row exactly, to
+ * the minute, at the Singapore reference point? Never loosen this test (no tolerance, no skipped
+ * dates).
+ *
+ * Status (2026-11-29): 58/365 exact — mismatches are ±1 min (Asar +2 on 5 days) with a seasonal
+ * pattern no minute adjustment can fix. By owner decision this test is a tracked report, not a CI
+ * gate: it is tagged "parity-report", excluded from `test`, and run by `./gradlew :core:muisParityReport`.
+ * The CI gate for calculated times is MuisSafetyTest (never earlier than MUIS).
  *
  * Writes a mismatch table to build/reports/muis-parity.md on every run.
  */
+@Tag("parity-report")
 class MuisParityTest {
 
-    private val calculator = PrayerTimesCalculator()
+    private val calculator = PrayerTimesCalculator(PrayerTimesCalculator.rawSingaporeParameters())
     private val muisDir = File(System.getProperty("muis.assets.dir") ?: error("muis.assets.dir not set"))
 
     @Test
@@ -47,7 +53,7 @@ class MuisParityTest {
     private fun buildReport(year: Int, days: Int, matchingDays: Int, mismatches: List<Mismatch>): String = buildString {
         appendLine("# MUIS parity $year — $matchingDays/$days days exact")
         appendLine()
-        appendLine("Location ${GeoPoint.SINGAPORE}, method SINGAPORE (Fajr 20°, Isha 18°, Dhuhr +1), Shafi'i Asr, rounding UP.")
+        appendLine("Raw model (no precaution). Location ${GeoPoint.SINGAPORE}, method SINGAPORE (Fajr 20°, Isha 18°, Dhuhr +1), Shafi'i Asr, rounding UP.")
         appendLine()
         if (mismatches.isEmpty()) return@buildString
         appendLine("## Summary by prayer (calc − MUIS, minutes)")

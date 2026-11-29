@@ -4,6 +4,16 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 2 — Fallback calculation + parity (FR-02)
+- Added batoulapps adhan-kotlin (`com.batoulapps.adhan:adhan2:0.0.7`, pure Kotlin, no network) to `:core`.
+- `PrayerTimesCalculator`: `CalculationMethod.SINGAPORE` (Fajr 20°, Isha 18°), Shafi'i Asr, rounding UP. adhan2 0.0.7 already adds Dhuhr +1 min for this method, so no extra methodAdjustments. Days are `source = CALCULATED` in the location's own time zone (`PrayerDay.timeZone`).
+- Parity finding: the raw model matches MUIS 2026 exactly on 58/365 days. Every mismatch is ±1 min (Asar +2 on 5 days), in both directions, with a seasonal pattern (largest Dec–Jan) that no minute or seconds adjustment removes (best case 70/365). It is sometimes EARLIER than MUIS.
+- Owner decision (2026-11-29, CLAUDE.md #1 updated): MUIS stays the only source in Singapore; the calculated fallback gets a precaution margin — +1 min on Subuh/Zohor/Isyak, +2 on Asar/Maghrib, −1 on Syuruk (TODO(asatizah-review)). MUIS 2025 showed MUIS Maghrib later during Ramadan, which is why Maghrib needs +2.
+- `MuisSafetyTest` (CI gate): on every day of MUIS 2024, 2025 and 2026, calculated start times are never earlier than MUIS (≤ +2 min late; Maghrib ≤ +3, Asar ≤ +4) and Syuruk is never later (≤ 2 min early). 2024–2025 tables are test fixtures in `core/src/test/resources/muis-history/`.
+- `MuisParityTest` kept exact and strict, now a non-blocking report: `./gradlew :core:muisParityReport` → `core/build/reports/muis-parity.md`; CI uploads it.
+- Repository rule: `PrayerLocation.Singapore` + date in MUIS table → MUIS; otherwise calculated. `getDay`/`getRange` now always return days.
+- `tools/muis_fetch.py --out-dir` for fetching past years as fixtures.
+
 ### Prompt 1 — MUIS data layer (FR-01)
 - `tools/muis_fetch.py` (Python stdlib): finds every "Muslim Prayer Timetable <year>" in data.gov.sg collection 2312, downloads it, converts to `data/src/main/assets/muis/<year>.json`, and writes `manifest.json` (dataset id, last-updated date, row count). Validates 365/366 rows, one per date, HH:MM 24-hour, Subuh < … < Isyak. `--check` validates bundled files offline (runs in CI).
 - Bundled `2026.json` (365 rows, dataset `d_d441e7242e78efc566024dd5b0d9829c`, MUIS last updated 2026-04-02). No 2027 dataset published yet (checked 2026-11-29).
