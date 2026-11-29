@@ -54,6 +54,7 @@ object Routes {
     const val OEM = "oem"
     const val FAJR_RISE = "fajr_rise"
     const val PROFILES = "profiles"
+    const val RAMADAN = "ramadan"
 }
 
 /** Bottom navigation: icon AND text label on every tab (FR-03). */
@@ -151,13 +152,14 @@ fun AppNavigation(
                 )
             }
             composable(Routes.MORE) {
-                MoreTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) })
+                MoreTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) }, onOpenRamadan = { nav.navigate(Routes.RAMADAN) })
             }
             composable(Routes.HEALTH) {
                 AlarmHealthScreen(health, onOpenOemGuide = { nav.navigate(Routes.OEM) }, oemName = oemDisplayName(oemGuides.oem), nameStyle = display.nameStyle)
             }
             composable(Routes.FAJR_RISE) { FajrRiseScreen(hiltViewModel()) }
             composable(Routes.PROFILES) { ProfilesScreen(hiltViewModel()) }
+            composable(Routes.RAMADAN) { com.deenhustle.app.ramadan.RamadanScreen(hiltViewModel()) }
             composable(Routes.OEM) {
                 OemGuideScreen(oemGuides.guideForThisPhone(), oemGuides.reviewedOn)
             }

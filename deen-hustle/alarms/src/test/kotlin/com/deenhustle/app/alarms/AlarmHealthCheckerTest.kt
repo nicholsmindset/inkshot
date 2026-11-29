@@ -10,6 +10,7 @@ import com.deenhustle.app.core.PrayerTimesCalculator
 import com.deenhustle.app.core.SingaporeTimeZone
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.PrayerTimesRepository
+import com.deenhustle.app.data.RamadanRepository
 import com.deenhustle.app.data.alarm.AlarmDatabase
 import com.deenhustle.app.data.alarm.AlarmSettingsStore
 import com.deenhustle.app.data.muis.AndroidMuisAssetSource
@@ -56,7 +57,7 @@ class AlarmHealthCheckerTest {
         val now = LocalDateTime(2026, 11, 29, 0, 0).toInstant(SingaporeTimeZone)
         scheduler = AdhanScheduler(
             context, PrayerTimesRepository(AndroidMuisAssetSource(context), PrayerTimesCalculator()), settings,
-            LocationSettings(store), db.scheduledAlarmDao(), db.alarmLogDao(), object : Clock { override fun now() = now },
+            LocationSettings(store), db.scheduledAlarmDao(), db.alarmLogDao(), object : Clock { override fun now() = now }, RamadanRepository(context),
         )
         checker = AlarmHealthChecker(context, scheduler, db.scheduledAlarmDao(), db.alarmLogDao(), settings, LocationSettings(store))
         AlarmChannels.ensure(context)

@@ -4,6 +4,14 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### v2 Prompt 11 — Ramadan mode
+- Ramadan calendar in `:core`: Umm al-Qura by default, overridden by MUIS-announced dates (`content/ramadan.json`, `announced` empty until MUIS announces — never guessed) and by dates the user sets. An override for a Hijri year is authoritative. Mode Auto / Always on / Off.
+- Today: Ramadan card with day N and its source, Imsak · Subuh · Iftar from the day's MUIS times, a live Imsak/Iftar countdown, and Fasted / Not fasting chips (tap again to clear). Imsak = Subuh − 10 min (TODO(asatizah-review)).
+- Ramadan screen (More → Ramadan): mode, current or next Ramadan dates with source, set/clear announced dates (first day ±3, 29/30 days), Tarawih reminder after Isyak (5-min steps), this Ramadan's fasting summary, and a make-up counter. Every change reschedules.
+- Tarawih reminder: a notification-only alarm at Isyak + N min on Ramadan days, in the rolling 7-day schedule.
+- Tracker DB v2: `fast_log` and `fast_makeup` tables via a non-destructive 1→2 migration (tested from the exported v1 schema). Personal data, credential-protected, never leaves the phone.
+- Strings in en + ms (TODO(ms-review)); Ramadan screens added to the accessibility audit (100% and 200% font). Tests and lint green.
+
 ### Prompt 10 — Release prep
 - Release build: R8 + resource shrinking; signing config only from environment variables (`DH_KEYSTORE_PATH`, `DH_KEYSTORE_PASSWORD`, `DH_KEY_ALIAS`, `DH_KEY_PASSWORD`; optional `DH_VERSION_CODE` / `DH_VERSION_NAME`), unsigned when absent. Manual GitHub Actions workflow builds a signed AAB from repository secrets after tests + lint. Verified with a throwaway key (deleted).
 - In-app attribution (Singapore Open Data Licence v1.0), "not affiliated with or endorsed by MUIS", open-source licences and publisher in More (en + ms).

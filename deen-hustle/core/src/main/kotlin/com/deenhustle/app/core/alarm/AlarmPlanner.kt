@@ -12,8 +12,9 @@ import kotlin.time.Instant
 /**
  * DUHA and TAHAJJUD are optional Sunnah reminders (FR-10); their `prayer` is the adjacent fard prayer.
  * FAJR_RISE is the Fajr alarm clock (FR-08), at Subuh + offset; scheduled with setAlarmClock like ADHAN.
+ * TARAWIH is the optional Ramadan reminder after Isyak (v2 Prompt 11), only on [ramadanDays].
  */
-enum class AlarmKind { ADHAN, REMINDER, IQAMAH, DUHA, TAHAJJUD, FAJR_RISE }
+enum class AlarmKind { ADHAN, REMINDER, IQAMAH, DUHA, TAHAJJUD, FAJR_RISE, TARAWIH }
 
 /** One alarm to hand to AlarmManager. [requestCode] is stable, so rescheduling replaces, never duplicates. */
 data class PlannedAlarm(
@@ -63,6 +64,7 @@ object AlarmPlanner {
         days: List<PrayerDay>,
         settings: AlarmSettings,
         sunnah: SunnahParameters = SunnahParameters(),
+        ramadanDays: Set<LocalDate> = emptySet(),
     ): List<PlannedAlarm> {
         val end = now + WINDOW
         val out = ArrayList<PlannedAlarm>()
@@ -81,6 +83,13 @@ object AlarmPlanner {
             for (day in days) {
                 val subuh = day.instantOf(Prayer.FAJR)
                 out += PlannedAlarm(AlarmKind.FAJR_RISE, Prayer.FAJR, day.date, subuh + settings.fajrRise.offsetMinutes.minutes, subuh)
+            }
+        }
+        if (settings.ramadan.tarawihReminder) {
+            for (day in days) {
+                if (day.date !in ramadanDays) continue
+                val isha = day.instantOf(Prayer.ISHA)
+                out += PlannedAlarm(AlarmKind.TARAWIH, Prayer.ISHA, day.date, isha + settings.ramadan.tarawihMinutesAfterIsha.minutes, isha)
             }
         }
         days.forEachIndexed { i, day ->

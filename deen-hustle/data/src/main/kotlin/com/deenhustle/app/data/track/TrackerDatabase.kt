@@ -9,7 +9,10 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.deenhustle.app.core.Prayer
+import com.deenhustle.app.core.ramadan.FastStatus
 import com.deenhustle.app.core.track.PrayerLog
 import com.deenhustle.app.core.track.PrayerStatus
 import dagger.Module
@@ -34,6 +37,14 @@ data class PrayerLogEntity(
     val status: String,
     val loggedAt: Long,
 )
+
+/** `fast_log(date, status)` (v2 Prompt 11): one row per day the user logged a fast. */
+@Entity(tableName = "fast_log")
+data class FastLogEntity(@PrimaryKey val date: String, val status: String, val loggedAt: Long)
+
+/** Fasting days to make up: a single row the user adds to or subtracts from. */
+@Entity(tableName = "fast_makeup")
+data class FastMakeupEntity(@PrimaryKey val id: Int = 0, val count: Int)
 
 /** Qada (make-up) counter: a single row the user adds to or subtracts from. */
 @Entity(tableName = "qada")
@@ -65,11 +76,37 @@ interface TrackerDao {
     suspend fun qada(): Int?
 
     @Upsert suspend fun setQada(row: QadaEntity)
+
+    @Upsert suspend fun upsertFast(row: FastLogEntity)
+
+    @Query("DELETE FROM fast_log WHERE date = :date")
+    suspend fun deleteFast(date: String)
+
+    @Query("SELECT * FROM fast_log WHERE date BETWEEN :from AND :to ORDER BY date")
+    fun observeFasts(from: String, to: String): Flow<List<FastLogEntity>>
+
+    @Query("SELECT count FROM fast_makeup WHERE id = 0")
+    fun observeFastMakeup(): Flow<Int?>
+
+    @Query("SELECT count FROM fast_makeup WHERE id = 0")
+    suspend fun fastMakeup(): Int?
+
+    @Upsert suspend fun setFastMakeup(row: FastMakeupEntity)
 }
 
-@Database(entities = [PrayerLogEntity::class, QadaEntity::class], version = 1, exportSchema = true)
+@Database(entities = [PrayerLogEntity::class, QadaEntity::class, FastLogEntity::class, FastMakeupEntity::class], version = 2, exportSchema = true)
 abstract class TrackerDatabase : RoomDatabase() {
     abstract fun dao(): TrackerDao
+
+    companion object {
+        /** v1 → v2: add the fasting tables. Existing prayer logs are untouched. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `fast_log` (`date` TEXT NOT NULL, `status` TEXT NOT NULL, `loggedAt` INTEGER NOT NULL, PRIMARY KEY(`date`))")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `fast_makeup` (`id` INTEGER NOT NULL, `count` INTEGER NOT NULL, PRIMARY KEY(`id`))")
+            }
+        }
+    }
 }
 
 /**
@@ -109,6 +146,25 @@ class TrackerRepository @Inject constructor(private val dao: TrackerDao, private
 
     suspend fun qadaNow(): Int = dao.qada() ?: 0
 
+    // --- Fasting (v2 Prompt 11) ---
+
+    fun fastsBetween(from: LocalDate, to: LocalDate): Flow<Map<LocalDate, FastStatus>> =
+        dao.observeFasts(from.toString(), to.toString()).map { rows ->
+            rows.mapNotNull { r -> runCatching { LocalDate.parse(r.date) to FastStatus.valueOf(r.status) }.getOrNull() }.toMap()
+        }
+
+    suspend fun logFast(date: LocalDate, status: FastStatus?) {
+        if (status == null) dao.deleteFast(date.toString())
+        else dao.upsertFast(FastLogEntity(date.toString(), status.name, clock.now().toEpochMilliseconds()))
+    }
+
+    val fastMakeup: Flow<Int> = dao.observeFastMakeup().map { it ?: 0 }
+
+    /** Never below zero. */
+    suspend fun adjustFastMakeup(delta: Int) {
+        dao.setFastMakeup(FastMakeupEntity(count = ((dao.fastMakeup() ?: 0) + delta).coerceAtLeast(0)))
+    }
+
     private fun PrayerLogEntity.toModel(): PrayerLog? = try {
         PrayerLog(LocalDate.parse(date), Prayer.valueOf(prayer), PrayerStatus.valueOf(status), Instant.fromEpochMilliseconds(loggedAt))
     } catch (_: IllegalArgumentException) {
@@ -122,7 +178,9 @@ object TrackerModule {
     @Provides
     @Singleton
     fun provideTrackerDatabase(@ApplicationContext context: Context): TrackerDatabase =
-        Room.databaseBuilder(context, TrackerDatabase::class.java, "tracker.db").build()
+        Room.databaseBuilder(context, TrackerDatabase::class.java, "tracker.db")
+            .addMigrations(TrackerDatabase.MIGRATION_1_2) // never destructive: this is the user's own record
+            .build()
 
     @Provides
     fun provideTrackerDao(db: TrackerDatabase): TrackerDao = db.dao()

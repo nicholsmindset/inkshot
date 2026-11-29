@@ -52,4 +52,7 @@
     <string name="mission_qr">Imbas kod QR Bangun Subuh anda untuk mematikan penggera.</string>
     <string name="mission_qr_camera">Paparan kamera untuk mengimbas kod Bangun Subuh anda</string>
     <string name="mission_qr_wrong">Itu bukan kod Bangun Subuh anda. Cuba kod yang anda cetak.</string>
+
+    <string name="tarawih_title">Tarawih</string>
+    <string name="tarawih_text">Peringatan untuk solat Tarawih malam ini.</string>
 </resources>

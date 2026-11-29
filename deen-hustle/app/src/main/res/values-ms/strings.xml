@@ -282,4 +282,53 @@
     <string name="more_not_affiliated">Deen Hustle adalah bebas dan tidak bergabung dengan atau disokong oleh MUIS.</string>
     <string name="more_licences">Perisian sumber terbuka: adhan-kotlin (MIT), ZXing (Apache 2.0), AndroidX, Jetpack Compose, Dagger/Hilt, pustaka Kotlin dan kotlinx (Apache 2.0).</string>
     <string name="more_publisher">Diterbitkan oleh ONN Group LLP.</string>
+
+    <!-- Ramadan (v2 Prompt 11). TODO(ms-review) -->
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_day">Ramadan, hari ke-%1$d</string>
+    <string name="ramadan_source_user">Tarikh yang anda tetapkan</string>
+    <string name="ramadan_source_muis">Tarikh diumumkan oleh MUIS</string>
+    <string name="ramadan_source_uq">Anggaran (takwim Umm al-Qura). Tetapkan tarikh yang diumumkan MUIS.</string>
+    <string name="ramadan_imsak_in">Imsak dalam %1$s (%2$s)</string>
+    <string name="ramadan_iftar_in">Berbuka dalam %1$s (%2$s)</string>
+    <string name="ramadan_times">Imsak %1$s · Subuh %2$s · Berbuka %3$s</string>
+    <string name="fast_fasted">Berpuasa</string>
+    <string name="fast_not_fasted">Tidak berpuasa</string>
+    <string name="ramadan_mode">Mod Ramadan</string>
+    <string name="ramadan_mode_auto">Automatik (semasa Ramadan)</string>
+    <string name="ramadan_mode_on">Sentiasa hidup</string>
+    <string name="ramadan_mode_off">Mati</string>
+    <string name="ramadan_dates">Tarikh Ramadan</string>
+    <string name="ramadan_dates_value">%1$s hingga %2$s (%3$s)</string>
+    <string name="ramadan_dates_unknown">Tarikh belum diketahui.</string>
+    <string name="ramadan_set_dates">Tetapkan tarikh diumumkan</string>
+    <string name="ramadan_clear_dates">Padam tarikh saya</string>
+    <string name="ramadan_set_dates_body">Masukkan tarikh yang diumumkan MUIS. Aplikasi tidak pernah meneka.</string>
+    <string name="ramadan_first_day">Hari pertama: %1$s</string>
+    <string name="ramadan_day_earlier">Sehari lebih awal</string>
+    <string name="ramadan_day_later">Sehari lebih lewat</string>
+    <plurals name="ramadan_days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+    <string name="ramadan_save_dates">Simpan tarikh</string>
+    <string name="ramadan_cancel">Batal</string>
+    <string name="ramadan_tarawih">Peringatan Tarawih</string>
+    <string name="ramadan_tarawih_body">Pemberitahuan senyap selepas Isyak pada malam Ramadan.</string>
+    <plurals name="ramadan_tarawih_minutes">
+        <item quantity="other">%d minit selepas Isyak</item>
+    </plurals>
+    <string name="ramadan_tarawih_earlier">Ingatkan 5 minit lebih awal</string>
+    <string name="ramadan_tarawih_later">Ingatkan 5 minit lebih lewat</string>
+    <string name="ramadan_fasts">Ramadan ini</string>
+    <string name="ramadan_fasts_summary">Berpuasa: %1$d · Tidak berpuasa: %2$d</string>
+    <string name="ramadan_makeup">Puasa untuk diganti</string>
+    <plurals name="ramadan_makeup_count">
+        <item quantity="other">%d puasa</item>
+    </plurals>
+    <string name="ramadan_makeup_add">Tambah satu puasa ganti</string>
+    <string name="ramadan_makeup_subtract">Kurangkan satu puasa ganti</string>
+    <string name="ramadan_private">Hanya anda yang melihat ini. Ia tidak pernah meninggalkan telefon anda.</string>
+    <plurals name="ramadan_imsak_note">
+        <item quantity="other">Imsak ditunjukkan %d minit sebelum Subuh.</item>
+    </plurals>
 </resources>

@@ -76,6 +76,10 @@ class AlarmFireReceiver : BroadcastReceiver() {
                     val path = startAdhan(context, request, code)
                     log(fired, AlarmEvent.FIRED, "mode=${playback.mode} profile=$profile path=$path late=${late.inWholeSeconds}s")
                 }
+                AlarmKind.TARAWIH -> {
+                    AlarmNotifier.postTarawih(context, code)
+                    log(fired, AlarmEvent.FIRED, null)
+                }
                 AlarmKind.FAJR_RISE -> {
                     val request = AdhanRequest(fired.prayer, name, fired.prayerTime, AlertMode.SOUND, settings.fajrAdhanSoundId, isTest = false, timeZone = zone)
                     FajrRiseService.start(context, request, settings.fajrRise, fired.snoozeCount)

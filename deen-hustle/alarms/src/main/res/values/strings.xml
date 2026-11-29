@@ -51,4 +51,7 @@
     <string name="mission_qr">Scan your Fajr Rise QR code to turn off the alarm.</string>
     <string name="mission_qr_camera">Camera view for scanning your Fajr Rise code</string>
     <string name="mission_qr_wrong">That isn\'t your Fajr Rise code. Try the one you printed.</string>
+
+    <string name="tarawih_title">Tarawih</string>
+    <string name="tarawih_text">A reminder for Tarawih tonight.</string>
 </resources>

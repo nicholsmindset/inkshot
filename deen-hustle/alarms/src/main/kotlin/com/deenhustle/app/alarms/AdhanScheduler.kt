@@ -10,6 +10,7 @@ import com.deenhustle.app.core.alarm.AlarmRequestCodes
 import com.deenhustle.app.core.alarm.PlannedAlarm
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.PrayerTimesRepository
+import com.deenhustle.app.data.RamadanRepository
 import com.deenhustle.app.data.alarm.AlarmEvent
 import com.deenhustle.app.data.alarm.AlarmLogDao
 import com.deenhustle.app.data.alarm.AlarmLogEntry
@@ -53,6 +54,7 @@ class AdhanScheduler @Inject constructor(
     private val scheduledDao: ScheduledAlarmDao,
     private val logDao: AlarmLogDao,
     private val clock: Clock,
+    private val ramadan: RamadanRepository,
 ) {
     private val mutex = Mutex()
     private val alarmManager: AlarmManager = context.getSystemService(AlarmManager::class.java)
@@ -66,7 +68,7 @@ class AdhanScheduler @Inject constructor(
         val location = locationSettings.current()
         val today = now.toLocalDateTime(location.timeZone).date
         val days = prayerTimes.getRange(today, today.plus(DatePeriod(days = AlarmPlanner.DAYS_NEEDED - 1)), location)
-        val plan = AlarmPlanner.plan(now, days, settings)
+        val plan = AlarmPlanner.plan(now, days, settings, ramadanDays = ramadan.ramadanDays(days.map { it.date }, settings.ramadan))
         val exactAllowed = canScheduleExactAlarms()
 
         val wanted = plan.map { it.requestCode }.toSet()

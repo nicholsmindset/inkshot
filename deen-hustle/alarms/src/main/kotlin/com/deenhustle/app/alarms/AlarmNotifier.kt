@@ -107,6 +107,11 @@ internal object AlarmNotifier {
         post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.tahajjud_title), context.getString(R.string.tahajjud_text, fajrName, clock(fajrAt, zone))))
     }
 
+    /** Ramadan (v2 Prompt 11): a quiet reminder after Isyak. Neutral copy, no ruling text. */
+    fun postTarawih(context: Context, notificationId: Int) {
+        post(context, notificationId, simple(context, AlarmChannels.REMINDERS, context.getString(R.string.tarawih_title), context.getString(R.string.tarawih_text)))
+    }
+
     fun cancel(context: Context, notificationId: Int) = NotificationManagerCompat.from(context).cancel(notificationId)
 
     fun postReminder(context: Context, name: String, prayerTime: Instant, zone: TimeZone, minutes: Long, notificationId: Int) {

@@ -2,6 +2,7 @@ package com.deenhustle.app.core.alarm
 
 import com.deenhustle.app.core.Prayer
 import com.deenhustle.app.core.fajrrise.FajrRiseSettings
+import com.deenhustle.app.core.ramadan.RamadanSettings
 import kotlinx.serialization.Serializable
 
 /** How a prayer alerts (FR-05). Tap on Today cycles SOUND → VIBRATE → SILENT. */
@@ -40,6 +41,8 @@ data class AlarmSettings(
     val tahajjudReminder: Boolean = false,
     /** Fajr Rise alarm clock (FR-08), off by default. */
     val fajrRise: FajrRiseSettings = FajrRiseSettings(),
+    /** Ramadan mode (v2 Prompt 11): calendar override and the Tarawih reminder. */
+    val ramadan: RamadanSettings = RamadanSettings(),
 ) {
     init {
         reminderMinutesBefore?.let { require(it in REMINDER_RANGE) { "reminder must be in $REMINDER_RANGE, was $it" } }

@@ -14,6 +14,7 @@ import com.deenhustle.app.core.alarm.PrayerAlarm
 import com.deenhustle.app.core.fajrrise.FajrRiseSettings
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.PrayerTimesRepository
+import com.deenhustle.app.data.RamadanRepository
 import com.deenhustle.app.data.alarm.AlarmDatabase
 import com.deenhustle.app.data.alarm.AlarmEvent
 import com.deenhustle.app.data.alarm.AlarmSettingsStore
@@ -80,6 +81,7 @@ class AdhanSchedulerTest {
             db.scheduledAlarmDao(),
             db.alarmLogDao(),
             clock,
+            RamadanRepository(context),
         )
     }
 
@@ -184,6 +186,17 @@ class AdhanSchedulerTest {
         assertEquals(2, fired.snoozeCount)
         assertEquals(at, fired.triggerAt)
         assertEquals(false, AlarmRequestCodes.isPlanned(fired.requestCode)) // a snooze never triggers a full reschedule
+    }
+
+    @Test
+    fun tarawihIsScheduledOnlyOnRamadanDays() = runBlocking {
+        // Umm al-Qura: Ramadan 1447 runs 18 Feb – 19 Mar 2026.
+        now = sg(2026, 3, 15, 0, 0)
+        settings.update { it.copy(ramadan = it.ramadan.copy(tarawihReminder = true, tarawihMinutesAfterIsha = 20)) }
+        scheduler.reschedule("ramadan")
+        val tarawih = db.scheduledAlarmDao().all().filter { it.kind == AlarmKind.TARAWIH.name }
+        assertEquals(listOf("2026-03-15", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19"), tarawih.map { it.date })
+        assertTrue(tarawih.all { it.triggerAtMillis - it.prayerTimeMillis == 20 * 60_000L })
     }
 
     @Test

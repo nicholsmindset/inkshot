@@ -20,6 +20,7 @@ import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +55,9 @@ import com.deenhustle.app.R
 import com.deenhustle.app.core.Prayer
 import com.deenhustle.app.core.alarm.AlertMode
 import com.deenhustle.app.core.track.PrayerStatus
+import com.deenhustle.app.core.ramadan.FastStatus
+import com.deenhustle.app.core.ramadan.RamadanSource
+import com.deenhustle.app.core.ramadan.RamadanTarget
 import com.deenhustle.app.core.displayName
 import com.deenhustle.app.ui.AppIcons
 import com.deenhustle.app.ui.Format
@@ -73,7 +77,7 @@ fun TodayScreen(
     onLogNowHandled: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
-    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log, logNow = logNow, onLogNowHandled = onLogNowHandled)
+    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log, logNow = logNow, onLogNowHandled = onLogNowHandled, onLogFast = viewModel::logFast)
 }
 
 /** Stateless Today (FR-03), so it can be UI-tested without Hilt. */
@@ -88,6 +92,7 @@ fun TodayContent(
     onLog: (Prayer, PrayerStatus?) -> Unit = { _, _ -> },
     logNow: Boolean = false,
     onLogNowHandled: () -> Unit = {},
+    onLogFast: (FastStatus?) -> Unit = {},
 ) {
     var showSource by rememberSaveable { mutableStateOf(false) }
     var logging by rememberSaveable { mutableStateOf<Prayer?>(null) }
@@ -108,6 +113,7 @@ fun TodayContent(
             return@Column
         }
         DateHeader(state, onSourceClick = { showSource = true })
+        state.ramadan?.let { RamadanCard(it, state, onLogFast) }
         NextPrayerCard(state)
         DayList(state, onCycleMode, onOpenLog = { logging = it })
     }
@@ -151,6 +157,47 @@ private fun DateHeader(state: TodayState, onSourceClick: () -> Unit) {
             border = null,
             modifier = Modifier.semantics { onClick(label = null) { onSourceClick(); true } },
         )
+    }
+}
+
+/** Ramadan mode (v2 Prompt 11): Imsak/Iftar countdown and today's fast. */
+@Composable
+private fun RamadanCard(r: RamadanUi, state: TodayState, onLogFast: (FastStatus?) -> Unit) {
+    val title = r.day?.let { stringResource(R.string.ramadan_day, it.dayNumber) } ?: stringResource(R.string.ramadan_title)
+    val sourceNote = r.day?.let {
+        stringResource(when (it.source) {
+            RamadanSource.USER -> R.string.ramadan_source_user
+            RamadanSource.MUIS_ANNOUNCED -> R.string.ramadan_source_muis
+            RamadanSource.UMM_AL_QURA -> R.string.ramadan_source_uq
+        })
+    }
+    val countdown = stringResource(
+        if (r.target == RamadanTarget.IFTAR) R.string.ramadan_iftar_in else R.string.ramadan_imsak_in,
+        durationText(r.targetAt - state.moment.now),
+        Format.time(r.targetAt, state.zone),
+    )
+    val times = stringResource(R.string.ramadan_times, Format.time(r.times.imsak, state.zone), Format.time(r.times.subuh, state.zone), Format.time(r.times.iftar, state.zone))
+    Card(shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.semantics(mergeDescendants = true) {}) {
+                Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
+                if (sourceNote != null) Text(sourceNote, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(countdown, style = MaterialTheme.typography.headlineSmall)
+                Text(times, style = MaterialTheme.typography.bodyMedium)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = r.fast == FastStatus.FASTED,
+                    onClick = { onLogFast(if (r.fast == FastStatus.FASTED) null else FastStatus.FASTED) },
+                    label = { Text(stringResource(R.string.fast_fasted)) },
+                )
+                FilterChip(
+                    selected = r.fast == FastStatus.NOT_FASTED,
+                    onClick = { onLogFast(if (r.fast == FastStatus.NOT_FASTED) null else FastStatus.NOT_FASTED) },
+                    label = { Text(stringResource(R.string.fast_not_fasted)) },
+                )
+            }
+        }
     }
 }
 

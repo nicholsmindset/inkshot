@@ -292,4 +292,57 @@
     <string name="more_not_affiliated">Deen Hustle is independent and is not affiliated with or endorsed by MUIS.</string>
     <string name="more_licences">Open-source software: adhan-kotlin (MIT), ZXing (Apache 2.0), AndroidX, Jetpack Compose, Dagger/Hilt, Kotlin and kotlinx libraries (Apache 2.0).</string>
     <string name="more_publisher">Published by ONN Group LLP.</string>
+
+    <!-- Ramadan mode (v2 Prompt 11) -->
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_day">Ramadan, day %1$d</string>
+    <string name="ramadan_source_user">Dates you set</string>
+    <string name="ramadan_source_muis">Dates announced by MUIS</string>
+    <string name="ramadan_source_uq">Estimated (Umm al-Qura calendar). Set the dates MUIS announces.</string>
+    <string name="ramadan_imsak_in">Imsak in %1$s (%2$s)</string>
+    <string name="ramadan_iftar_in">Iftar in %1$s (%2$s)</string>
+    <string name="ramadan_times">Imsak %1$s · Subuh %2$s · Iftar %3$s</string>
+    <string name="fast_fasted">Fasted</string>
+    <string name="fast_not_fasted">Not fasting</string>
+    <string name="ramadan_mode">Ramadan mode</string>
+    <string name="ramadan_mode_auto">Automatic (during Ramadan)</string>
+    <string name="ramadan_mode_on">Always on</string>
+    <string name="ramadan_mode_off">Off</string>
+    <string name="ramadan_dates">Ramadan dates</string>
+    <string name="ramadan_dates_value">%1$s to %2$s (%3$s)</string>
+    <string name="ramadan_dates_unknown">Dates not known yet.</string>
+    <string name="ramadan_set_dates">Set announced dates</string>
+    <string name="ramadan_clear_dates">Clear my dates</string>
+    <string name="ramadan_set_dates_body">Enter the dates MUIS announces. The app never guesses them.</string>
+    <string name="ramadan_first_day">First day: %1$s</string>
+    <string name="ramadan_day_earlier">One day earlier</string>
+    <string name="ramadan_day_later">One day later</string>
+    <plurals name="ramadan_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="ramadan_save_dates">Save dates</string>
+    <string name="ramadan_cancel">Cancel</string>
+    <string name="ramadan_tarawih">Tarawih reminder</string>
+    <string name="ramadan_tarawih_body">A quiet notification after Isyak on Ramadan nights.</string>
+    <plurals name="ramadan_tarawih_minutes">
+        <item quantity="one">%d minute after Isyak</item>
+        <item quantity="other">%d minutes after Isyak</item>
+    </plurals>
+    <string name="ramadan_tarawih_earlier">Remind 5 minutes earlier</string>
+    <string name="ramadan_tarawih_later">Remind 5 minutes later</string>
+    <string name="ramadan_fasts">This Ramadan</string>
+    <string name="ramadan_fasts_summary">Fasted: %1$d · Not fasting: %2$d</string>
+    <string name="ramadan_makeup">Fasts to make up</string>
+    <plurals name="ramadan_makeup_count">
+        <item quantity="one">%d fast</item>
+        <item quantity="other">%d fasts</item>
+    </plurals>
+    <string name="ramadan_makeup_add">Add one fast to make up</string>
+    <string name="ramadan_makeup_subtract">Remove one fast to make up</string>
+    <string name="ramadan_private">Only you see this. It never leaves your phone.</string>
+    <plurals name="ramadan_imsak_note">
+        <item quantity="one">Imsak is shown %d minute before Subuh.</item>
+        <item quantity="other">Imsak is shown %d minutes before Subuh.</item>
+    </plurals>
 </resources>

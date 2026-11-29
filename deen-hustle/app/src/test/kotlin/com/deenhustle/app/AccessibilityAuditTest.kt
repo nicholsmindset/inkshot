@@ -85,7 +85,13 @@ class AccessibilityAuditTest {
         val now = LocalDateTime(2026, 11, 29, 17, 43).toInstant(SingaporeTimeZone)
         val m = PrayerClock.moment(now, table[LocalDate(2026, 11, 28)]!!, t, table[LocalDate(2026, 11, 30)]!!)
         val rows = Prayer.entries.map { p -> TodayRow(p, t.instantOf(p), if (p.isFard) AlertMode.SOUND else null, p.isFard, p == Prayer.ASR) }
-        return TodayState(today, HijriCalendar.from(today), SingaporeTimeZone, NameStyle.MALAY, m, t, rows, PrayerLocation.Singapore, null)
+        val content = com.deenhustle.app.core.ramadan.RamadanContent.DEFAULT
+        val (target, at) = com.deenhustle.app.core.ramadan.RamadanClock.next(now, t, table[LocalDate(2026, 11, 30)]!!, content)
+        val ramadan = com.deenhustle.app.today.RamadanUi(
+            com.deenhustle.app.core.ramadan.RamadanDay(1447, 5, com.deenhustle.app.core.ramadan.RamadanSource.UMM_AL_QURA),
+            com.deenhustle.app.core.ramadan.RamadanClock.times(t, content), target, at, null,
+        )
+        return TodayState(today, HijriCalendar.from(today), SingaporeTimeZone, NameStyle.MALAY, m, t, rows, PrayerLocation.Singapore, null, ramadan)
     }
 
     private val screens: Map<String, @Composable () -> Unit> by lazy {
@@ -109,6 +115,16 @@ class AccessibilityAuditTest {
             },
             "Alarm health" to { AlarmHealthContent(health, null, "Samsung", NameStyle.MALAY, onFix = {}, canFix = { true }, onTestAdhan = {}, onOpenOemGuide = {}) },
             "Fajr Rise" to { FajrRiseContent(FajrRiseSettings(enabled = true, mission = DismissMission.QR, qrToken = "0".repeat(32)), false, {}, {}, {}) },
+            "Ramadan" to {
+                com.deenhustle.app.ramadan.RamadanContent(
+                    com.deenhustle.app.ramadan.RamadanScreenState(
+                        settings = com.deenhustle.app.core.ramadan.RamadanSettings(tarawihReminder = true, userDates = com.deenhustle.app.core.ramadan.RamadanDates(1448, LocalDate(2027, 2, 8), 30)),
+                        dates = com.deenhustle.app.core.ramadan.RamadanDates(1448, LocalDate(2027, 2, 8), 30),
+                        source = com.deenhustle.app.core.ramadan.RamadanSource.USER,
+                        fasted = 3, notFasted = 1, makeup = 2,
+                    ),
+                )
+            },
             "Sound profiles" to { ProfilesContent(ProfileSettings(enabled = true, schedule = WorkSchedule(enabled = true)), WifiStatus.UNTAGGED, {}, {}, {}, {}, {}) },
             "Phone guide" to { OemGuideScreen(guides.forOem(Oem.SAMSUNG), guides.reviewedOn) },
             "Bottom bar" to { BottomBar(Routes.TODAY) {} },
