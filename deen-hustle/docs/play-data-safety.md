@@ -14,7 +14,8 @@ transmitted off the device, so on-device-only processing is **not** collection.
 
 ## Data types (all answered "not collected, not shared")
 
-- [ ] Location (approximate / precise) — **not collected**: used on-device once (approximate) and, optionally, while the app is open to read the Wi-Fi name (precise); never transmitted.
+- [ ] Location (approximate / precise) — **not collected**: used on-device once (approximate) at onboarding, once on request to sort the mosque/musollah list (not stored), and, optionally, while the app is open to read the Wi-Fi name (precise); never transmitted.
+- [ ] Place suggestions / reports — **not collected by the app**: "Suggest a place" opens the user's own email or share app with text the user wrote; the user sends it. Re-check whether Play treats this as user-initiated sharing when submitting.
 - [ ] Personal info (name, email, user IDs, etc.) — **not collected**: no account.
 - [ ] Financial info (purchase history) — **not collected by the app**: Deen Hustle Plus is bought through Google Play, which handles payment under Google's own privacy policy. The app only asks the Play Store app on the phone whether Plus is owned and caches a yes/no locally; nothing is sent to ONN Group LLP. (Re-check Google's current Data Safety guidance for Play Billing before submitting.)
 - [ ] Health and fitness — **not collected**: step count for the Fajr Rise mission is read live and discarded; prayer log is on-device only.

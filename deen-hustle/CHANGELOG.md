@@ -4,6 +4,13 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### v2 Prompt 14 — Mosque & musollah finder (offline)
+- Owner decision: offline instead of Supabase — no server, no INTERNET. Places ship in `content/places.json`, each with a `source` and `verifiedOn` date; validated in CI (inside Singapore, unique ids, required fields).
+- The bundled list is empty: data.gov.sg has no mosque/musollah location dataset (all 5,611 datasets checked) and places are never invented. The screen says so and invites suggestions; `docs/places.md` explains how to add verified places.
+- Finder (More → Mosques & musollahs): search, mosque/musollah filters, "Sort by distance from me" (one on-request location fix, not stored), directions handed to the user's maps app, "Report a change".
+- "Suggest a place": a short form the user sends themselves by email (when `submitEmail` is set) or the share sheet.
+- Privacy policy, Data Safety and declarations updated. en + ms strings (TODO(ms-review)); tests, accessibility audit and lint green.
+
 ### v2 Prompt 13 — Calendar guard (Plus)
 - Owner decision: uses the calendars already on the phone (Android's calendar provider) instead of the Google Calendar API — no internet, no sign-in, works with Google, Outlook or Samsung calendars.
 - Adds 15-minute prayer blocks (10–30 min) for chosen prayers (default Zohor + Asar), weekdays only by default, to a calendar the user picks; event name "Zohor prayer", "Break" or "Busy". Rolling 7 days, kept up to date on start, on every change and every 12 h (WorkManager).

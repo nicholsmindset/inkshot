@@ -98,7 +98,7 @@ fun AlarmsTab(
 
 /** More tab: settings and about. */
 @Composable
-fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: () -> Unit, onOpenRamadan: () -> Unit = {}, onOpenPlus: () -> Unit = {}) {
+fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: () -> Unit, onOpenRamadan: () -> Unit = {}, onOpenPlus: () -> Unit = {}, onOpenPlaces: () -> Unit = {}) {
     val settings by viewModel.settings.collectAsState()
     TabColumn(stringResource(R.string.tab_more)) {
         Text(stringResource(R.string.more_names), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
@@ -131,6 +131,7 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
             Switch(checked = settings.ongoingWindowNotification, onCheckedChange = null)
         }
         HorizontalDivider()
+        OutlinedButton(onClick = onOpenPlaces, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.places_title)) }
         OutlinedButton(onClick = onOpenPlus, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.plus_title)) }
         OutlinedButton(onClick = onOpenRamadan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ramadan_title)) }
         OutlinedButton(onClick = onOpenHealth, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.health_title)) }

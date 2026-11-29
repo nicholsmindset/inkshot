@@ -155,6 +155,14 @@ class AccessibilityAuditTest {
                     ),
                 )
             },
+            "Places" to {
+                com.deenhustle.app.places.PlacesContent(
+                    com.deenhustle.app.places.PlacesUi(
+                        hits = com.deenhustle.app.core.places.PlaceFinder.search(testPlaces, GeoPoint(1.2830, 103.8510)),
+                        total = 2, from = GeoPoint(1.2830, 103.8510),
+                    ),
+                )
+            },
             "Sound profiles" to { ProfilesContent(ProfileSettings(enabled = true, schedule = WorkSchedule(enabled = true)), WifiStatus.UNTAGGED, {}, {}, {}, {}, {}) },
             "Phone guide" to { OemGuideScreen(guides.forOem(Oem.SAMSUNG), guides.reviewedOn) },
             "Bottom bar" to { BottomBar(Routes.TODAY) {} },

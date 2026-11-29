@@ -26,6 +26,13 @@ calendar is read on your phone only. The blocks are ordinary events in that cale
 Google Calendar or Outlook) syncs them like any event you add, and people who can see your calendar may see them.
 Turning it off removes all future blocks.
 
+## Mosque and musollah finder
+
+The list of places is built into the app and works offline. If you tap "Sort by distance from me", the app gets
+your location once, on your phone, to sort the list; it is not saved or sent. "Directions" opens your own maps app.
+"Suggest a place" and "Report a change" open your own email or messaging app with the text you wrote; nothing is
+sent unless you send it, and it contains only what you typed.
+
 ## What the app stores on your phone, and why
 
 All of this is stored only on your device, and is deleted when you uninstall the app or clear its data.

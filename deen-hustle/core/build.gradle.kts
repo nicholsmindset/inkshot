@@ -32,6 +32,7 @@ tasks.withType<Test>().configureEach {
     inputs.dir(muisAssets).withPropertyName("muisAssets").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("content")).withPropertyName("content").withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("muis.assets.dir", muisAssets.asFile.absolutePath)
+    systemProperty("content.dir", rootProject.layout.projectDirectory.dir("content").asFile.absolutePath)
 }
 
 tasks.test {

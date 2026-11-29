@@ -410,4 +410,36 @@
     <string name="guard_untitled">Untitled event</string>
     <string name="guard_remove_all">Turn off and remove future blocks</string>
     <string name="guard_privacy">Your calendar is read on this phone only. Blocks are written to the calendar you choose; its own app (Google, Outlook…) may sync them like any event you add. Deen Hustle itself sends nothing.</string>
+
+    <!-- Musollah finder (v2 Prompt 14) -->
+    <string name="places_title">Mosques &amp; musollahs</string>
+    <string name="places_search">Search by name or place</string>
+    <string name="places_kind_mosque">Mosques</string>
+    <string name="places_kind_musollah">Musollahs</string>
+    <string name="places_kind_mosque_one">Mosque</string>
+    <string name="places_kind_musollah_one">Musollah</string>
+    <string name="places_kind_distance">%1$s · %2$s away</string>
+    <string name="places_locate">Sort by distance from me</string>
+    <string name="places_locate_again">Update my location</string>
+    <string name="places_locating">Finding you…</string>
+    <string name="places_locate_failed">Couldn\'t get your location. Check that location is on, or search by name.</string>
+    <string name="places_sorted_by_name">Sorted by name.</string>
+    <string name="places_empty">No places in this version yet. Each place is checked before it\'s added, so the list grows with app updates. You can suggest one below.</string>
+    <string name="places_no_match">No places match.</string>
+    <string name="places_verified">Details checked %1$s</string>
+    <string name="places_directions">Directions</string>
+    <string name="places_report">Report a change</string>
+    <string name="places_report_subject">Deen Hustle: change to %1$s</string>
+    <string name="places_report_body">Place: %1$s (%2$s)\nWhat has changed (moved, closed, new hours):\n</string>
+    <string name="places_facility_wudu">Wudu area</string>
+    <string name="places_facility_women">Women\'s section</string>
+    <string name="places_facility_wheelchair">Wheelchair access</string>
+    <string name="places_suggest">Suggest a place</string>
+    <string name="places_suggest_subject">Deen Hustle: new place suggestion</string>
+    <string name="places_suggest_body">You\'ll send this yourself, by email or another app. It\'s checked before being added in a future update.</string>
+    <string name="places_field_name">Name</string>
+    <string name="places_field_address">Address or building</string>
+    <string name="places_field_directions">How to find it (level, landmark)</string>
+    <string name="places_send">Send</string>
+    <string name="places_privacy">Works offline. Your location is used once, on this phone, to sort the list, and is not saved. Directions open in your maps app.</string>
 </resources>

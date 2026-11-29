@@ -57,6 +57,7 @@ object Routes {
     const val RAMADAN = "ramadan"
     const val PLUS = "plus"
     const val CALENDAR_GUARD = "calendar_guard"
+    const val PLACES = "places"
 }
 
 /** Bottom navigation: icon AND text label on every tab (FR-03). */
@@ -157,7 +158,7 @@ fun AppNavigation(
                 )
             }
             composable(Routes.MORE) {
-                MoreTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) }, onOpenRamadan = { nav.navigate(Routes.RAMADAN) }, onOpenPlus = { nav.navigate(Routes.PLUS) })
+                MoreTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) }, onOpenRamadan = { nav.navigate(Routes.RAMADAN) }, onOpenPlus = { nav.navigate(Routes.PLUS) }, onOpenPlaces = { nav.navigate(Routes.PLACES) })
             }
             composable(Routes.HEALTH) {
                 AlarmHealthScreen(health, onOpenOemGuide = { nav.navigate(Routes.OEM) }, oemName = oemDisplayName(oemGuides.oem), nameStyle = display.nameStyle)
@@ -166,6 +167,7 @@ fun AppNavigation(
             composable(Routes.PROFILES) { ProfilesScreen(hiltViewModel()) }
             composable(Routes.RAMADAN) { com.deenhustle.app.ramadan.RamadanScreen(hiltViewModel()) }
             composable(Routes.PLUS) { com.deenhustle.app.plus.PlusScreen(hiltViewModel()) }
+            composable(Routes.PLACES) { com.deenhustle.app.places.PlacesScreen(hiltViewModel()) }
             composable(Routes.CALENDAR_GUARD) { com.deenhustle.app.calendar.CalendarGuardScreen(hiltViewModel(), onOpenPlus = { nav.navigate(Routes.PLUS) }) }
             composable(Routes.OEM) {
                 OemGuideScreen(oemGuides.guideForThisPhone(), oemGuides.reviewedOn)

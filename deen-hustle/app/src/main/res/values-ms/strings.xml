@@ -394,4 +394,36 @@
     <string name="guard_untitled">Acara tanpa tajuk</string>
     <string name="guard_remove_all">Matikan dan buang blok akan datang</string>
     <string name="guard_privacy">Kalendar anda dibaca pada telefon ini sahaja. Blok ditulis ke kalendar yang anda pilih; aplikasinya sendiri (Google, Outlook…) mungkin menyegerakkannya seperti mana-mana acara yang anda tambah. Deen Hustle sendiri tidak menghantar apa-apa.</string>
+
+    <!-- Pencari musolla (v2 Prompt 14). TODO(ms-review) -->
+    <string name="places_title">Masjid &amp; musolla</string>
+    <string name="places_search">Cari mengikut nama atau tempat</string>
+    <string name="places_kind_mosque">Masjid</string>
+    <string name="places_kind_musollah">Musolla</string>
+    <string name="places_kind_mosque_one">Masjid</string>
+    <string name="places_kind_musollah_one">Musolla</string>
+    <string name="places_kind_distance">%1$s · %2$s dari sini</string>
+    <string name="places_locate">Susun mengikut jarak dari saya</string>
+    <string name="places_locate_again">Kemas kini lokasi saya</string>
+    <string name="places_locating">Mencari lokasi anda…</string>
+    <string name="places_locate_failed">Tidak dapat lokasi anda. Pastikan lokasi dihidupkan, atau cari mengikut nama.</string>
+    <string name="places_sorted_by_name">Disusun mengikut nama.</string>
+    <string name="places_empty">Belum ada tempat dalam versi ini. Setiap tempat disemak sebelum ditambah, jadi senarai bertambah dengan kemas kini aplikasi. Anda boleh mencadangkan satu di bawah.</string>
+    <string name="places_no_match">Tiada tempat yang sepadan.</string>
+    <string name="places_verified">Butiran disemak %1$s</string>
+    <string name="places_directions">Arah</string>
+    <string name="places_report">Laporkan perubahan</string>
+    <string name="places_report_subject">Deen Hustle: perubahan pada %1$s</string>
+    <string name="places_report_body">Tempat: %1$s (%2$s)\nApa yang berubah (berpindah, ditutup, waktu baharu):\n</string>
+    <string name="places_facility_wudu">Tempat wuduk</string>
+    <string name="places_facility_women">Ruang wanita</string>
+    <string name="places_facility_wheelchair">Akses kerusi roda</string>
+    <string name="places_suggest">Cadangkan tempat</string>
+    <string name="places_suggest_subject">Deen Hustle: cadangan tempat baharu</string>
+    <string name="places_suggest_body">Anda akan menghantarnya sendiri, melalui e-mel atau aplikasi lain. Ia disemak sebelum ditambah dalam kemas kini akan datang.</string>
+    <string name="places_field_name">Nama</string>
+    <string name="places_field_address">Alamat atau bangunan</string>
+    <string name="places_field_directions">Cara mencarinya (tingkat, mercu tanda)</string>
+    <string name="places_send">Hantar</string>
+    <string name="places_privacy">Berfungsi di luar talian. Lokasi anda digunakan sekali, pada telefon ini, untuk menyusun senarai, dan tidak disimpan. Arah dibuka dalam aplikasi peta anda.</string>
 </resources>

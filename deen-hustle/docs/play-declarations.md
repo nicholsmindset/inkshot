@@ -45,7 +45,7 @@ screen at the time the user set."
 
 | Permission | Why | Notes |
 |---|---|---|
-| `ACCESS_COARSE_LOCATION` | One optional fix during onboarding | No background location |
+| `ACCESS_COARSE_LOCATION` | One optional fix during onboarding; one fix on request to sort mosques/musollahs by distance | No background location; never stored by the finder |
 | `ACCESS_FINE_LOCATION` | Read the Wi-Fi name for sound profiles (Android requires precise location) | Foreground only ("while using the app"); **no `ACCESS_BACKGROUND_LOCATION`**, so no location declaration |
 | `CAMERA` | Fajr Rise QR mission | Requested only when chosen |
 | `ACTIVITY_RECOGNITION` | Fajr Rise step mission | Requested only when chosen |
