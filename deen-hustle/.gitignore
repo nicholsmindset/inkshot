@@ -1,3 +1,7 @@
+# The parent repo's .gitignore ignores every `data/` dir; re-include them here
+# (the :data module and the com/deenhustle/app/data package dirs).
+!data/
+
 # Gradle / build
 .gradle/
 build/
