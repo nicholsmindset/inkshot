@@ -345,4 +345,34 @@
         <item quantity="one">Imsak is shown %d minute before Subuh.</item>
         <item quantity="other">Imsak is shown %d minutes before Subuh.</item>
     </plurals>
+
+    <!-- Deen Hustle Plus (v2 Prompt 12) -->
+    <string name="plus_title">Deen Hustle Plus</string>
+    <string name="plus_free_promise">Everything you rely on stays free: MUIS times, adhan, qibla, the prayer tracker, widgets and Ramadan mode. No ads, ever.</string>
+    <string name="plus_active">You\'re a Plus member</string>
+    <string name="plus_active_lifetime">Lifetime. Thank you for supporting Deen Hustle.</string>
+    <string name="plus_active_subscription">Subscription. Thank you for supporting Deen Hustle.</string>
+    <string name="plus_includes">Plus includes</string>
+    <string name="plus_feature_calendar">Calendar guard: prayer blocks in your work calendar</string>
+    <string name="plus_feature_hustle">Hustle blocks: focus timer between prayers</string>
+    <string name="plus_feature_wear">Wear OS tile and watch-face complication</string>
+    <string name="plus_coming_soon">Coming in a future update</string>
+    <string name="plus_early_supporters">Joining now supports development; you get each Plus feature as soon as it arrives.</string>
+    <string name="plus_loading">Checking Google Play…</string>
+    <string name="plus_unavailable">Google Play isn\'t available right now. Plus needs the Play Store on this phone.</string>
+    <string name="plus_buy_monthly">Monthly · %1$s</string>
+    <string name="plus_buy_yearly">Yearly · %1$s</string>
+    <string name="plus_buy_lifetime">Lifetime, one payment · %1$s</string>
+    <string name="plus_restore">Restore purchases</string>
+    <string name="plus_manage">Manage subscription</string>
+    <string name="plus_msg_restored">Plus restored.</string>
+    <string name="plus_msg_nothing">No Plus purchase found on this Google account.</string>
+    <string name="plus_msg_launch_failed">Couldn\'t open Google Play. Please try again.</string>
+    <string name="plus_small_print">Payment is handled by Google Play; Deen Hustle never sees your payment details. Subscriptions renew until you cancel them in Google Play.</string>
+    <string name="plus_locked_body">This is a Plus feature. Everything else in Deen Hustle stays free.</string>
+    <string name="plus_see">See Plus</string>
+    <string name="supporter_title">Find Deen Hustle useful?</string>
+    <string name="supporter_body">It has no ads and no tracking. If it helps you, you can support it with Plus.</string>
+    <string name="supporter_not_now">Not now</string>
+    <string name="supporter_dont_ask">Don\'t ask again</string>
 </resources>

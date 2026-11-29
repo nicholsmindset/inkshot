@@ -16,7 +16,7 @@ transmitted off the device, so on-device-only processing is **not** collection.
 
 - [ ] Location (approximate / precise) — **not collected**: used on-device once (approximate) and, optionally, while the app is open to read the Wi-Fi name (precise); never transmitted.
 - [ ] Personal info (name, email, user IDs, etc.) — **not collected**: no account.
-- [ ] Financial info — **not collected**.
+- [ ] Financial info (purchase history) — **not collected by the app**: Deen Hustle Plus is bought through Google Play, which handles payment under Google's own privacy policy. The app only asks the Play Store app on the phone whether Plus is owned and caches a yes/no locally; nothing is sent to ONN Group LLP. (Re-check Google's current Data Safety guidance for Play Billing before submitting.)
 - [ ] Health and fitness — **not collected**: step count for the Fajr Rise mission is read live and discarded; prayer log is on-device only.
 - [ ] Messages, photos and videos, audio — **not collected**: camera frames for the QR mission are decoded in memory and discarded.
 - [ ] Files and docs — **not collected**: CSV export is user-initiated via the share sheet.
@@ -33,3 +33,4 @@ transmitted off the device, so on-device-only processing is **not** collection.
 
 - [ ] `grep android.permission.INTERNET` in the merged release manifest is still empty.
 - [ ] No new dependency that makes network calls (CLAUDE.md #3 requires asking first).
+- [ ] `NoInternetTest` passes (it fails if any library brings INTERNET back — Play Billing's manifest adds it and the app removes it).

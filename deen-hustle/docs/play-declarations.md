@@ -53,5 +53,6 @@ screen at the time the user set."
 | `POST_NOTIFICATIONS`, `VIBRATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE(_MEDIA_PLAYBACK)` | Adhan playback | |
 | `ACCESS_NOTIFICATION_POLICY` | Optional Do Not Disturb access row | User grants in Settings |
 | `ACCESS_NETWORK_STATE` | Which Wi-Fi connection is active (sound profiles), WorkManager | Not internet access |
+| `com.android.vending.BILLING` | Deen Hustle Plus purchases through Google Play | Added by Play Billing |
 
 No `INTERNET`, no `QUERY_ALL_PACKAGES`, no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` (the battery fix opens the settings list instead).

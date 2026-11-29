@@ -11,6 +11,13 @@ Deen Hustle is a prayer companion for Muslims in Singapore. It is built so that 
 - **No tracking or analytics.** There are no analytics, crash-reporting or tracking SDKs.
 - **No data collected or shared.** The app has no internet permission and cannot send anything anywhere. We (ONN Group LLP) receive no data from the app.
 
+## Deen Hustle Plus (optional purchase)
+
+Plus is bought through Google Play. Google handles the payment under its own privacy policy; we never see your card or
+payment details, your name or your email. The app asks the Play Store app on your phone whether you own Plus and
+remembers the answer on your phone, so Plus also works offline. Everything core — MUIS times, adhan, qibla, the prayer
+tracker, widgets and Ramadan mode — stays free.
+
 ## What the app stores on your phone, and why
 
 All of this is stored only on your device, and is deleted when you uninstall the app or clear its data.
@@ -22,6 +29,7 @@ Android cloud backup and device-to-device transfer are switched off for this app
 | Your location choice: "Singapore", or one approximate location fix if you choose "Use my location once" | To pick the official MUIS timetable or calculate times where you are | Stays on your phone; never tracked or updated in the background |
 | Your prayer log, streaks and qada count | To show your own tracker | Stays on your phone |
 | Wi-Fi networks you tag as Home or Work (sound profiles, optional) | To choose how the adhan sounds | Stored only as scrambled codes (a salted hash), never the network name; stays on your phone |
+| Whether you own Plus, and when the app last asked a "support Deen Hustle" question (at most 3 a year) | To unlock Plus offline and keep supporter prompts rare | Stays on your phone |
 | Alarm history (when alarms were scheduled and played) | Alarm Health, to help you fix missed adhans | Stays on your phone; older than 30 days is deleted |
 
 ## Permissions

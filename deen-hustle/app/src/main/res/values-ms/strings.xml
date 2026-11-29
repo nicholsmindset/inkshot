@@ -331,4 +331,34 @@
     <plurals name="ramadan_imsak_note">
         <item quantity="other">Imsak ditunjukkan %d minit sebelum Subuh.</item>
     </plurals>
+
+    <!-- Deen Hustle Plus (v2 Prompt 12). TODO(ms-review) -->
+    <string name="plus_title">Deen Hustle Plus</string>
+    <string name="plus_free_promise">Semua yang anda harapkan kekal percuma: waktu MUIS, azan, kiblat, penjejak solat, widget dan mod Ramadan. Tiada iklan, selama-lamanya.</string>
+    <string name="plus_active">Anda ahli Plus</string>
+    <string name="plus_active_lifetime">Seumur hidup. Terima kasih kerana menyokong Deen Hustle.</string>
+    <string name="plus_active_subscription">Langganan. Terima kasih kerana menyokong Deen Hustle.</string>
+    <string name="plus_includes">Plus termasuk</string>
+    <string name="plus_feature_calendar">Pengawal kalendar: blok solat dalam kalendar kerja anda</string>
+    <string name="plus_feature_hustle">Blok usaha: pemasa fokus antara waktu solat</string>
+    <string name="plus_feature_wear">Jubin Wear OS dan komplikasi muka jam</string>
+    <string name="plus_coming_soon">Akan datang dalam kemas kini akan datang</string>
+    <string name="plus_early_supporters">Menyertai sekarang menyokong pembangunan; anda mendapat setiap ciri Plus sebaik sahaja ia tiba.</string>
+    <string name="plus_loading">Menyemak Google Play…</string>
+    <string name="plus_unavailable">Google Play tidak tersedia sekarang. Plus memerlukan Play Store pada telefon ini.</string>
+    <string name="plus_buy_monthly">Bulanan · %1$s</string>
+    <string name="plus_buy_yearly">Tahunan · %1$s</string>
+    <string name="plus_buy_lifetime">Seumur hidup, satu bayaran · %1$s</string>
+    <string name="plus_restore">Pulihkan pembelian</string>
+    <string name="plus_manage">Urus langganan</string>
+    <string name="plus_msg_restored">Plus dipulihkan.</string>
+    <string name="plus_msg_nothing">Tiada pembelian Plus ditemui pada akaun Google ini.</string>
+    <string name="plus_msg_launch_failed">Tidak dapat membuka Google Play. Sila cuba lagi.</string>
+    <string name="plus_small_print">Bayaran diuruskan oleh Google Play; Deen Hustle tidak pernah melihat butiran bayaran anda. Langganan diperbaharui sehingga anda membatalkannya dalam Google Play.</string>
+    <string name="plus_locked_body">Ini ciri Plus. Semua yang lain dalam Deen Hustle kekal percuma.</string>
+    <string name="plus_see">Lihat Plus</string>
+    <string name="supporter_title">Deen Hustle berguna untuk anda?</string>
+    <string name="supporter_body">Ia tiada iklan dan tiada penjejakan. Jika ia membantu anda, anda boleh menyokongnya dengan Plus.</string>
+    <string name="supporter_not_now">Bukan sekarang</string>
+    <string name="supporter_dont_ask">Jangan tanya lagi</string>
 </resources>

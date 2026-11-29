@@ -125,6 +125,19 @@ class AccessibilityAuditTest {
                     ),
                 )
             },
+            "Plus" to {
+                com.deenhustle.app.plus.PlusContent(
+                    com.deenhustle.app.plus.PlusUi(
+                        offers = com.deenhustle.app.core.plus.PlusOption.entries.map { com.deenhustle.app.plus.PlusOffer(it, "S$9.98") },
+                        loading = false,
+                    ),
+                )
+            },
+            "Today + supporter card" to {
+                TodayContent(todayState(), needsAttention = false, onOpenHealth = {}, onCycleMode = {}, footer = {
+                    com.deenhustle.app.plus.SupporterCard({}, {}, {})
+                })
+            },
             "Sound profiles" to { ProfilesContent(ProfileSettings(enabled = true, schedule = WorkSchedule(enabled = true)), WifiStatus.UNTAGGED, {}, {}, {}, {}, {}) },
             "Phone guide" to { OemGuideScreen(guides.forOem(Oem.SAMSUNG), guides.reviewedOn) },
             "Bottom bar" to { BottomBar(Routes.TODAY) {} },

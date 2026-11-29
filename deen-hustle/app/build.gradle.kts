@@ -97,9 +97,11 @@ dependencies {
     implementation(libs.work.runtime.ktx)
     implementation(libs.glance.appwidget)
     implementation(libs.zxing.core) // generates the printable Fajr Rise QR, offline
+    implementation(libs.billing) // Deen Hustle Plus: Play Store app IPC only
 
     testImplementation(libs.junit4)
     testImplementation(libs.robolectric)
+    testImplementation(libs.datastore.preferences) // PlusRepositoryTest builds a real PlusStore
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
 

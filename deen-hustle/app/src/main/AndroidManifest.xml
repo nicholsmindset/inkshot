@@ -7,6 +7,11 @@
     <!-- Sound profiles (FR-09): Android only reveals the Wi-Fi name with precise location, and only
          while the app is open ("while using the app"). No background location is requested. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- PRIVACY (CLAUDE.md #3): Play Billing's manifest adds INTERNET for Google's billing diagnostics
+         (datatransport). Purchases go through the Play Store app (IPC) and don't need it, so it is removed:
+         Deen Hustle makes no network connections. Owner decision 2026-11-29. Verify a real purchase on the
+         internal track before each billing-library upgrade. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <application
         android:name=".DeenHustleApp"

@@ -19,6 +19,7 @@ the app process — including any library. In addition:
 - Runtime libraries checked: `androidx.media3:media3-muxer` (pulled by CameraX; local video muxing only) and `com.squareup.okio` (DataStore file I/O) — neither networks.
 - ML Kit was deliberately **not** used (it contacts Google servers); QR uses ZXing (offline).
 - Fetching MUIS data happens only in `tools/muis_fetch.py`, a developer script, never in the app.
+- v2 Prompt 12: Google Play Billing (`com.android.billingclient:billing`) declares INTERNET for Google's billing diagnostics (`com.google.android.datatransport`). The app removes that permission (`tools:node="remove"`, owner decision 2026-11-29); purchases go through the Play Store app over IPC. `NoInternetTest` guards it. **Before release: make a real test purchase on the internal track to confirm buying, restoring and acknowledging all work without INTERNET.**
 
 ## Unused dependencies
 

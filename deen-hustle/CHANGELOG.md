@@ -4,6 +4,15 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### v2 Prompt 12 — Deen Hustle Plus
+- Google Play Billing 9.1 (owner-approved): subscription `deen_hustle_plus` (monthly/yearly base plans) and lifetime `deen_hustle_plus_lifetime`. Prices always come from Play. Setup and release checks in `docs/plus.md`.
+- Entitlement cache on the phone: refreshed from Play on every start and after each purchase; new purchases acknowledged; pending ones wait; refunds remove Plus. Offline: lifetime stays, a subscription for 30 days.
+- Paywall only on Plus features (`PlusLockedCard` for Calendar guard, Hustle blocks, Wear OS — still to build). Core features stay free and the Plus screen says so.
+- Plus screen (More → Deen Hustle Plus): what's included, Play prices, buy, restore, manage subscription.
+- Supporter card on Today: at most 3 in any 365 days, 60+ days apart, quiet for the first 14 days, never for members or while Alarm Health needs attention, "Don't ask again".
+- Privacy: Play Billing adds INTERNET for Google's diagnostics; the app removes it (owner decision), and `NoInternetTest` fails if it ever returns. Privacy policy, Data Safety, declarations and release audit updated. A real test purchase on the internal track is still needed to confirm purchases work this way.
+- en + ms strings (TODO(ms-review)); Plus and the supporter card added to the accessibility audit. Tests and lint green.
+
 ### v2 Prompt 11 — Ramadan mode
 - Ramadan calendar in `:core`: Umm al-Qura by default, overridden by MUIS-announced dates (`content/ramadan.json`, `announced` empty until MUIS announces — never guessed) and by dates the user sets. An override for a Hijri year is authoritative. Mode Auto / Always on / Off.
 - Today: Ramadan card with day N and its source, Imsak · Subuh · Iftar from the day's MUIS times, a live Imsak/Iftar countdown, and Fasted / Not fasting chips (tap again to clear). Imsak = Subuh − 10 min (TODO(asatizah-review)).

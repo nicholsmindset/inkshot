@@ -75,9 +75,25 @@ fun TodayScreen(
     onOpenHealth: () -> Unit,
     logNow: Boolean = false,
     onLogNowHandled: () -> Unit = {},
+    supporter: com.deenhustle.app.plus.SupporterViewModel? = null,
+    onOpenPlus: () -> Unit = {},
 ) {
     val state by viewModel.state.collectAsState()
-    TodayContent(state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log, logNow = logNow, onLogNowHandled = onLogNowHandled, onLogFast = viewModel::logFast)
+    val showSupporter = supporter?.visible?.collectAsState()?.value == true
+    TodayContent(
+        state, needsAttention, onOpenHealth, onCycleMode = viewModel::cycleMode, onLog = viewModel::log,
+        logNow = logNow, onLogNowHandled = onLogNowHandled, onLogFast = viewModel::logFast,
+        footer = {
+            // Never alongside an alarm problem: fixing adhans comes first.
+            if (showSupporter && !needsAttention && supporter != null) {
+                com.deenhustle.app.plus.SupporterCard(
+                    onOpenPlus = { supporter.dismiss(); onOpenPlus() },
+                    onDismiss = supporter::dismiss,
+                    onOptOut = supporter::optOut,
+                )
+            }
+        },
+    )
 }
 
 /** Stateless Today (FR-03), so it can be UI-tested without Hilt. */
@@ -93,6 +109,8 @@ fun TodayContent(
     logNow: Boolean = false,
     onLogNowHandled: () -> Unit = {},
     onLogFast: (FastStatus?) -> Unit = {},
+    /** The supporter card (v2 Prompt 12), shown under the day list when the rules allow. */
+    footer: @Composable () -> Unit = {},
 ) {
     var showSource by rememberSaveable { mutableStateOf(false) }
     var logging by rememberSaveable { mutableStateOf<Prayer?>(null) }
@@ -116,6 +134,7 @@ fun TodayContent(
         state.ramadan?.let { RamadanCard(it, state, onLogFast) }
         NextPrayerCard(state)
         DayList(state, onCycleMode, onOpenLog = { logging = it })
+        footer()
     }
     val loggingPrayer = logging
     if (loggingPrayer != null && state != null) {
