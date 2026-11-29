@@ -54,6 +54,9 @@ def main() -> None:
     # B (Fajr): slower, lower, gentler.
     b = [bell(f, s, 3.0, total, 0.3) for s, f in [(0.0, 392.0), (1.2, 493.88), (2.4, 587.33), (4.8, 392.0), (6.0, 493.88)]]
     write("placeholder_b", mix(*b))
+    # Short chime for the Work profile (FR-09): two soft notes, 1.5 s.
+    c = [bell(f, s, 1.2, 1.5, 0.25) for s, f in [(0.0, 659.25), (0.25, 880.0)]]
+    write("chime_short", mix(*c))
 
 
 if __name__ == "__main__":

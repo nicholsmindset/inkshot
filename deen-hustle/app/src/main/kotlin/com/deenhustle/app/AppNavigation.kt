@@ -23,7 +23,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.deenhustle.app.data.DisplaySettings
 import com.deenhustle.app.data.DisplaySettingsStore
+import com.deenhustle.app.fajrrise.FajrRiseScreen
 import com.deenhustle.app.health.AlarmHealthScreen
+import com.deenhustle.app.profiles.ProfilesScreen
 import com.deenhustle.app.health.HealthViewModel
 import com.deenhustle.app.oem.OemGuideRepository
 import com.deenhustle.app.oem.OemGuideScreen
@@ -46,6 +48,8 @@ object Routes {
     const val MORE = "more"
     const val HEALTH = "health"
     const val OEM = "oem"
+    const val FAJR_RISE = "fajr_rise"
+    const val PROFILES = "profiles"
 }
 
 /** Bottom navigation: icon AND text label on every tab (FR-03). */
@@ -110,7 +114,13 @@ fun AppNavigation(
             composable(Routes.TRACK) { TrackScreen(hiltViewModel()) }
             composable(Routes.QIBLA) { QiblaScreen(hiltViewModel()) }
             composable(Routes.ALARMS) {
-                AlarmsTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) })
+                AlarmsTab(
+                    hiltViewModel(),
+                    onOpenHealth = { nav.navigate(Routes.HEALTH) },
+                    onOpenOemGuide = { nav.navigate(Routes.OEM) },
+                    onOpenFajrRise = { nav.navigate(Routes.FAJR_RISE) },
+                    onOpenProfiles = { nav.navigate(Routes.PROFILES) },
+                )
             }
             composable(Routes.MORE) {
                 MoreTab(hiltViewModel(), onOpenHealth = { nav.navigate(Routes.HEALTH) }, onOpenOemGuide = { nav.navigate(Routes.OEM) })
@@ -118,6 +128,8 @@ fun AppNavigation(
             composable(Routes.HEALTH) {
                 AlarmHealthScreen(health, onOpenOemGuide = { nav.navigate(Routes.OEM) }, oemName = oemDisplayName(oemGuides.oem), nameStyle = display.nameStyle)
             }
+            composable(Routes.FAJR_RISE) { FajrRiseScreen(hiltViewModel()) }
+            composable(Routes.PROFILES) { ProfilesScreen(hiltViewModel()) }
             composable(Routes.OEM) {
                 OemGuideScreen(oemGuides.guideForThisPhone(), oemGuides.reviewedOn)
             }

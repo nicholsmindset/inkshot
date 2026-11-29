@@ -48,7 +48,13 @@ private fun TabColumn(title: String, content: @Composable () -> Unit) {
 
 /** Alarms tab: per-prayer on/off and alert mode, plus Alarm Health. */
 @Composable
-fun AlarmsTab(viewModel: AlarmsViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: () -> Unit) {
+fun AlarmsTab(
+    viewModel: AlarmsViewModel,
+    onOpenHealth: () -> Unit,
+    onOpenOemGuide: () -> Unit,
+    onOpenFajrRise: () -> Unit = {},
+    onOpenProfiles: () -> Unit = {},
+) {
     val settings by viewModel.settings.collectAsState()
     val display by viewModel.display.collectAsState()
     TabColumn(stringResource(R.string.tab_alarms)) {
@@ -79,6 +85,8 @@ fun AlarmsTab(viewModel: AlarmsViewModel, onOpenHealth: () -> Unit, onOpenOemGui
                 HorizontalDivider()
             }
         }
+        OutlinedButton(onClick = onOpenFajrRise, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.rise_screen_title)) }
+        OutlinedButton(onClick = onOpenProfiles, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.profiles_title)) }
         OutlinedButton(onClick = onOpenHealth, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.health_title)) }
         OutlinedButton(onClick = onOpenOemGuide, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_oem)) }
     }

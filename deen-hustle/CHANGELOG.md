@@ -4,6 +4,15 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Prompt 8 — Fajr Rise alarm + smart sound profiles (FR-08, FR-09)
+- Owner decisions: QR mission uses **ZXing** (offline) instead of ML Kit (which contacts Google servers); Wi-Fi profiles use **no background location**.
+- Fajr Rise: a real alarm clock at Subuh −10…+20 min, scheduled with `setAlarmClock` on the rolling 7-day plan (off by default). `FajrRiseService` loops the Fajr sound with volume rising from 5% to full over 60 s plus vibration; volume keys don't stop it; snooze limit 0–3 (snooze = one-off alarm clock carrying its count); after 10 min it snoozes itself if allowed, otherwise goes quiet. Full-screen `FajrRiseActivity` over the lock screen.
+- Dismiss missions: walk N steps (TYPE_STEP_COUNTER, ACTIVITY_RECOGNITION) or scan the user's private QR (CameraX + ZXing on the camera's Y plane; QR generated in-app from a random per-install token). With a mission there is no Dismiss action and Back is blocked; if the chosen mission can't run at ring time (sensor missing, permission revoked) the other is used, else a plain tap — never locked out.
+- Sound profiles: tag the current Wi-Fi as Home or Work while the app is open (precise location "while using the app" only; Android requires it to reveal Wi-Fi names). SSIDs stored only as SHA-256(salt‖ssid) with a per-install salt. On every app resume the current connection's profile is remembered by its network handle; at adhan time (background, no location) the same connection → its profile, else an optional work-hours schedule → Work, else Unknown. Home = full adhan, Work = vibrate + short chime, Unknown = per-prayer mode; Silent always stays silent. Limitation explained in-app.
+- New permissions: CAMERA, ACTIVITY_RECOGNITION (each requested only when that mission is chosen), ACCESS_FINE_LOCATION (foreground, profiles only), ACCESS_NETWORK_STATE. Still no INTERNET and no background location.
+- Generated placeholder `chime_short.wav` (CC0) for the Work profile.
+- Tests: core (settings validation, step mission, QR match/token, mission fallback, planner Subuh+offset, SSID hashing/normalising, resolver incl. same/different connection + schedule, profile → playback), Robolectric (Fajr Rise scheduled as alarm clock at 05:20 for −10, snooze count round-trip, profile store never writes the SSID in plain text, retag, observe, forget), Compose UI (Fajr Rise settings, QR card, snooze chips, profile permission explanation, tagging, work hours, disabled state).
+
 ### Prompt 7 — Tracker, streaks, Sunnah reminders (FR-10)
 - Room `tracker.db` (credential-protected; personal data): `prayer_log(date, prayer, status: ON_TIME | LATE | MOSQUE | QADA | MISSED, loggedAt)`, one row per prayer per day (re-logging replaces), plus a qada counter that never goes below zero. Schema exported.
 - Logging from: the Today list (tap a prayer → status picker, or Clear; the logged status shows on the row) and the adhan notification's "I've prayed" action (logs On time unless the user already chose a status, stops the adhan, clears the notification). Widget/tile come in Prompt 9.

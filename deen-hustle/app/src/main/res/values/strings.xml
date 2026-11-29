@@ -217,4 +217,51 @@
     <string name="sunnah_tahajjud_body">A quiet reminder when the last third of the night begins, for Tahajjud.</string>
     <string name="track_export">Export to CSV</string>
     <string name="track_export_note">Creates a file on your phone and opens the share sheet. Nothing is uploaded.</string>
+    <!-- Fajr Rise (FR-08) -->
+    <string name="rise_screen_title">Fajr Rise</string>
+    <string name="rise_screen_body">A real alarm clock for Fajr, separate from the adhan. It starts quietly and gets louder over a minute.</string>
+    <string name="rise_enable">Wake me for Fajr</string>
+    <string name="rise_offset_title">When</string>
+    <string name="rise_offset_before">%1$d min before Subuh</string>
+    <string name="rise_offset_after">%1$d min after Subuh</string>
+    <string name="rise_offset_at">At Subuh</string>
+    <string name="rise_snooze_title">Snoozes allowed</string>
+    <string name="rise_snooze_none">None</string>
+    <string name="rise_mission_title">To turn it off</string>
+    <string name="rise_mission_none">Just tap</string>
+    <string name="rise_mission_steps">Walk some steps</string>
+    <string name="rise_mission_qr">Scan my QR code</string>
+    <string name="rise_steps_body">Uses the phone\'s step counter. Allow physical activity when asked.</string>
+    <string name="rise_qr_body">Print this code and stick it near the sink. Scanning it is the only way to turn the alarm off.</string>
+    <string name="rise_qr_cd">Your private Fajr Rise QR code</string>
+    <string name="rise_qr_print">Made on this phone. The camera is used only while the alarm is ringing, and nothing is uploaded.</string>
+    <string name="rise_mission_fallback">If the step counter or camera isn\'t available when it rings, the other mission is used, or a simple tap, so you\'re never locked out.</string>
+    <string name="rise_test">Test Fajr Rise in 1 minute</string>
+    <string name="rise_test_scheduled">Test set for 1 minute from now. Lock your phone to see it.</string>
+
+    <!-- Sound profiles (FR-09) -->
+    <string name="profiles_title">Sound profiles</string>
+    <string name="profiles_body">Play the full adhan at home and a gentle vibration with a short chime at work.</string>
+    <string name="profiles_enable">Use sound profiles</string>
+    <string name="profiles_wifi_title">This Wi-Fi</string>
+    <string name="wifi_needs_permission">To recognise your Wi-Fi, Android needs location permission.</string>
+    <string name="wifi_not_connected">You\'re not on Wi-Fi right now.</string>
+    <string name="wifi_name_hidden">Android isn\'t sharing this Wi-Fi\'s name. Check that location is switched on.</string>
+    <string name="wifi_home">This Wi-Fi is tagged Home.</string>
+    <string name="wifi_work">This Wi-Fi is tagged Work.</string>
+    <string name="wifi_untagged">This Wi-Fi isn\'t tagged yet.</string>
+    <string name="profiles_permission_why">Android only shows Wi-Fi names to apps with precise location. Deen Hustle asks only while it\'s open, reads just the Wi-Fi name, and never tracks where you are.</string>
+    <string name="profiles_allow_location">Allow while using the app</string>
+    <string name="profiles_tag_home">Tag as Home</string>
+    <string name="profiles_tag_work">Tag as Work</string>
+    <string name="profiles_effect">Home: full adhan. Work: vibrate and a short chime. Anywhere else: your normal setting. Silent prayers stay silent.</string>
+    <string name="profiles_privacy">Wi-Fi names are stored only as scrambled codes on this phone.</string>
+    <string name="profiles_limit">Without background location, the app recognises a Wi-Fi only from the last time you opened it on that connection. If the phone reconnects while the app is closed, the work hours below decide.</string>
+    <string name="profiles_forget">Forget tagged networks (%1$d)</string>
+    <string name="schedule_title">Work hours</string>
+    <string name="schedule_body">Treat these hours as Work when the Wi-Fi can\'t be recognised.</string>
+    <string name="schedule_start">Start</string>
+    <string name="schedule_end">End</string>
+    <string name="schedule_earlier">%1$s one hour earlier</string>
+    <string name="schedule_later">%1$s one hour later</string>
 </resources>

@@ -31,4 +31,24 @@
     <string name="duha_text">Until about %1$s</string>
     <string name="tahajjud_title">The last third of the night has begun</string>
     <string name="tahajjud_text">%1$s is at %2$s</string>
+
+    <string name="rise_title">Fajr Rise</string>
+    <string name="rise_text">%1$s at %2$s</string>
+    <plurals name="action_snooze">
+        <item quantity="one">Snooze (%1$d left)</item>
+        <item quantity="other">Snooze (%1$d left)</item>
+    </plurals>
+    <string name="action_dismiss">Turn off</string>
+    <string name="rise_open_to_dismiss">Open to turn off</string>
+    <plurals name="mission_steps">
+        <item quantity="one">Walk %1$d step to turn off the alarm.</item>
+        <item quantity="other">Walk %1$d steps to turn off the alarm.</item>
+    </plurals>
+    <plurals name="mission_steps_progress">
+        <item quantity="one">%1$d of %2$d step</item>
+        <item quantity="other">%1$d of %2$d steps</item>
+    </plurals>
+    <string name="mission_qr">Scan your Fajr Rise QR code to turn off the alarm.</string>
+    <string name="mission_qr_camera">Camera view for scanning your Fajr Rise code</string>
+    <string name="mission_qr_wrong">That isn\'t your Fajr Rise code. Try the one you printed.</string>
 </resources>

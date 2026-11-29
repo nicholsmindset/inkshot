@@ -26,6 +26,8 @@ data class AdhanRequest(
     val soundId: String,
     val isTest: Boolean,
     val timeZone: TimeZone,
+    /** Work profile (FR-09): with VIBRATE, also play a short chime. */
+    val shortChime: Boolean = false,
 )
 
 /** Builds and posts every alarm notification. Copy is calm and factual — never guilt (CLAUDE.md). */
@@ -146,6 +148,7 @@ internal object AlarmNotifier {
         putExtra(EXTRA_SOUND, request.soundId)
         putExtra(EXTRA_TEST, request.isTest)
         putExtra(EXTRA_ZONE, request.timeZone.id)
+        putExtra(EXTRA_CHIME, request.shortChime)
     }
 
     internal fun Intent.toRequest(): AdhanRequest? = try {
@@ -157,6 +160,7 @@ internal object AlarmNotifier {
             soundId = getStringExtra(EXTRA_SOUND) ?: AdhanSounds.ALL.first().id,
             isTest = getBooleanExtra(EXTRA_TEST, false),
             timeZone = TimeZone.of(getStringExtra(EXTRA_ZONE) ?: "Asia/Singapore"),
+            shortChime = getBooleanExtra(EXTRA_CHIME, false),
         )
     } catch (_: IllegalArgumentException) {
         null
@@ -169,4 +173,5 @@ internal object AlarmNotifier {
     private const val EXTRA_SOUND = "sound"
     private const val EXTRA_TEST = "test"
     private const val EXTRA_ZONE = "zone"
+    private const val EXTRA_CHIME = "chime"
 }

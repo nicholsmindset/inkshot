@@ -9,6 +9,9 @@ import com.deenhustle.app.data.DisplaySettingsStore
 import com.deenhustle.app.health.HealthViewModel
 import com.deenhustle.app.oem.OemGuideRepository
 import com.deenhustle.app.onboarding.OnboardingViewModel
+import com.deenhustle.app.profiles.ProfileRefresher
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.deenhustle.app.ui.theme.DeenHustleTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -21,6 +24,7 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var oemGuides: OemGuideRepository
     @Inject lateinit var displaySettings: DisplaySettingsStore
+    @Inject lateinit var profileRefresher: ProfileRefresher
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,5 +40,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         health.refresh()
+        // FR-09: remember which Wi-Fi this connection is while we can read its name (foreground only).
+        lifecycleScope.launch { runCatching { profileRefresher.refresh() } }
     }
 }

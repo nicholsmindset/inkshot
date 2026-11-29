@@ -9,8 +9,11 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
-/** DUHA and TAHAJJUD are optional Sunnah reminders (FR-10); their `prayer` is the adjacent fard prayer. */
-enum class AlarmKind { ADHAN, REMINDER, IQAMAH, DUHA, TAHAJJUD }
+/**
+ * DUHA and TAHAJJUD are optional Sunnah reminders (FR-10); their `prayer` is the adjacent fard prayer.
+ * FAJR_RISE is the Fajr alarm clock (FR-08), at Subuh + offset; scheduled with setAlarmClock like ADHAN.
+ */
+enum class AlarmKind { ADHAN, REMINDER, IQAMAH, DUHA, TAHAJJUD, FAJR_RISE }
 
 /** One alarm to hand to AlarmManager. [requestCode] is stable, so rescheduling replaces, never duplicates. */
 data class PlannedAlarm(
@@ -30,6 +33,15 @@ object AlarmRequestCodes {
 
     /** Reserved for "Test adhan in 1 minute". */
     const val TEST_ADHAN = 999_001
+
+    /** Reserved for a Fajr Rise snooze (only one can be pending). */
+    const val FAJR_RISE_SNOOZE = 999_002
+
+    /** Reserved for "Test Fajr Rise in 1 minute". */
+    const val TEST_FAJR_RISE = 999_003
+
+    /** True for alarms from the rolling plan (not tests or snoozes). */
+    fun isPlanned(code: Int): Boolean = code >= BASE
 
     fun of(kind: AlarmKind, prayer: Prayer, date: LocalDate): Int =
         BASE + date.toEpochDays().mod(DAY_SLOTS) * 100 + kind.ordinal * 10 + prayer.ordinal
@@ -63,6 +75,12 @@ object AlarmPlanner {
                 out += PlannedAlarm(AlarmKind.ADHAN, prayer, day.date, at, at)
                 settings.reminderMinutesBefore?.let { out += PlannedAlarm(AlarmKind.REMINDER, prayer, day.date, at - it.minutes, at) }
                 alarm.iqamahOffsetMinutes?.let { out += PlannedAlarm(AlarmKind.IQAMAH, prayer, day.date, at + it.minutes, at) }
+            }
+        }
+        if (settings.fajrRise.enabled) {
+            for (day in days) {
+                val subuh = day.instantOf(Prayer.FAJR)
+                out += PlannedAlarm(AlarmKind.FAJR_RISE, Prayer.FAJR, day.date, subuh + settings.fajrRise.offsetMinutes.minutes, subuh)
             }
         }
         days.forEachIndexed { i, day ->

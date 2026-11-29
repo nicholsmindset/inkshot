@@ -20,6 +20,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.deenhustle.app.alarms.AlarmNotifier.toRequest
 import com.deenhustle.app.alarms.AlarmNotifier.withRequest
 import com.deenhustle.app.core.alarm.AlertMode
@@ -59,7 +60,10 @@ class AdhanPlaybackService : Service() {
 
         when (request.mode) {
             AlertMode.SOUND -> play(request)
-            AlertMode.VIBRATE -> vibrate()
+            AlertMode.VIBRATE -> {
+                vibrate()
+                if (request.shortChime) playChime()
+            }
             AlertMode.SILENT -> stopAdhan()
         }
         startVolumeKeySession()
@@ -86,6 +90,17 @@ class AdhanPlaybackService : Service() {
                 stopAdhan()
                 true
             }
+            prepareAsync()
+        }
+    }
+
+    /** Work profile: one short chime on the alarm stream, alongside the vibration. */
+    private fun playChime() {
+        player = MediaPlayer().apply {
+            setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
+            setDataSource(applicationContext, "android.resource://${applicationContext.packageName}/${R.raw.chime_short}".toUri())
+            setOnPreparedListener { it.start() }
+            setOnErrorListener { _, _, _ -> true }
             prepareAsync()
         }
     }

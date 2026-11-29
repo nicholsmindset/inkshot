@@ -35,4 +35,21 @@
     <!-- TODO(ms-review) -->
     <string name="tahajjud_title">Sepertiga malam terakhir telah bermula</string>
     <string name="tahajjud_text">%1$s pada %2$s</string>
+
+    <string name="rise_title">Bangun Subuh</string>
+    <string name="rise_text">%1$s pada %2$s</string>
+    <plurals name="action_snooze">
+        <item quantity="other">Tunda (%1$d lagi)</item>
+    </plurals>
+    <string name="action_dismiss">Matikan</string>
+    <string name="rise_open_to_dismiss">Buka untuk mematikan</string>
+    <plurals name="mission_steps">
+        <item quantity="other">Berjalan %1$d langkah untuk mematikan penggera.</item>
+    </plurals>
+    <plurals name="mission_steps_progress">
+        <item quantity="other">%1$d daripada %2$d langkah</item>
+    </plurals>
+    <string name="mission_qr">Imbas kod QR Bangun Subuh anda untuk mematikan penggera.</string>
+    <string name="mission_qr_camera">Paparan kamera untuk mengimbas kod Bangun Subuh anda</string>
+    <string name="mission_qr_wrong">Itu bukan kod Bangun Subuh anda. Cuba kod yang anda cetak.</string>
 </resources>

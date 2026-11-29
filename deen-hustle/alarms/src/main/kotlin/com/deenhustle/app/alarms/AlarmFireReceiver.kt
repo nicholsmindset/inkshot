@@ -7,7 +7,12 @@ import android.util.Log
 import com.deenhustle.app.core.alarm.AlarmKind
 import com.deenhustle.app.core.alarm.AlertMode
 import com.deenhustle.app.core.displayName
+import com.deenhustle.app.core.alarm.AlarmRequestCodes
+import com.deenhustle.app.core.profiles.ProfileResolver
+import com.deenhustle.app.core.profiles.SoundProfile
 import com.deenhustle.app.data.DisplaySettingsStore
+import com.deenhustle.app.data.ProfileStore
+import kotlinx.datetime.toLocalDateTime
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.alarm.AlarmEvent
 import com.deenhustle.app.data.alarm.AlarmLogDao
@@ -30,6 +35,7 @@ class AlarmFireReceiver : BroadcastReceiver() {
     @Inject lateinit var settingsStore: AlarmSettingsStore
     @Inject lateinit var locationSettings: LocationSettings
     @Inject lateinit var displaySettings: DisplaySettingsStore
+    @Inject lateinit var profileStore: ProfileStore
     @Inject lateinit var logDao: AlarmLogDao
     @Inject lateinit var clock: Clock
 
@@ -55,17 +61,25 @@ class AlarmFireReceiver : BroadcastReceiver() {
         val late = clock.now() - fired.triggerAt
         val code = fired.requestCode
 
-        if (late > STALE_AFTER) {
+        if (late > STALE_AFTER && fired.kind != AlarmKind.FAJR_RISE) {
             // Phone was off/asleep through it: don't sound an adhan long after the time.
             if (fired.kind == AlarmKind.ADHAN) AlarmNotifier.postLate(context, name, fired.prayerTime, zone, code)
             log(fired, AlarmEvent.SKIPPED_STALE, "late=${late.inWholeSeconds}s")
         } else {
             when (fired.kind) {
                 null, AlarmKind.ADHAN -> {
-                    val mode = if (fired.isTest) AlertMode.SOUND else settings[fired.prayer].mode
-                    val request = AdhanRequest(fired.prayer, name, fired.prayerTime, mode, settings.soundIdFor(fired.prayer), fired.isTest, zone)
+                    val userMode = if (fired.isTest) AlertMode.SOUND else settings[fired.prayer].mode
+                    // Smart sound profiles (FR-09): Home = full adhan, Work = vibrate + chime, Unknown = user mode.
+                    val profile = if (fired.isTest) SoundProfile.UNKNOWN else ProfileResolver.resolve(profileStore.current(), WifiNetwork.activeWifiHandle(context), clock.now().toLocalDateTime(zone))
+                    val playback = ProfileResolver.apply(profile, userMode)
+                    val request = AdhanRequest(fired.prayer, name, fired.prayerTime, playback.mode, settings.soundIdFor(fired.prayer), fired.isTest, zone, playback.shortChime)
                     val path = startAdhan(context, request, code)
-                    log(fired, AlarmEvent.FIRED, "mode=$mode path=$path late=${late.inWholeSeconds}s")
+                    log(fired, AlarmEvent.FIRED, "mode=${playback.mode} profile=$profile path=$path late=${late.inWholeSeconds}s")
+                }
+                AlarmKind.FAJR_RISE -> {
+                    val request = AdhanRequest(fired.prayer, name, fired.prayerTime, AlertMode.SOUND, settings.fajrAdhanSoundId, isTest = false, timeZone = zone)
+                    FajrRiseService.start(context, request, settings.fajrRise, fired.snoozeCount)
+                    log(fired, AlarmEvent.FIRED, "fajr-rise snooze=${fired.snoozeCount}")
                 }
                 AlarmKind.REMINDER -> {
                     AlarmNotifier.postReminder(context, name, fired.prayerTime, zone, (fired.prayerTime - fired.triggerAt).inWholeMinutes, code)
@@ -85,7 +99,7 @@ class AlarmFireReceiver : BroadcastReceiver() {
                 }
             }
         }
-        if (!fired.isTest) scheduler.reschedule("after-fire") // keep the rolling window topped up
+        if (AlarmRequestCodes.isPlanned(fired.requestCode)) scheduler.reschedule("after-fire") // keep the rolling window topped up
     }
 
     /** Returns which path played it, for the log. */

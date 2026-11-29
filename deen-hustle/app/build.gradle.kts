@@ -83,6 +83,7 @@ dependencies {
     implementation(libs.work.runtime.ktx)
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
+    implementation(libs.zxing.core) // generates the printable Fajr Rise QR, offline
 
     testImplementation(libs.junit4)
     testImplementation(libs.robolectric)

@@ -11,6 +11,7 @@ import com.deenhustle.app.core.SingaporeTimeZone
 import com.deenhustle.app.core.alarm.AlarmKind
 import com.deenhustle.app.core.alarm.AlarmRequestCodes
 import com.deenhustle.app.core.alarm.PrayerAlarm
+import com.deenhustle.app.core.fajrrise.FajrRiseSettings
 import com.deenhustle.app.data.LocationSettings
 import com.deenhustle.app.data.PrayerTimesRepository
 import com.deenhustle.app.data.alarm.AlarmDatabase
@@ -162,6 +163,27 @@ class AdhanSchedulerTest {
         assertEquals(now + 1.minutes, at)
         assertNotNull(AlarmIntents.existingFirePendingIntent(context, AlarmRequestCodes.TEST_ADHAN))
         assertEquals(at.toEpochMilliseconds(), alarmManager.nextAlarmClock.triggerTime)
+    }
+
+    @Test
+    fun fajrRiseIsAnAlarmClockAtSubuhPlusOffset() = runBlocking {
+        settings.update { it.copy(fajrRise = FajrRiseSettings(enabled = true, offsetMinutes = -10)) }
+        val result = scheduler.reschedule("rise")
+        assertEquals(35 + 7, result.scheduled)
+        assertEquals(42, shadow.scheduledAlarms.count { it.alarmClockInfo != null }) // adhans AND Fajr Rise
+        assertEquals(sg(2026, 11, 29, 5, 20).toEpochMilliseconds(), alarmManager.nextAlarmClock.triggerTime) // 05:30 − 10
+    }
+
+    @Test
+    fun fajrRiseSnoozeCarriesItsCount() = runBlocking {
+        val at = sg(2026, 11, 29, 5, 35)
+        scheduler.scheduleFajrRise(at, snoozeCount = 2, requestCode = AlarmRequestCodes.FAJR_RISE_SNOOZE)
+        val pi = AlarmIntents.existingFirePendingIntent(context, AlarmRequestCodes.FAJR_RISE_SNOOZE)!!
+        val fired = AlarmIntents.parse(shadowOf(pi).savedIntent)!!
+        assertEquals(AlarmKind.FAJR_RISE, fired.kind)
+        assertEquals(2, fired.snoozeCount)
+        assertEquals(at, fired.triggerAt)
+        assertEquals(false, AlarmRequestCodes.isPlanned(fired.requestCode)) // a snooze never triggers a full reschedule
     }
 
     @Test

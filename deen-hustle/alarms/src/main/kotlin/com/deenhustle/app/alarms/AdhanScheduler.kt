@@ -30,6 +30,9 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
 
+/** Adhan and Fajr Rise use setAlarmClock (CLAUDE.md #2); reminders use exact-while-idle. */
+val AlarmKind.isAlarmClock: Boolean get() = this == AlarmKind.ADHAN || this == AlarmKind.FAJR_RISE
+
 data class ScheduleResult(val scheduled: Int, val cancelled: Int, val exactAllowed: Boolean, val next: Instant?)
 
 /**
@@ -110,7 +113,7 @@ class AdhanScheduler @Inject constructor(
         val at = alarm.triggerAt.toEpochMilliseconds()
         return try {
             when {
-                alarm.kind == AlarmKind.ADHAN && exactAllowed -> {
+                alarm.kind.isAlarmClock && exactAllowed -> {
                     alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(at, AlarmIntents.showToday(context)), pi)
                     true
                 }
@@ -146,6 +149,22 @@ class AdhanScheduler @Inject constructor(
         prayerTimeMillis = prayerTime.toEpochMilliseconds(),
         exact = exact,
     )
+
+    /** Fajr Rise snooze or "Test Fajr Rise in 1 minute" (FR-08): a one-off alarm clock. */
+    suspend fun scheduleFajrRise(at: Instant, snoozeCount: Int, requestCode: Int) {
+        val today = at.toLocalDateTime(locationSettings.current().timeZone).date
+        val fired = FiredAlarm(requestCode, AlarmKind.FAJR_RISE, Prayer.FAJR, today, at, at, snoozeCount)
+        val pi = AlarmIntents.firePendingIntent(context, fired)
+        try {
+            alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(at.toEpochMilliseconds(), AlarmIntents.showToday(context)), pi)
+        } catch (_: SecurityException) {
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toEpochMilliseconds(), pi)
+        }
+        logDao.insert(listOf(AlarmLogEntry(event = AlarmEvent.SCHEDULED, kind = AlarmKind.FAJR_RISE.name, prayer = Prayer.FAJR.name, date = today.toString(), triggerAtMillis = at.toEpochMilliseconds(), loggedAtMillis = clock.now().toEpochMilliseconds(), detail = "snooze=$snoozeCount code=$requestCode")))
+    }
+
+    suspend fun scheduleTestFajrRise(delay: Duration = 1.minutes) =
+        scheduleFajrRise(clock.now() + delay, snoozeCount = 0, requestCode = AlarmRequestCodes.TEST_FAJR_RISE)
 
     companion object {
         const val KIND_SCHEDULER = "SCHEDULER"

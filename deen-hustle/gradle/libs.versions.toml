@@ -17,6 +17,9 @@ kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-coroutines = "1.11.0"
 adhan = "0.0.7"
+camerax = "1.7.0"
+zxing = "3.5.4"
+activity = "1.13.0"
 junit5 = "5.14.5"
 junit4 = "4.13.2"
 robolectric = "4.18.1"
@@ -67,6 +70,14 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 
 # Prayer-time calculation (offline, pure Kotlin; fallback only — FR-02)
 adhan = { module = "com.batoulapps.adhan:adhan2", version.ref = "adhan" }
+
+# Fajr Rise QR mission (FR-08): CameraX + ZXing, both fully offline (no ML Kit — owner decision)
+camerax-core = { module = "androidx.camera:camera-core", version.ref = "camerax" }
+camerax-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+camerax-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+camerax-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+androidx-activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activity" }
 
 # Testing
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit5" }

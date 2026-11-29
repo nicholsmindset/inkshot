@@ -17,6 +17,8 @@ data class FiredAlarm(
     val date: LocalDate,
     val triggerAt: Instant,
     val prayerTime: Instant,
+    /** Fajr Rise only: how many times this alarm has already been snoozed. */
+    val snoozeCount: Int = 0,
 ) {
     val isTest: Boolean get() = kind == null
 }
@@ -29,6 +31,7 @@ internal object AlarmIntents {
     private const val EXTRA_DATE = "date"
     private const val EXTRA_TRIGGER = "triggerAt"
     private const val EXTRA_PRAYER_TIME = "prayerTime"
+    private const val EXTRA_SNOOZE = "snooze"
 
     private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
@@ -43,6 +46,7 @@ internal object AlarmIntents {
             putExtra(EXTRA_DATE, alarm.date.toString())
             putExtra(EXTRA_TRIGGER, alarm.triggerAt.toEpochMilliseconds())
             putExtra(EXTRA_PRAYER_TIME, alarm.prayerTime.toEpochMilliseconds())
+            putExtra(EXTRA_SNOOZE, alarm.snoozeCount)
         }
         return PendingIntent.getBroadcast(context, alarm.requestCode, intent, FLAGS)
     }
@@ -61,6 +65,7 @@ internal object AlarmIntents {
                 date = LocalDate.parse(intent.getStringExtra(EXTRA_DATE) ?: return null),
                 triggerAt = Instant.fromEpochMilliseconds(intent.getLongExtra(EXTRA_TRIGGER, 0)),
                 prayerTime = Instant.fromEpochMilliseconds(intent.getLongExtra(EXTRA_PRAYER_TIME, 0)),
+                snoozeCount = intent.getIntExtra(EXTRA_SNOOZE, 0),
             )
         } catch (_: IllegalArgumentException) {
             null

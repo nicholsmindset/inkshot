@@ -4,6 +4,9 @@
 
     <!-- One-time, optional location fix in onboarding. Coarse is enough for prayer times; never sent anywhere. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Sound profiles (FR-09): Android only reveals the Wi-Fi name with precise location, and only
+         while the app is open ("while using the app"). No background location is requested. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
         android:name=".DeenHustleApp"
