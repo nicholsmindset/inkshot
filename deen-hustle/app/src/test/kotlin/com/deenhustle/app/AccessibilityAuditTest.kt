@@ -163,6 +163,14 @@ class AccessibilityAuditTest {
                     ),
                 )
             },
+            "Plus (member) + Give" to {
+                androidx.compose.foundation.layout.Column {
+                    com.deenhustle.app.give.GiveCard(testGiveLink) {}
+                    com.deenhustle.app.plus.PlusContent(
+                        com.deenhustle.app.plus.PlusUi(active = true, kind = com.deenhustle.app.core.plus.PlusKind.SUBSCRIPTION, loading = false),
+                    )
+                }
+            },
             "Sound profiles" to { ProfilesContent(ProfileSettings(enabled = true, schedule = WorkSchedule(enabled = true)), WifiStatus.UNTAGGED, {}, {}, {}, {}, {}) },
             "Phone guide" to { OemGuideScreen(guides.forOem(Oem.SAMSUNG), guides.reviewedOn) },
             "Bottom bar" to { BottomBar(Routes.TODAY) {} },

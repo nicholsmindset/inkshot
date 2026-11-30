@@ -4,6 +4,11 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### v2 Prompt 15 — Give card + Pay it forward
+- Give card (More tab): the partner's giving page (Hastras) opened in the browser; the app makes no network call and sees no payment. Link, name and description live in `content/give.json` (https only, validated); empty for now, so the card is hidden (owner to add the Hastras page).
+- Pay it forward (owner decision: share, no server): Plus members get a card on the Plus screen that shares a short message with the Play Store link through the system share sheet. Nothing personal is added.
+- Privacy policy and Data Safety notes updated; en + ms strings (TODO(ms-review)); tests, accessibility audit and lint green.
+
 ### Design system v2.1 (code side)
 - `design/IMAGE_PROMPTS.md` saved as v2.1: the owner's v2 pack with its contrast table re-verified (all correct), mockup copy matched to the app (real MUIS times and Hijri date for one day, real Track/Alarm health/onboarding/widget labels), pelita instead of fanous lanterns, and prompts for the Ramadan, Plus, Calendar guard and Mosques screens.
 - Tokens (`ui/theme/Tokens.kt`) and new light/dark Material 3 schemes from them; `ThemeContrastTest` fails the build if any theme text pair drops below 4.5:1 (outlines 3:1), if hero text is unreadable on any sky, or if gold-400 becomes text on light. It caught one bad token of mine (light surfaceVariant), fixed by the token, not the test.

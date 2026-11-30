@@ -41,10 +41,16 @@ fun PlusScreen(viewModel: PlusViewModel) {
     val state by viewModel.state.collectAsState()
     val activity = LocalActivity.current
     val context = LocalContext.current
+    val res = androidx.compose.ui.platform.LocalResources.current
     PlusContent(
         state,
         onBuy = { option -> activity?.let { viewModel.buy(it, option) } },
         onRestore = viewModel::restore,
+        onShare = {
+            com.deenhustle.app.give.GiveIntents.shareApp(
+                context, com.deenhustle.app.give.GiveIntents.shareMessage(res.getString(R.string.forward_message), context.packageName),
+            )
+        },
         onManage = {
             // Play's own subscription page; the app itself makes no network call.
             val uri = "https://play.google.com/store/account/subscriptions?sku=${PlusProducts.SUBSCRIPTION}&package=${context.packageName}".toUri()
@@ -59,6 +65,7 @@ fun PlusContent(
     onBuy: (PlusOption) -> Unit = {},
     onRestore: () -> Unit = {},
     onManage: () -> Unit = {},
+    onShare: () -> Unit = {},
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -79,6 +86,8 @@ fun PlusContent(
                 }
             }
         }
+
+        if (state.active) com.deenhustle.app.give.PayItForwardCard(onShare)
 
         Text(stringResource(R.string.plus_includes), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         PlusFeature.entries.forEach { f ->

@@ -132,6 +132,8 @@ fun MoreTab(viewModel: MoreViewModel, onOpenHealth: () -> Unit, onOpenOemGuide: 
         }
         HorizontalDivider()
         OutlinedButton(onClick = onOpenPlaces, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.places_title)) }
+        val context = androidx.compose.ui.platform.LocalContext.current
+        com.deenhustle.app.give.GiveCard(viewModel.giveLink) { com.deenhustle.app.give.GiveIntents.open(context, viewModel.giveLink) }
         OutlinedButton(onClick = onOpenPlus, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.plus_title)) }
         OutlinedButton(onClick = onOpenRamadan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.ramadan_title)) }
         OutlinedButton(onClick = onOpenHealth, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.health_title)) }

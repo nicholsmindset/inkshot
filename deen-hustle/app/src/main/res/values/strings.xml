@@ -443,4 +443,13 @@
     <string name="places_send">Send</string>
     <string name="places_privacy">Works offline. Your location is used once, on this phone, to sort the list, and is not saved. Directions open in your maps app.</string>
     <string name="plus_test_unlock">Test build: Plus features are unlocked. Purchases only work in the Play Store version.</string>
+
+    <!-- Give + Pay it forward (v2 Prompt 15) -->
+    <string name="give_title">Give with %1$s</string>
+    <string name="give_open">Open %1$s</string>
+    <string name="give_note">Opens in your browser. Deen Hustle doesn\'t handle or see any payment.</string>
+    <string name="forward_title">Pay it forward</string>
+    <string name="forward_body">Know someone who\'d find Deen Hustle useful? Share it. Everything core is free for them too.</string>
+    <string name="forward_share">Share Deen Hustle</string>
+    <string name="forward_message">I use Deen Hustle for official MUIS prayer times and an adhan that actually fires. No ads, no account: %1$s</string>
 </resources>

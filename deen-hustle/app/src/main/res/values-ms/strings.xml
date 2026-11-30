@@ -427,4 +427,13 @@
     <string name="places_send">Hantar</string>
     <string name="places_privacy">Berfungsi di luar talian. Lokasi anda digunakan sekali, pada telefon ini, untuk menyusun senarai, dan tidak disimpan. Arah dibuka dalam aplikasi peta anda.</string>
     <string name="plus_test_unlock">Binaan ujian: ciri Plus dibuka. Pembelian hanya berfungsi dalam versi Play Store.</string>
+
+    <!-- Beri + Teruskan kebaikan (v2 Prompt 15). TODO(ms-review) -->
+    <string name="give_title">Beri melalui %1$s</string>
+    <string name="give_open">Buka %1$s</string>
+    <string name="give_note">Dibuka dalam pelayar anda. Deen Hustle tidak mengendalikan atau melihat sebarang bayaran.</string>
+    <string name="forward_title">Teruskan kebaikan</string>
+    <string name="forward_body">Kenal seseorang yang akan dapat manfaat daripada Deen Hustle? Kongsikan. Semua ciri utama percuma untuk mereka juga.</string>
+    <string name="forward_share">Kongsi Deen Hustle</string>
+    <string name="forward_message">Saya guna Deen Hustle untuk waktu solat rasmi MUIS dan azan yang benar-benar berbunyi. Tiada iklan, tiada akaun: %1$s</string>
 </resources>

@@ -33,6 +33,12 @@ your location once, on your phone, to sort the list; it is not saved or sent. "D
 "Suggest a place" and "Report a change" open your own email or messaging app with the text you wrote; nothing is
 sent unless you send it, and it contains only what you typed.
 
+## Giving and sharing
+
+"Give" opens a partner's giving page in your browser; Deen Hustle doesn't handle or see any payment. "Share Deen
+Hustle" (for Plus members) opens your share sheet with a short message and the Play Store link; nothing about you
+is added, and nothing is sent unless you send it.
+
 ## What the app stores on your phone, and why
 
 All of this is stored only on your device, and is deleted when you uninstall the app or clear its data.

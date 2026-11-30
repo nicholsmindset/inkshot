@@ -43,7 +43,11 @@ class AlarmsViewModel @Inject constructor(
 class MoreViewModel @Inject constructor(
     private val display: DisplaySettingsStore,
     private val windowNotifier: PrayerWindowNotifier,
+    give: com.deenhustle.app.data.GiveRepository,
 ) : ViewModel() {
+    /** v2 Prompt 15: the partner Give link (hidden while empty). */
+    val giveLink: com.deenhustle.app.core.give.GiveLink = give.content.hastras
+
     val settings: StateFlow<DisplaySettings> = display.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DisplaySettings())
 
     fun setNameStyle(style: NameStyle) {

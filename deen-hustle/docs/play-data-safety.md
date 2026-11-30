@@ -22,7 +22,8 @@ transmitted off the device, so on-device-only processing is **not** collection.
 - [ ] Messages, photos and videos, audio — **not collected**: camera frames for the QR mission are decoded in memory and discarded.
 - [ ] Files and docs — **not collected**: CSV export is user-initiated via the share sheet.
 - [ ] Calendar events — **not collected**: Calendar guard (Plus, optional) reads events on the phone to find clashes and writes prayer blocks to a calendar the user picks. Nothing is sent by the app; the user's own calendar app syncs that calendar as it does any event they add.
-- [ ] Contacts — **not collected** (not accessed).
+- [ ] Contacts — **not collected** (not accessed). "Share Deen Hustle" uses the system share sheet with a fixed message + Play link; the app never reads contacts.
+- [ ] Financial info (donations) — **not collected**: "Give" opens the partner's page in the browser.
 - [ ] App activity, web browsing — **not collected**.
 - [ ] App info and performance (crash logs, diagnostics) — **not collected**: no crash reporting SDK.
 - [ ] Device or other IDs — **not collected**: Wi-Fi names are stored only as salted hashes, on-device.
