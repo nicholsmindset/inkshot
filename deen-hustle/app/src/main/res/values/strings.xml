@@ -290,7 +290,7 @@
     <!-- About: attribution and licences (release) -->
     <string name="more_attribution">Prayer times contain information from MUIS\'s Muslim Prayer Timetable datasets, accessed from data.gov.sg and made available under the terms of the Singapore Open Data Licence version 1.0.</string>
     <string name="more_not_affiliated">Deen Hustle is independent and is not affiliated with or endorsed by MUIS.</string>
-    <string name="more_licences">Open-source software: adhan-kotlin (MIT), ZXing (Apache 2.0), AndroidX, Jetpack Compose, Dagger/Hilt, Kotlin and kotlinx libraries (Apache 2.0).</string>
+    <string name="more_licences">Open-source software: adhan-kotlin (MIT), ZXing (Apache 2.0), Plus Jakarta Sans font (SIL OFL 1.1), AndroidX, Jetpack Compose, Dagger/Hilt, Kotlin and kotlinx libraries (Apache 2.0).</string>
     <string name="more_publisher">Published by ONN Group LLP.</string>
 
     <!-- Ramadan mode (v2 Prompt 11) -->

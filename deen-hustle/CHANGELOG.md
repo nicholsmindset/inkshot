@@ -4,6 +4,13 @@ All notable changes to Deen Hustle (Android). FR-xx numbers refer to the BRD.
 
 ## [Unreleased]
 
+### Design system v2.1 (code side)
+- `design/IMAGE_PROMPTS.md` saved as v2.1: the owner's v2 pack with its contrast table re-verified (all correct), mockup copy matched to the app (real MUIS times and Hijri date for one day, real Track/Alarm health/onboarding/widget labels), pelita instead of fanous lanterns, and prompts for the Ramadan, Plus, Calendar guard and Mosques screens.
+- Tokens (`ui/theme/Tokens.kt`) and new light/dark Material 3 schemes from them; `ThemeContrastTest` fails the build if any theme text pair drops below 4.5:1 (outlines 3:1), if hero text is unreadable on any sky, or if gold-400 becomes text on light. It caught one bad token of mine (light surfaceVariant), fixed by the token, not the test.
+- Plus Jakarta Sans bundled (variable font, SIL OFL 1.1, `licenses/`); typography per §1 with tabular countdown digits.
+- Prayer-time light system drawn in code (`PrayerSky.kt`): the Today hero shows the sky of the current period (Subuh → Isyak) with horizon, sun/crescent/stars and a 4% khatam lattice, under a per-sky scrim sized so text keeps ≥ 4.5:1 even at 200% font. No sky images needed.
+- Dev-only `SkyRenderTest` renders Today at six times of day (`-PdhRenderDir=…`); skipped in CI.
+
 ### Mosque data + test build
 - Imported 69 mosques from the Humble Halal mosque directory (humblehalal.com/mosques, ONN Group LLP): name, coordinates, address and facilities from each page's structured data. One entry left out (Masjid Haji Mohd Salleh, Geylang: its coordinates are identical to Masjid Haji Muhammad Salleh, Tanjong Pagar). 54 entries have only an area, not a street address, on the site.
 - Place cards now show their source ("Source: Humble Halal, 2026-11-29") instead of "Details checked", since imported data isn't checked in person.

@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -63,6 +64,10 @@ import com.deenhustle.app.ui.AppIcons
 import com.deenhustle.app.ui.Format
 import com.deenhustle.app.ui.HealthBanner
 import com.deenhustle.app.ui.theme.LocalExtraColors
+import com.deenhustle.app.ui.theme.PrayerSkies
+import com.deenhustle.app.ui.theme.heroColors
+import com.deenhustle.app.ui.theme.PrayerSky
+import com.deenhustle.app.ui.theme.TabularNumbers
 import kotlinx.datetime.toJavaLocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -226,35 +231,47 @@ private fun NextPrayerCard(state: TodayState) {
     val nextName = m.nextPrayer.displayName(state.nameStyle)
     val countdown = countdownText(m.untilNext)
     val spoken = stringResource(R.string.today_next_spoken, nextName, durationText(m.untilNext), Format.time(m.nextAt, state.zone))
+    // The hero is lit by the sky of the period we're in (design §1): light at Zohor/Asar, dark otherwise,
+    // in both app themes. Its text colours come with the sky (contrast verified in ThemeContrastTest).
+    val skyPrayer = skyPrayer(state)
+    val hero = PrayerSkies.all.getValue(skyPrayer).heroColors()
     Card(
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+        colors = CardDefaults.cardColors(containerColor = hero.scrim, contentColor = hero.text),
         shape = RoundedCornerShape(24.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // One stable, minute-level announcement instead of a label that changes every second.
-            Column(Modifier.clearAndSetSemantics { contentDescription = spoken }) {
-                Text(stringResource(R.string.today_next), style = MaterialTheme.typography.labelLarge)
-                Text(nextName, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
-                Text(countdown, style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Light)
-                Text(stringResource(R.string.today_at, Format.time(m.nextAt, state.zone)), style = MaterialTheme.typography.bodyLarge)
-            }
-            Spacer(Modifier.height(8.dp))
-            val window = m.current
-            if (window != null) {
-                val ends = stringResource(R.string.today_ends_in, window.prayer.displayName(state.nameStyle), durationText(m.untilCurrentEnds!!))
-                LinearProgressIndicator(
-                    progress = { window.progress(m.now) },
-                    modifier = Modifier.fillMaxWidth().height(6.dp).semantics { stateDescription = ends },
-                    trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f),
-                )
-                Text(ends, style = MaterialTheme.typography.bodyLarge)
-            } else {
-                Text(stringResource(R.string.today_between), style = MaterialTheme.typography.bodyLarge)
+        Box(Modifier.fillMaxWidth()) {
+            PrayerSky(skyPrayer, Modifier.matchParentSize().clearAndSetSemantics { })
+            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // One stable, minute-level announcement instead of a label that changes every second.
+                Column(Modifier.clearAndSetSemantics { contentDescription = spoken }) {
+                    Text(stringResource(R.string.today_next), style = MaterialTheme.typography.labelLarge, color = hero.secondary)
+                    Text(nextName, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
+                    Text(countdown, style = MaterialTheme.typography.displayMedium.merge(TabularNumbers), fontWeight = FontWeight.Light, color = hero.accent)
+                    Text(stringResource(R.string.today_at, Format.time(m.nextAt, state.zone)), style = MaterialTheme.typography.bodyLarge)
+                }
+                Spacer(Modifier.height(8.dp))
+                val window = m.current
+                if (window != null) {
+                    val ends = stringResource(R.string.today_ends_in, window.prayer.displayName(state.nameStyle), durationText(m.untilCurrentEnds!!))
+                    LinearProgressIndicator(
+                        progress = { window.progress(m.now) },
+                        modifier = Modifier.fillMaxWidth().height(6.dp).semantics { stateDescription = ends },
+                        color = hero.accent,
+                        trackColor = hero.text.copy(alpha = 0.2f),
+                    )
+                    Text(ends, style = MaterialTheme.typography.bodyLarge, color = hero.secondary)
+                } else {
+                    Text(stringResource(R.string.today_between), style = MaterialTheme.typography.bodyLarge, color = hero.secondary)
+                }
             }
         }
     }
 }
+
+/** The sky to show: the last prayer time (Syuruk included) that has passed today; before Subuh, the night (Isyak). */
+internal fun skyPrayer(state: TodayState): Prayer =
+    state.rows.lastOrNull { it.time <= state.moment.now }?.prayer ?: Prayer.ISHA
 
 @Composable
 private fun DayList(state: TodayState, onCycleMode: (Prayer) -> Unit, onOpenLog: (Prayer) -> Unit) {

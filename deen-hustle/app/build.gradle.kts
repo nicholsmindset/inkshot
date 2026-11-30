@@ -60,6 +60,8 @@ android {
 
     testOptions {
         unitTests.isIncludeAndroidResources = true
+        // Dev-only renders (SkyRenderTest): ./gradlew :app:testDebugUnitTest -PdhRenderDir=/some/dir
+        providers.gradleProperty("dhRenderDir").orNull?.let { dir -> unitTests.all { it.systemProperty("dh.render.dir", dir) } }
     }
 
     lint {
