@@ -17,6 +17,10 @@ on:
       - '.github/workflows/public-campaign.yml'
 permissions:
   contents: read
+concurrency:
+  group: public-campaign-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   browser:
     runs-on: ubuntu-latest
@@ -27,7 +31,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
+      - run: npm ci --prefer-offline --no-fund
       - run: npm run build
       - name: Test sample media and responsive layouts
         run: |
